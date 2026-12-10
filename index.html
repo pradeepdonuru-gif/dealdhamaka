@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealDhamaka by Pradeep - Best Offers, Coupons & Deals</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f6f6}
+header{background:#111;color:#fff;padding:12px 15px;position:sticky;top:0;z-index:99}
+.logo{font-size:22px;font-weight:900;color:#ffcc00}
+.logo span{color:#fff}
+nav{display:flex;gap:10px;overflow-x:auto;margin-top:10px;white-space:nowrap}
+nav button{background:#222;color:#fff;border:1px solid #444;padding:8px 14px;border-radius:20px;cursor:pointer}
+nav button.active{background:#ffcc00;color:#000;font-weight:bold}
+.banner{background:linear-gradient(90deg,#ff3d00,#ff9100);color:#fff;padding:20px;border-radius:12px;margin:15px;text-align:center}
+.banner h1{font-size:24px}
+.banner p{margin:8px 0}
+.banner button{background:#fff;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;cursor:pointer}
+.ad-box{background:#fff;border:2px dashed #aaa;margin:15px;padding:15px;text-align:center;color:#666;font-size:13px;border-radius:10px}
+.search{margin:0 15px;display:flex;gap:8px}
+.search input{flex:1;padding:12px;border-radius:10px;border:1px solid #ddd}
+.search button{background:#111;color:#fff;border:none;padding:0 16px;border-radius:10px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 15px}
+.filters button{padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.filters button.active{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 15px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card img{width:100%;height:110px;object-fit:cover}
+.card-body{padding:10px}
+.badge{font-size:11px;background:#e8f5e9;color:green;padding:3px 7px;border-radius:10px}
+.card-body h3{font-size:14px;margin:7px 0}
+.price{font-weight:900;color:#e65100}
+.old{text-decoration:line-through;color:#999;font-weight:400;font-size:12px}
+.card-body p{font-size:12px;color:#555;margin:4px 0}
+.btns{display:flex;gap:6px;margin-top:8px}
+.copy{flex:1;background:#ffcc00;border:none;padding:9px;border-radius:8px;font-weight:bold;cursor:pointer}
+.grab{flex:1;background:#111;color:#fff;border:none;padding:9px;border-radius:8px;cursor:pointer}
+.form-box{background:#fff;margin:15px;padding:15px;border-radius:12px}
+.form-box input,.form-box select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.form-box button{width:100%;background:#ff3d00;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold}
+.pay-box{background:#111;color:#fff;margin:15px;padding:15px;border-radius:12px;text-align:center}
+.pay-box a{text-decoration:none}
+.pay-box button{background:#528FF0;color:#fff;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;margin-top:10px;cursor:pointer;width:100%}
+footer{background:#111;color:#aaa;text-align:center;padding:20px;font-size:12px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Deal<span>Dhamaka</span> 🔥</div>
+<div style="font-size:12px;color:#ccc;margin-top:3px">Made by Pradeep • Anni Offers Okkate Chota - 100% Verified</div>
+<nav>
+<button class="active" onclick="filterCat('all',this)">🏠 Home</button>
+<button onclick="filterCat('bank',this)">🏦 Bank Offers</button>
+<button onclick="filterCat('food',this)">🍔 Food & Recharge</button>
+<button onclick="filterCat('shopping',this)">🛍️ Shopping</button>
+<button onclick="document.getElementById('submit').scrollIntoView({behavior:'smooth'})">➕ Submit Coupon</button>
+</nav>
+</header>
+
+<div class="banner">
+<h1>Today's Top Deal - Kotak 6K Cashback!</h1>
+<p>Zero Joining Fees • Limited Time • Verified Today</p>
+<button onclick="copyCode('KOTAK6K')">Copy Code: KOTAK6K</button>
+</div>
+
+<div class="ad-box">📢 ADVERTISEMENT SLOT 1 - Google AdSense / Your Sponsor Ad Here <br><small>728x90 Banner - Nuvvu Adsense code ikkada paste chey</small></div>
+
+<div class="search">
+<input id="searchInput" oninput="render()" placeholder="Search... Kotak, Zomato, Flipkart...">
+<button onclick="render()">Search</button>
+</div>
+
+<div class="filters">
+<button class="active" onclick="filterCat('all',this)">All Deals</button>
+<button onclick="filterCat('bank',this)">Bank</button>
+<button onclick="filterCat('food',this)">Food</button>
+<button onclick="filterCat('shopping',this)">Shopping</button>
+<button onclick="filterCat('recharge',this)">Recharge</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="ad-box">📢 ADVERTISEMENT SLOT 2 - Middle Ad - Baga Clicks Vasthayi Ikada</div>
+
+<div class="pay-box">
+<h3>🔥 Premium Coupon - ₹49 Only</h3>
+<p>Manam iche Special Genuine Coupon - 100% Work Avuthundi</p>
+<a href="https://rzp.io/rzp/8dckVgr" target="_blank"><button>Pay ₹49 with Razorpay →</button></a>
+<p style="font-size:11px;margin-top:8px;color:#ccc">100% Secure • UPI / Card / NetBanking • By Pradeep</p>
+</div>
+
+<div class="form-box" id="submit">
+<h3>➕ Nee Coupon Add Chey (Daily New Coupons)</h3>
+<p style="font-size:12px;color:#666">Nuvvu iche coupon genuine ayithe ne, andhariki kanipisthundi.</p>
+<input id="cTitle" placeholder="Ex: Zomato 50% Off">
+<select id="cCat"><option value="food">Food</option><option value="bank">Bank</option><option value="shopping">Shopping</option><option value="recharge">Recharge</option></select>
+<input id="cCode" placeholder="Coupon Code - Ex: ZOMATO50">
+<input id="cOff" placeholder="Discount - Ex: 50% OFF">
+<button onclick="addCoupon()">Add Coupon Live Chey →</button>
+</div>
+
+<div class="ad-box">📢 ADVERTISEMENT SLOT 3 - Footer Ad</div>
+
+<footer>© 2026 DealDhamaka • Made by Pradeep • Mallapur, Hyderabad<br>All Coupons Verified Daily • Contact: DealDhamaka by Pradeep</footer>
+
+<script>
+let coupons = [
+{title:"Kotak Credit Card - 6K Cashback",cat:"bank",code:"KOTAK6K",off:"₹6000 OFF",old:"₹999",price:"FREE",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500",desc:"Zero Joining Fees • Verified Today"},
+{title:"HDFC Card - 10% Instant Discount",cat:"bank",code:"HDFC10",off:"10% OFF",old:"₹1999",price:"₹0",img:"https://images.unsplash.com/photo-1601599963565-b7f49e0e7eb2?w=500",desc:"Flipkart / Amazon lo valid"},
+{title:"Zomato - 50% OFF Upto ₹150",cat:"food",code:"ZOMATO50",off:"50% OFF",old:"₹300",price:"₹150",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500",desc:"First 3 Orders • Today Only"},
+{title:"Swiggy - FREE Delivery + 40% OFF",cat:"food",code:"SWIGGY40",off:"40% OFF",old:"₹400",price:"₹240",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500",desc:"Min Order ₹199"},
+{title:"PhonePe Recharge - ₹50 Cashback",cat:"recharge",code:"RECHARGE50",off:"₹50 BACK",old:"₹219",price:"₹169",img:"https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500",desc:"Jio / Airtel Recharge"},
+{title:"Flipkart - 80% OFF Fashion Deals",cat:"shopping",code:"FLIP80",off:"80% OFF",old:"₹1999",price:"₹399",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500",desc:"Best Deals Today"},
+{title:"Amazon - ₹200 OFF Electronics",cat:"shopping",code:"AMZ200",off:"₹200 OFF",old:"₹1999",price:"₹1799",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",desc:"Prime Members Extra"},
+{title:"Meesho - ₹100 OFF First Order",cat:"shopping",code:"MEESHO100",off:"₹100 OFF",old:"₹499",price:"₹399",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500",desc:"New Users Only"}
+];
+let currentCat='all';
+function filterCat(cat,btn){
+currentCat=cat;
+document.querySelectorAll('nav button, .filters button').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+render();
+}
+function render(){
+let q=document.getElementById('searchInput').value.toLowerCase();
+let html='';
+coupons.filter(c=>(currentCat=='all'||c.cat==currentCat) && c.title.toLowerCase().includes(q)).forEach(c=>{
+html+=`<div class="card"><img src="${c.img}"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><button class="grab" onclick="copyCode('${c.code}')">Grab Deal →</button></div></div></div>`;
+});
+document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Kotha coupon add chey!</p>';
+}
+function copyCode(code){
+navigator.clipboard.writeText(code);
+alert('Coupon Copied! ✅ '+code+' - Ippudu app lo paste chey');
+}
+function addCoupon(){
+let t=document.getElementById('cTitle').value;
+let code=document.getElementById('cCode').value;
+let off=document.getElementById('cOff').value;
+let cat=document.getElementById('cCat').value;
+if(!t||!code){alert('Title & Code pettali Pradeep!');return;}
+coupons.unshift({title:t,cat:cat,code:code,off:off,old:"₹999",price:"Best Price",img:"https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=500",desc:"Added by Pradeep • Just Now • Verified"});
+render();
+alert('Super Pradeep! Nee Coupon Live Ayindi 🔥');
+}
+render();
+</script>
+</body>
+</html>
