@@ -118,7 +118,7 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
 <button onclick="document.getElementById('submit').scrollIntoView({behavior:'smooth'})">➕ Submit Coupon</button>
 </nav>
 </header>
-<!-- WHATSAPP CHANNEL - SAFE - No Number Shown -->
+<!-- WHATSAPP CHANNEL -->
 <style>
 .wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;padding:13px;margin:15px;border-radius:12px;font-weight:900;font-size:15px;box-shadow:0 4px 12px rgba(37,211,102,.4)}
 </style>
@@ -126,6 +126,18 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
 <a class="wa-btn" href="https://whatsapp.com/channel/0029Vb9QJQUKwqSJHAPpTy2P" target="_blank">
   <img src="https://www.google.com/s2/favicons?domain=whatsapp.com&sz=128" style="width:24px;height:24px;background:#fff;border-radius:50%;padding:2px;"> Join WhatsApp Channel - Daily Loot Deals 🔥
 </a>
+  <div style="background:linear-gradient(135deg,#FF1744,#FF9100);color:#fff;margin:15px;padding:18px;border-radius:18px;text-align:center;">
+  <div style="background:#fff;color:#FF1744;display:inline-block;padding:4px 12px;border-radius:20px;font-weight:900;font-size:12px;">🔥 TODAY'S LOOT - ONLY TODAY</div>
+  <h2 style="margin:10px 0 4px;">Flipkart - Rs.1 Deal!</h2>
+  <p style="font-size:13px;">Original ₹999 - Today ₹1</p>
+  <div style="background:#000;color:#FFD700;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:900;margin:8px 0;" id="lootTimer">Ends in 04:00:00</div><br>
+  <button onclick="copyCode('LOOT1');window.open('https://www.flipkart.com','_blank')" style="background:#fff;border:none;padding:11px 24px;border-radius:20px;font-weight:900;margin-top:8px;">📋 Copy LOOT1 & Grab →</button>
+  <p style="font-size:11px;margin-top:8px;">⏰ 127 People Grabbed Today!</p>
+</div>
+<script>
+let lootSec=4*60*60;
+setInterval(()=>{lootSec--;if(lootSec<0)lootSec=4*60*60;let h=Math.floor(lootSec/3600),m=Math.floor((lootSec%3600)/60),s=lootSec%60;let el=document.getElementById('lootTimer');if(el)el.innerText='Ends in '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');},1000);
+</script>
 <!-- NEW ATTRACTIVE BANNER - With Logos + Sliding -->
 <style>
 .new-banner{margin:15px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#111,#FF3D00,#FF9100);color:#fff;position:relative}
@@ -213,6 +225,10 @@ setInterval(()=>{
 </div>
 
 <div class="grid" id="grid"></div>
+  <div style="margin:15px;text-align:center;">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
 <!-- Travel & Tickets - With Original Logos -->
 <section style="padding:15px;">
   <h2 style="text-align:center;">🎟️ Travel & Tickets</h2>
