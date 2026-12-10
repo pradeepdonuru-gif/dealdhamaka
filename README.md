@@ -1,2 +1,2 @@
 # dealdhamaka
-DealDhamaka by Pradeep - Anni Offers Okkate Chota - Bank, Food, Shopping Coupons
+DealDhamaka by Ajay - Anni Offers Okkate Chota - Bank, Food, Shopping Coupons
