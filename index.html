@@ -225,10 +225,16 @@ setInterval(()=>{
 </div>
 
 <div class="grid" id="grid"></div>
-  <div style="margin:15px;text-align:center;">
+ <div id="adBox" style="margin:15px;text-align:center;min-height:0;">
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
+<script>
+setTimeout(()=>{ 
+  let ad = document.querySelector('#adBox ins');
+  if(ad && ad.innerHTML.trim()===''){ document.getElementById('adBox').style.display='none'; }
+},3000);
+</script>
 <!-- Travel & Tickets - With Original Logos -->
 <section style="padding:15px;">
   <h2 style="text-align:center;">🎟️ Travel & Tickets</h2>
