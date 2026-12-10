@@ -261,13 +261,18 @@ function render(){
 let q=document.getElementById('searchInput').value.toLowerCase();
 let html='';
 coupons.filter(c=>(currentCat=='all'||c.cat==currentCat) && c.title.toLowerCase().includes(q)).forEach(c=>{
-html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><button class="grab" onclick="copyCode('${c.code}')">Grab Deal →</button></div></div></div>`;
+html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><button class="grab" onclick="grabDeal('${c.code}','${c.link||''}')">Grab Deal →</button></div></div></div>`;
 });
 document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
 }
 function copyCode(code){
 navigator.clipboard.writeText(code);
 alert('Coupon Copied! ✅ '+code+' - Now paste it in the app');
+}
+function grabDeal(code,link){
+navigator.clipboard.writeText(code);
+alert('Coupon Copied! ✅ '+code);
+if(link){ window.open(link,'_blank'); }
 }
 function addCoupon(){
 let t=document.getElementById('cTitle').value;
