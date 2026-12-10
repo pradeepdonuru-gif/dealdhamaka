@@ -281,5 +281,19 @@ alert('Great Pradeep! Your Coupon is Live Now 🔥');
 }
 render();
 </script>
+     <script>
+// Fix Grab Deal to open Profit Link
+document.addEventListener('click', function(e){
+  let btn = e.target.closest('button, a');
+  if(!btn) return;
+  if(btn.textContent.includes('Grab Deal')){
+    let card = btn.closest('div');
+    let title = card ? card.textContent : '';
+    if(title.includes('Amazon')){
+      window.open('https://bitli.in/ypYKFLj','_blank');
+    }
+  }
+});
+</script>
 </body>
 </html>
