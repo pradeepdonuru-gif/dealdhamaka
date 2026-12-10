@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DealDhamaka by Pradeep - Best Offers, Coupons & Deals</title>
+<title>DealDhamaka by Pradeep - Best Offers, Coupons & Deals in Hyderabad</title>
+<meta name="description" content="DealDhamaka by Pradeep - Best Bank, Food, Shopping Offers, Coupons & Deals in Hyderabad. Daily New Verified Coupons. Kotak, HDFC, Zomato, Swiggy, Flipkart, Amazon Deals.">
+<meta name="keywords" content="coupons, offers, deals, Kotak offer, Zomato offer, Flipkart deals, Pradeep deals, Hyderabad offers, dealdhamaka">
+<meta name="author" content="Pradeep Kumar Reddy">
+<meta property="og:title" content="DealDhamaka by Pradeep - Anni Offers Okkate Chota">
+<meta property="og:description" content="Daily New Verified Coupons - Bank, Food, Shopping - 100% Genuine">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dealdhamaka-nine.vercel.app">
+<!-- GOOGLE ADSENSE VERIFICATION - Google ichina code ikkada paste chey -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script> -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f6f6f6}
@@ -36,18 +45,20 @@ nav button.active{background:#ffcc00;color:#000;font-weight:bold}
 .btns{display:flex;gap:6px;margin-top:8px}
 .copy{flex:1;background:#ffcc00;border:none;padding:9px;border-radius:8px;font-weight:bold;cursor:pointer}
 .grab{flex:1;background:#111;color:#fff;border:none;padding:9px;border-radius:8px;cursor:pointer}
-.form-box{background:#fff;margin:15px;padding:15px;border-radius:12px}
+.form-box,.info-box{background:#fff;margin:15px;padding:15px;border-radius:12px}
 .form-box input,.form-box select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
 .form-box button{width:100%;background:#ff3d00;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold}
 .pay-box{background:#111;color:#fff;margin:15px;padding:15px;border-radius:12px;text-align:center}
 .pay-box a{text-decoration:none}
 .pay-box button{background:#528FF0;color:#fff;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;margin-top:10px;cursor:pointer;width:100%}
+.info-box h3{margin-bottom:8px}
+.info-box p{font-size:13px;color:#555;line-height:1.6}
 footer{background:#111;color:#aaa;text-align:center;padding:20px;font-size:12px}
+footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">Deal<span>Dhamaka</span> 🔥</div>
 <div style="font-size:12px;color:#ccc;margin-top:3px">Made by Pradeep • Anni Offers Okkate Chota - 100% Verified</div>
@@ -56,25 +67,26 @@ footer{background:#111;color:#aaa;text-align:center;padding:20px;font-size:12px}
 <button onclick="filterCat('bank',this)">🏦 Bank Offers</button>
 <button onclick="filterCat('food',this)">🍔 Food & Recharge</button>
 <button onclick="filterCat('shopping',this)">🛍️ Shopping</button>
+<button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">ℹ️ About</button>
 <button onclick="document.getElementById('submit').scrollIntoView({behavior:'smooth'})">➕ Submit Coupon</button>
 </nav>
 </header>
 
 <div class="banner">
 <h1>Today's Top Deal - Kotak 6K Cashback!</h1>
-<p>Zero Joining Fees • Limited Time • Verified Today</p>
+<p>Zero Joining Fees • Limited Time • Verified Today by Pradeep</p>
 <button onclick="copyCode('KOTAK6K')">Copy Code: KOTAK6K</button>
 </div>
 
-<div class="ad-box">📢 ADVERTISEMENT SLOT 1 - Google AdSense / Your Sponsor Ad Here <br><small>728x90 Banner - Nuvvu Adsense code ikkada paste chey</small></div>
+<div class="ad-box">📢 ADVERTISEMENT SLOT 1 - Google AdSense Code Ikkada Vasthundi</div>
 
 <div class="search">
-<input id="searchInput" oninput="render()" placeholder="Search... Kotak, Zomato, Flipkart...">
+<input id="searchInput" oninput="render()" placeholder="Search... Kotak, Zomato, Flipkart, Amazon...">
 <button onclick="render()">Search</button>
 </div>
 
 <div class="filters">
-<button class="active" onclick="filterCat('all',this)">All Deals</button>
+<button class="active" onclick="filterCat('all',this)">All Deals (20+)</button>
 <button onclick="filterCat('bank',this)">Bank</button>
 <button onclick="filterCat('food',this)">Food</button>
 <button onclick="filterCat('shopping',this)">Shopping</button>
@@ -83,7 +95,7 @@ footer{background:#111;color:#aaa;text-align:center;padding:20px;font-size:12px}
 
 <div class="grid" id="grid"></div>
 
-<div class="ad-box">📢 ADVERTISEMENT SLOT 2 - Middle Ad - Baga Clicks Vasthayi Ikada</div>
+<div class="ad-box">📢 ADVERTISEMENT SLOT 2 - Middle Ad</div>
 
 <div class="pay-box">
 <h3>🔥 Premium Coupon - ₹49 Only</h3>
@@ -102,20 +114,44 @@ footer{background:#111;color:#aaa;text-align:center;padding:20px;font-size:12px}
 <button onclick="addCoupon()">Add Coupon Live Chey →</button>
 </div>
 
+<div class="info-box" id="about">
+<h3>ℹ️ About Us - DealDhamaka by Pradeep</h3>
+<p>DealDhamaka ni Pradeep Kumar Reddy, Mallapur, Hyderabad nunchi start chesadu. Ma goal simple - Anni Bank, Food, Shopping offers ni okkate chota petti, janalaki genuine, verified coupons ivvadam. Prathi coupon ni manam roju check chesi matrame post chestham. Fake coupons undavu. Nuvvu kuda nee genuine coupon ni submit cheyochu.</p>
+<br>
+<h3>🔒 Privacy Policy</h3>
+<p>1. Manam nee personal data ni collect cheyam, ammam. 2. Coupon copy chesinappudu matrame nee browser lo code save avuthundi. 3. Razorpay payment kosam nee details Razorpay ke velthayi, maku ravu. 4. Google AdSense ads kosam cookies vaduthundi. 5. Ye doubt unna, manalni contact cheyandi.</p>
+<br>
+<h3>📞 Contact</h3>
+<p>Mallapur, Hyderabad, Telangana • DealDhamaka by Pradeep • Email: Contact via Razorpay / Vercel</p>
+</div>
+
 <div class="ad-box">📢 ADVERTISEMENT SLOT 3 - Footer Ad</div>
 
-<footer>© 2026 DealDhamaka • Made by Pradeep • Mallapur, Hyderabad<br>All Coupons Verified Daily • Contact: DealDhamaka by Pradeep</footer>
+<footer>© 2026 DealDhamaka • Made by Pradeep • Mallapur, Hyderabad<br>
+<a href="#about">About Us</a> | <a href="#about">Privacy Policy</a> | <a href="#submit">Submit Coupon</a><br>All Coupons Verified Daily</footer>
 
 <script>
 let coupons = [
 {title:"Kotak Credit Card - 6K Cashback",cat:"bank",code:"KOTAK6K",off:"₹6000 OFF",old:"₹999",price:"FREE",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500",desc:"Zero Joining Fees • Verified Today"},
-{title:"HDFC Card - 10% Instant Discount",cat:"bank",code:"HDFC10",off:"10% OFF",old:"₹1999",price:"₹0",img:"https://images.unsplash.com/photo-1601599963565-b7f49e0e7eb2?w=500",desc:"Flipkart / Amazon lo valid"},
+{title:"HDFC Card - 10% Instant Discount",cat:"bank",code:"HDFC10",off:"10% OFF",old:"₹1999",price:"₹0",img:"https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=500",desc:"Flipkart / Amazon lo valid"},
+{title:"SBI Card - 5% Cashback",cat:"bank",code:"SBI5",off:"5% OFF",old:"₹999",price:"₹0",img:"https://images.unsplash.com/photo-1601599963565-b7f49e0e7eb2?w=500",desc:"All Shopping Sites"},
+{title:"ICICI Card - ₹1000 OFF",cat:"bank",code:"ICICI1000",off:"₹1000 OFF",old:"₹1999",price:"₹999",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500",desc:"Amazon Great Deals"},
 {title:"Zomato - 50% OFF Upto ₹150",cat:"food",code:"ZOMATO50",off:"50% OFF",old:"₹300",price:"₹150",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500",desc:"First 3 Orders • Today Only"},
 {title:"Swiggy - FREE Delivery + 40% OFF",cat:"food",code:"SWIGGY40",off:"40% OFF",old:"₹400",price:"₹240",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500",desc:"Min Order ₹199"},
+{title:"Domino's - 30% OFF Pizza",cat:"food",code:"DOM30",off:"30% OFF",old:"₹500",price:"₹350",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",desc:"All Pizzas"},
+{title:"KFC - Buy 1 Get 1 Free",cat:"food",code:"KFCBOGO",off:"BOGO",old:"₹400",price:"₹200",img:"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=500",desc:"Wednesday Special"},
 {title:"PhonePe Recharge - ₹50 Cashback",cat:"recharge",code:"RECHARGE50",off:"₹50 BACK",old:"₹219",price:"₹169",img:"https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500",desc:"Jio / Airtel Recharge"},
-{title:"Flipkart - 80% OFF Fashion Deals",cat:"shopping",code:"FLIP80",off:"80% OFF",old:"₹1999",price:"₹399",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500",desc:"Best Deals Today"},
-{title:"Amazon - ₹200 OFF Electronics",cat:"shopping",code:"AMZ200",off:"₹200 OFF",old:"₹1999",price:"₹1799",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",desc:"Prime Members Extra"},
-{title:"Meesho - ₹100 OFF First Order",cat:"shopping",code:"MEESHO100",off:"₹100 OFF",old:"₹499",price:"₹399",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500",desc:"New Users Only"}
+{title:"Paytm Recharge - ₹30 OFF",cat:"recharge",code:"PAYTM30",off:"₹30 OFF",old:"₹219",price:"₹189",img:"https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500",desc:"All Networks"},
+{title:"Jio Recharge - ₹75 Cashback",cat:"recharge",code:"JIO75",off:"₹75 BACK",old:"₹299",price:"₹224",img:"https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500",desc:"MyJio App"},
+{title:"Flipkart - 80% OFF Fashion",cat:"shopping",code:"FLIP80",off:"80% OFF",old:"₹1999",price:"₹399",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500",desc:"Best Deals Today"},
+{title:"Amazon - ₹200 OFF Electronics",cat:"shopping",code:"AMZ200",off:"₹200 OFF",old:"₹1999",price:"₹1799",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",desc:"Prime Extra"},
+{title:"Meesho - ₹100 OFF First Order",cat:"shopping",code:"MEESHO100",off:"₹100 OFF",old:"₹499",price:"₹399",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500",desc:"New Users Only"},
+{title:"Myntra - 40% OFF Fashion",cat:"shopping",code:"MYNTRA40",off:"40% OFF",old:"₹1999",price:"₹1199",img:"https://images.unsplash.com/photo-1445205170230-053b83016050?w=500",desc:"Top Brands"},
+{title:"Ajio - 50% OFF + Extra 10%",cat:"shopping",code:"AJIO50",off:"50% OFF",old:"₹2999",price:"₹1499",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500",desc:"Gold Users"},
+{title:"Nykaa - 20% OFF Beauty",cat:"shopping",code:"NYKAA20",off:"20% OFF",old:"₹999",price:"₹799",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500",desc:"Makeup Deals"},
+{title:"BigBasket - ₹150 OFF Grocery",cat:"shopping",code:"BB150",off:"₹150 OFF",old:"₹999",price:"₹849",img:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=500",desc:"First Order"},
+{title:"Blinkit - FREE Delivery",cat:"food",code:"BLINKFREE",off:"FREE DEL",old:"₹49",price:"₹0",img:"https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=500",desc:"10 Mins Delivery"},
+{title:"Zepto - ₹100 OFF",cat:"food",code:"ZEPTO100",off:"₹100 OFF",old:"₹499",price:"₹399",img:"https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=500",desc:"Grocery Deals"}
 ];
 let currentCat='all';
 function filterCat(cat,btn){
@@ -128,7 +164,7 @@ function render(){
 let q=document.getElementById('searchInput').value.toLowerCase();
 let html='';
 coupons.filter(c=>(currentCat=='all'||c.cat==currentCat) && c.title.toLowerCase().includes(q)).forEach(c=>{
-html+=`<div class="card"><img src="${c.img}"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><button class="grab" onclick="copyCode('${c.code}')">Grab Deal →</button></div></div></div>`;
+html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><button class="grab" onclick="copyCode('${c.code}')">Grab Deal →</button></div></div></div>`;
 });
 document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Kotha coupon add chey!</p>';
 }
