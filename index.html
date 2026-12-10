@@ -368,26 +368,34 @@ navigator.clipboard.writeText(code);
 alert('Coupon Copied! ✅ '+code+' - Now paste it in the app');
 }
 function grabDeal(code,link){
-navigator.clipboard.writeText(code);
-if(link){ window.open(link,'_blank'); return; }
+  navigator.clipboard.writeText(code);
+  if(link && link!==''){ window.open(link,'_blank'); return; }
 
-// Link leni coupons ki - Title batti site open avuthundi
-if(code.includes('KOTAK') || code.includes('HDFC') || code.includes('SBI') || code.includes('ICICI')){
-  window.open('https://www.flipkart.com','_blank');
-} else if(code.includes('ZOMATO')){
-  window.open('https://www.zomato.com','_blank');
-} else if(code.includes('SWIGGY')){
-  window.open('https://www.swiggy.com','_blank');
-} else if(code.includes('DOM') || code.includes('KFC')){
-  window.open('https://www.dominos.co.in','_blank');
-} else if(code.includes('FLIP')){
-  window.open('https://www.flipkart.com','_blank');
-} else if(code.includes('AMZ')){
-  window.open('https://www.amazon.in','_blank');
-} else {
-  window.open('https://www.flipkart.com','_blank');
-}
-alert('Coupon Copied! ✅ '+code+' - Site Open Avuthundi');
+  // Correct Site Map - No more Flipkart for all!
+  let site = 'https://www.flipkart.com';
+  if(code.includes('KOTAK')) site='https://www.kotak.com';
+  else if(code.includes('HDFC')) site='https://www.hdfcbank.com';
+  else if(code.includes('SBI')) site='https://www.sbi.co.in';
+  else if(code.includes('ICICI')) site='https://www.icicibank.com';
+  else if(code.includes('ZOMATO')) site='https://www.zomato.com';
+  else if(code.includes('SWIGGY')) site='https://www.swiggy.com';
+  else if(code.includes('DOM')) site='https://www.dominos.co.in';
+  else if(code.includes('KFC')) site='https://online.kfc.co.in';
+  else if(code.includes('RECHARGE')) site='https://www.phonepe.com';
+  else if(code.includes('PAYTM')) site='https://www.paytm.com';
+  else if(code.includes('JIO')) site='https://www.jio.com';
+  else if(code.includes('FLIP')) site='https://www.flipkart.com';
+  else if(code.includes('AMZ')) site='https://www.amazon.in';
+  else if(code.includes('MEESHO')) site='https://www.meesho.com';
+  else if(code.includes('MYNTRA')) site='https://www.myntra.com';
+  else if(code.includes('AJIO')) site='https://www.ajio.com';
+  else if(code.includes('NYKAA')) site='https://www.nykaa.com';
+  else if(code.includes('BB150')) site='https://www.bigbasket.com';
+  else if(code.includes('BLINK')) site='https://www.blinkit.com';
+  else if(code.includes('ZEPTO')) site='https://www.zepto.com';
+
+  window.open(site,'_blank');
+  alert('Coupon Copied! ✅ '+code+' - Site Opening');
 }
 function addCoupon(){
 let t=document.getElementById('cTitle').value;
