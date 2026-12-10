@@ -334,7 +334,24 @@ alert('Coupon Copied! ✅ '+code+' - Now paste it in the app');
 function grabDeal(code,link){
 navigator.clipboard.writeText(code);
 if(link){ window.open(link,'_blank'); return; }
-alert('Coupon Copied! ✅ '+code);
+
+// Link leni coupons ki - Title batti site open avuthundi
+if(code.includes('KOTAK') || code.includes('HDFC') || code.includes('SBI') || code.includes('ICICI')){
+  window.open('https://www.flipkart.com','_blank');
+} else if(code.includes('ZOMATO')){
+  window.open('https://www.zomato.com','_blank');
+} else if(code.includes('SWIGGY')){
+  window.open('https://www.swiggy.com','_blank');
+} else if(code.includes('DOM') || code.includes('KFC')){
+  window.open('https://www.dominos.co.in','_blank');
+} else if(code.includes('FLIP')){
+  window.open('https://www.flipkart.com','_blank');
+} else if(code.includes('AMZ')){
+  window.open('https://www.amazon.in','_blank');
+} else {
+  window.open('https://www.flipkart.com','_blank');
+}
+alert('Coupon Copied! ✅ '+code+' - Site Open Avuthundi');
 }
 function addCoupon(){
 let t=document.getElementById('cTitle').value;
@@ -347,20 +364,6 @@ render();
 alert('Great Ajay! Your Coupon is Live Now 🔥');
 }
 render();
-</script>
-     <script>
-// Fix Grab Deal to open Profit Link
-document.addEventListener('click', function(e){
-  let btn = e.target.closest('button, a');
-  if(!btn) return;
-  if(btn.textContent.includes('Grab Deal')){
-    let card = btn.closest('div');
-    let title = card ? card.textContent : '';
-    if(title.includes('Amazon')){
-      window.open('https://bitli.in/ypYKFLj','_blank');
-    }
-  }
-});
 </script>
 </body>
 </html>
