@@ -271,8 +271,8 @@ alert('Coupon Copied! ✅ '+code+' - Now paste it in the app');
 }
 function grabDeal(code,link){
 navigator.clipboard.writeText(code);
+if(link){ window.open(link,'_blank'); return; }
 alert('Coupon Copied! ✅ '+code);
-if(link){ window.open(link,'_blank'); }
 }
 function addCoupon(){
 let t=document.getElementById('cTitle').value;
