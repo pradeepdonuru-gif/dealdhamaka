@@ -1,0 +1,21 @@
+{
+  "name": "DealDhamaka by Ajay",
+  "short_name": "DealDhamaka",
+  "description": "All Offers in One Place - USA, OTT, Tickets, Recharge, Shopping",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#ffcc00",
+  "icons": [
+    {
+      "src": "https://www.google.com/s2/favicons?domain=dealdhamaka-nine.vercel.app&sz=128",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://www.google.com/s2/favicons?domain=dealdhamaka-nine.vercel.app&sz=128",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
