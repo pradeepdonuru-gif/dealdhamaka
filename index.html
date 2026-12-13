@@ -775,8 +775,12 @@ html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-bod
 document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
 }
 function copyCode(code){
-navigator.clipboard.writeText(code);
-alert('Coupon Copied! ✅ '+code+' - Now paste it in the app');
+  navigator.clipboard.writeText(code);
+  let t=document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:20px;z-index:999;font-size:14px;'; document.body.appendChild(t); }
+  t.textContent='✅ Code '+code+' Copied!';
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',2000);
 }
 function grabDeal(code,link){
   navigator.clipboard.writeText(code);
