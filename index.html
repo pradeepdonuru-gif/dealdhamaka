@@ -762,7 +762,7 @@ currentCat=cat;
 document.querySelectorAll('nav button, .filters button').forEach(b=>b.classList.remove('active'));
 if(btn) btn.classList.add('active');
 render();
-if(cat==='all') document.getElementById('grid').scrollIntoView({behavior:'smooth'});
+if(cat!=='all') document.getElementById('grid').scrollIntoView({behavior:'smooth'});
 }
 function render(){
 let q=document.getElementById('searchInput').value.toLowerCase();
@@ -819,6 +819,7 @@ coupons.unshift({title:t,cat:cat,code:code,off:off,old:"₹999",price:"Best Pric
 render();
 alert('Great Ajay! Your Coupon is Live Now 🔥');
 }
+</script>
 <script type="text/javascript">
     var cId = "341609";
     (function(d, t) {
