@@ -292,47 +292,6 @@ setInterval(()=>{
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 </div>
-  <!-- ===== WORLDWIDE FILTERS - NEW - DO NOT REMOVE OLD FILTERS ===== -->
-<div style="background:#fff;padding:15px;margin:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);">
-  <h3 style="font-size:18px;">🌍 Worldwide Coupons - Select Country</h3>
-  <p style="font-size:13px;color:#555;margin:6px 0;">All offers in English. Click a country, then a category. Offers open on the official brand site. Always verify on official site before payment.</p>
-  <label style="font-size:14px;font-weight:bold;">Country:</label>
-  <select id="countryFilter" onchange="filterWorld()" style="padding:10px;width:100%;max-width:320px;border-radius:8px;border:1px solid #ddd;margin:6px 0;">
-    <option value="all">🌍 All Countries</option>
-    <option value="IN">🇮🇳 India</option>
-    <option value="US">🇺🇸 USA</option>
-    <option value="UK">🇬🇧 UK</option>
-    <option value="AE">🇦🇪 UAE</option>
-    <option value="SA">🇸🇦 Saudi Arabia</option>
-    <option value="SG">🇸🇬 Singapore</option>
-    <option value="AU">🇦🇺 Australia</option>
-    <option value="CA">🇨🇦 Canada</option>
-    <option value="DE">🇩🇪 Germany</option>
-    <option value="FR">🇫🇷 France</option>
-    <option value="JP">🇯🇵 Japan</option>
-    <option value="KR">🇰🇷 South Korea</option>
-    <option value="MY">🇲🇾 Malaysia</option>
-    <option value="ID">🇮🇩 Indonesia</option>
-    <option value="TH">🇹🇭 Thailand</option>
-    <option value="PH">🇵🇭 Philippines</option>
-    <option value="VN">🇻🇳 Vietnam</option>
-    <option value="ZA">🇿🇦 South Africa</option>
-    <option value="BR">🇧🇷 Brazil</option>
-    <option value="MX">🇲🇽 Mexico</option>
-    <option value="NG">🇳🇬 Nigeria</option>
-    <option value="KE">🇰🇪 Kenya</option>
-    <option value="EG">🇪🇬 Egypt</option>
-    <option value="TR">🇹🇷 Turkey</option>
-    <option value="IT">🇮🇹 Italy</option>
-    <option value="ES">🇪🇸 Spain</option>
-    <option value="NL">🇳🇱 Netherlands</option>
-    <option value="SE">🇸🇪 Sweden</option>
-    <option value="NZ">🇳🇿 New Zealand</option>
-  </select>
-  <div id="worldFilters" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"></div>
-  <div id="worldGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:15px;"></div>
-  <p style="font-size:12px;color:#888;margin-top:10px;">Disclaimer: DealDhamaka is not affiliated with any brand. All offers are from public official offer pages. Discount is decided by the brand. Check terms on official site.</p>
-</div>
 <div class="filters">
 <button class="active" onclick="filterCat('all',this)">All Deals (20+)</button>
 <button onclick="filterCat('bank',this)">Bank</button>
@@ -918,82 +877,6 @@ document.getElementById('installBtn').addEventListener('click', async () => {
 window.addEventListener('appinstalled', () => {
   document.getElementById('installBox').style.display = 'none';
 });
-  // ===== WORLDWIDE COUPONS - NEW - ADDED, OLD COUPONS NOT REMOVED =====
-const worldCoupons = [
-  // RECHARGE / BILLS
-  {title:"Mobile Recharge Offers - All Operators", cat:"recharge", country:"all", code:"NO CODE NEEDED", off:"Up to 20% OFF", desc:"Jio, Airtel, Vi, BSNL, International Top-up. Check official recharge offers page.", link:"https://www.jio.com/selfcare/recharge/mobility/", img:"https://www.google.com/s2/favicons?domain=jio.com&sz=128"},
-  {title:"Electricity Bill Payment Offers", cat:"electricity", country:"all", code:"NO CODE NEEDED", off:"Cashback Offers", desc:"Pay electricity bill on PhonePe / Paytm / Amazon Pay - check cashback offers.", link:"https://www.phonepe.com/", img:"https://www.google.com/s2/favicons?domain=phonepe.com&sz=128"},
-  {title:"Gas / LPG Booking Offers", cat:"gas", country:"IN", code:"NO CODE NEEDED", off:"Cashback Offers", desc:"Indane, HP Gas, Bharat Gas booking offers on official apps.", link:"https://www.paytm.com/", img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128"},
-  {title:"Fuel / Petrol / Diesel Offers", cat:"fuel", country:"all", code:"NO CODE NEEDED", off:"Up to 5% Cashback", desc:"Fuel offers on credit cards & apps. Check card offers page.", link:"https://www.hdfcbank.com/", img:"https://www.google.com/s2/favicons?domain=hdfcbank.com&sz=128"},
-  {title:"EMI Offers - No Cost EMI", cat:"emi", country:"all", code:"NO CODE NEEDED", off:"No Cost EMI", desc:"No Cost EMI on Amazon, Flipkart, Apple, Samsung. Check product page.", link:"https://www.amazon.in/", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
-  {title:"Broadband / Fiber Offers", cat:"broadband", country:"all", code:"NO CODE NEEDED", off:"Free Installation", desc:"JioFiber, Airtel Xstream, ACT, BSNL - Check plans & free installation.", link:"https://www.jio.com/fiber", img:"https://www.google.com/s2/favicons?domain=jio.com&sz=128"},
-  {title:"DTH / Cable Offers", cat:"dth", country:"IN", code:"NO CODE NEEDED", off:"Up to 30% OFF", desc:"Tata Play, Airtel DTH, Dish D2H recharge offers.", link:"https://www.tataplay.com/", img:"https://www.google.com/s2/favicons?domain=tataplay.com&sz=128"},
-
-  // MOVIE / SPORTS / OTT / PUB / EVENTS
-  {title:"Movie Tickets Offers", cat:"movies", country:"all", code:"NO CODE NEEDED", off:"B1G1 Offers", desc:"BookMyShow, PVR, INOX - Bank B1G1 offers. Check offers page.", link:"https://in.bookmyshow.com/offers", img:"https://www.google.com/s2/favicons?domain=bookmyshow.com&sz=128"},
-  {title:"Sports Tickets Offers", cat:"sports", country:"all", code:"NO CODE NEEDED", off:"Early Bird OFF", desc:"Cricket, Football, IPL, EPL tickets on official ticketing partners.", link:"https://in.bookmyshow.com/sports", img:"https://www.google.com/s2/favicons?domain=bookmyshow.com&sz=128"},
-  {title:"OTT Platforms Offers", cat:"ott", country:"all", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"Netflix, Prime Video, Disney+ Hotstar, SonyLIV, Zee5 - Annual plan offers.", link:"https://www.netflix.com/", img:"https://www.google.com/s2/favicons?domain=netflix.com&sz=128"},
-  {title:"Pub / Nightlife / Events Tickets", cat:"pub", country:"all", code:"NO CODE NEEDED", off:"Up to 40% OFF", desc:"District, BookMyShow Live, Zomato Live - Pub & event entry offers.", link:"https://www.district.in/", img:"https://www.google.com/s2/favicons?domain=district.in&sz=128"},
-
-  // TRAVEL
-  {title:"Flight Tickets Coupons", cat:"flights", country:"all", code:"NO CODE NEEDED", off:"Up to 25% OFF", desc:"MakeMyTrip, Skyscanner, Ixigo, Goibibo - Flight sale page.", link:"https://www.makemytrip.com/flights/", img:"https://www.google.com/s2/favicons?domain=makemytrip.com&sz=128"},
-  {title:"Bus Tickets Coupons", cat:"bus", country:"all", code:"NO CODE NEEDED", off:"Up to 20% OFF", desc:"RedBus, AbhiBus, FlixBus - Bus offers page.", link:"https://www.redbus.in/", img:"https://www.google.com/s2/favicons?domain=redbus.in&sz=128"},
-  {title:"Train Tickets Offers", cat:"train", country:"all", code:"NO CODE NEEDED", off:"Zero Convenience Fee", desc:"IRCTC, Trainline, Eurail - Check official offers.", link:"https://www.irctc.co.in/", img:"https://www.google.com/s2/favicons?domain=irctc.co.in&sz=128"},
-  {title:"Cabs / Taxi Coupons", cat:"cabs", country:"all", code:"NO CODE NEEDED", off:"Up to 30% OFF", desc:"Ola, Uber, Rapido, Bolt, Grab - First ride & daily offers.", link:"https://www.uber.com/", img:"https://www.google.com/s2/favicons?domain=uber.com&sz=128"},
-  {title:"Hotels Booking Coupons", cat:"hotels", country:"all", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"Booking.com, Agoda, OYO, MakeMyTrip Hotels - Member deals.", link:"https://www.booking.com/", img:"https://www.google.com/s2/favicons?domain=booking.com&sz=128"},
-  {title:"Forex / Currency Exchange Coupons", cat:"forex", country:"all", code:"NO CODE NEEDED", off:"Zero Margin Offers", desc:"BookMyForex, Thomas Cook, Wise - Compare rates, zero margin offers.", link:"https://www.bookmyforex.com/", img:"https://www.google.com/s2/favicons?domain=bookmyforex.com&sz=128"},
-  {title:"Currency Exchange - International Cards", cat:"forex", country:"all", code:"NO CODE NEEDED", off:"0% Forex Markup", desc:"Niyo, Wise, Revolut - Zero forex markup cards.", link:"https://wise.com/", img:"https://www.google.com/s2/favicons?domain=wise.com&sz=128"},
-  {title:"Car / Bike Rental Offers", cat:"rental", country:"all", code:"NO CODE NEEDED", off:"Up to 40% OFF", desc:"Zoomcar, Revv, Avis, Sixt - Rental offers.", link:"https://www.zoomcar.com/", img:"https://www.google.com/s2/favicons?domain=zoomcar.com&sz=128"},
-
-  // BANK / CARD
-  {title:"Credit Card Offers - All Banks", cat:"creditcard", country:"all", code:"NO CODE NEEDED", off:"Up to 10% Instant Discount", desc:"HDFC, ICICI, SBI, Kotak, Axis, Amex - Check card offers page.", link:"https://www.hdfcbank.com/personal/pay/cards", img:"https://www.google.com/s2/favicons?domain=hdfcbank.com&sz=128"},
-  {title:"Bank Coupons - Savings Account Offers", cat:"bank", country:"all", code:"NO CODE NEEDED", off:"Cashback Offers", desc:"Zero balance, cashback, welcome offers on new accounts.", link:"https://www.kotak.com/", img:"https://www.google.com/s2/favicons?domain=kotak.com&sz=128"},
-  {title:"Insurance Offers - Health / Car / Travel", cat:"insurance", country:"all", code:"NO CODE NEEDED", off:"Up to 20% OFF", desc:"Policybazaar, Ditto, Acko - Compare & save.", link:"https://www.policybazaar.com/", img:"https://www.google.com/s2/favicons?domain=policybazaar.com&sz=128"},
-
-  // FOOD / SHOPPING
-  {title:"Food Platforms Coupons", cat:"food", country:"all", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"Zomato, Swiggy, Uber Eats, DoorDash, Deliveroo - Restaurant offers.", link:"https://www.zomato.com/", img:"https://www.google.com/s2/favicons?domain=zomato.com&sz=128"},
-  {title:"Online Shopping Coupons", cat:"shopping", country:"all", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon, Flipkart, Myntra, Ajio, eBay, AliExpress - Sale page.", link:"https://www.amazon.in/", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
-  {title:"Offline Shopping / Mall Coupons", cat:"offline", country:"all", code:"NO CODE NEEDED", off:"In-Store Offers", desc:"Show this page in store. Check brand store offers - Zara, H&M, Reliance Trends.", link:"https://www.google.com/maps", img:"https://www.google.com/s2/favicons?domain=google.com&sz=128"},
-  {title:"Men Fashion Coupons", cat:"men", country:"all", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"Men shirts, jeans, shoes - Myntra, Ajio, ASOS, Nike.", link:"https://www.myntra.com/men", img:"https://www.google.com/s2/favicons?domain=myntra.com&sz=128"},
-  {title:"Women Fashion Coupons", cat:"women", country:"all", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"Women dresses, sarees, beauty - Nykaa, Myntra, Ajio.", link:"https://www.myntra.com/women", img:"https://www.google.com/s2/favicons?domain=myntra.com&sz=128"},
-  {title:"Boys / Girls / Kids Coupons", cat:"kids", country:"all", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"Kids wear, toys, school - FirstCry, Hopscotch, Amazon Kids.", link:"https://www.firstcry.com/", img:"https://www.google.com/s2/favicons?domain=firstcry.com&sz=128"},
-  {title:"Baby Care Coupons", cat:"baby", country:"all", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"Diapers, baby food - FirstCry, Amazon, Babyhug.", link:"https://www.firstcry.com/", img:"https://www.google.com/s2/favicons?domain=firstcry.com&sz=128"},
-  {title:"Pets Coupons - Food & Care", cat:"pets", country:"all", code:"NO CODE NEEDED", off:"Up to 40% OFF", desc:"Dog & Cat food, toys - Heads Up For Tails, Amazon Pets, Chewy.", link:"https://www.amazon.in/pets", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
-  {title:"Grocery Coupons", cat:"grocery", country:"all", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"BigBasket, Blinkit, Zepto, Instamart, Walmart Grocery.", link:"https://www.bigbasket.com/", img:"https://www.google.com/s2/favicons?domain=bigbasket.com&sz=128"},
-  {title:"Electronics Coupons", cat:"electronics", country:"all", code:"NO CODE NEEDED", off:"Up to 75% OFF", desc:"Mobiles, laptops, TV - Amazon, Flipkart, Best Buy, Croma.", link:"https://www.amazon.in/electronics", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
-  {title:"Beauty / Salon Coupons", cat:"beauty", country:"all", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"Nykaa, Lakme Salon, Sephora - Beauty offers.", link:"https://www.nykaa.com/", img:"https://www.google.com/s2/favicons?domain=nykaa.com&sz=128"},
-  {title:"Health / Pharmacy Coupons", cat:"health", country:"all", code:"NO CODE NEEDED", off:"Up to 30% OFF", desc:"PharmEasy, 1mg, Netmeds, CVS - Medicine offers.", link:"https://pharmeasy.in/", img:"https://www.google.com/s2/favicons?domain=pharmeasy.in&sz=128"},
-  {title:"Education / Courses Coupons", cat:"education", country:"all", code:"NO CODE NEEDED", off:"Up to 90% OFF", desc:"Udemy, Coursera, Unacademy, Byjus - Course sale.", link:"https://www.udemy.com/", img:"https://www.google.com/s2/favicons?domain=udemy.com&sz=128"},
-  {title:"Gym / Fitness Coupons", cat:"fitness", country:"all", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"Cult.fit, Golds Gym, Decathlon - Fitness offers.", link:"https://www.cult.fit/", img:"https://www.google.com/s2/favicons?domain=cult.fit&sz=128"},
-  {title:"Home / Furniture Coupons", cat:"home", country:"all", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"IKEA, Pepperfry, Urban Ladder, Amazon Home.", link:"https://www.ikea.com/", img:"https://www.google.com/s2/favicons?domain=ikea.com&sz=128"},
-  {title:"Flowers / Gifts Coupons", cat:"gifts", country:"all", code:"NO CODE NEEDED", off:"Up to 30% OFF", desc:"Ferns N Petals, FlowerAura, Amazon Gifts.", link:"https://www.fnp.com/", img:"https://www.google.com/s2/favicons?domain=fnp.com&sz=128"},
-  {title:"Gaming Coupons", cat:"gaming", country:"all", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Steam, PlayStation, Xbox, Epic Games - Game sale.", link:"https://store.steampowered.com/", img:"https://www.google.com/s2/favicons?domain=steampowered.com&sz=128"},
-  {title:"Software / Cloud / Hosting Coupons", cat:"software", country:"all", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"Hostinger, GoDaddy, Canva Pro, Microsoft 365.", link:"https://www.hostinger.in/", img:"https://www.google.com/s2/favicons?domain=hostinger.in&sz=128"},
-  {title:"Jobs / Matrimony Offers", cat:"jobs", country:"IN", code:"NO CODE NEEDED", off:"Free Trial", desc:"Naukri, LinkedIn Premium, Shaadi.com - Premium trial offers.", link:"https://www.naukri.com/", img:"https://www.google.com/s2/favicons?domain=naukri.com&sz=128"},
-  {title:"FASTag / Toll / Metro Card Offers", cat:"toll", country:"IN", code:"NO CODE NEEDED", off:"Cashback Offers", desc:"NHAI FASTag, Paytm FASTag, Metro card recharge offers.", link:"https://www.paytm.com/fastag", img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128"},
-  {title:"Oil / Lubricant Coupons", cat:"oil", country:"all", code:"NO CODE NEEDED", off:"Up to 20% OFF", desc:"Engine oil, cooking oil - Amazon, Flipkart, Shell.", link:"https://www.amazon.in/", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
-];
-
-let worldCat = 'all';
-function renderWorldCats(){
-  const cats = ['all','recharge','electricity','gas','fuel','emi','broadband','dth','movies','sports','ott','pub','flights','bus','train','cabs','hotels','forex','rental','creditcard','bank','insurance','food','shopping','offline','men','women','kids','baby','pets','grocery','electronics','beauty','health','education','fitness','home','gifts','gaming','software','jobs','toll','oil'];
-  const labels = {all:'All', recharge:'Recharge', electricity:'Electricity', gas:'Gas', fuel:'Fuel', emi:'EMI', broadband:'Broadband', dth:'DTH', movies:'Movies', sports:'Sports', ott:'OTT', pub:'Pub', flights:'Flights', bus:'Bus', train:'Train', cabs:'Cabs', hotels:'Hotels', forex:'Forex', rental:'Rental', creditcard:'Credit Card', bank:'Bank', insurance:'Insurance', food:'Food', shopping:'Shopping', offline:'Offline Shopping', men:'Men', women:'Women', kids:'Kids', baby:'Baby', pets:'Pets', grocery:'Grocery', electronics:'Electronics', beauty:'Beauty', health:'Health', education:'Education', fitness:'Fitness', home:'Home', gifts:'Gifts', gaming:'Gaming', software:'Software', jobs:'Jobs', toll:'FASTag / Toll', oil:'Oil'};
-  document.getElementById('worldFilters').innerHTML = cats.map(c=>`<button onclick="worldCat='${c}';filterWorld()" style="padding:8px 12px;border-radius:20px;border:1px solid #ddd;background:${worldCat===c?'#ffcc00':'#fff'};cursor:pointer;font-size:13px;">${labels[c]||c}</button>`).join('');
-}
-function filterWorld(){
-  renderWorldCats();
-  const country = document.getElementById('countryFilter').value;
-  const list = worldCoupons.filter(c => (worldCat==='all' || c.cat===worldCat) && (country==='all' || c.country==='all' || c.country===country));
-  document.getElementById('worldGrid').innerHTML = list.map(c=>`
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;">
-      <div style="display:flex;gap:10px;align-items:center;"><img src="${c.img}" style="width:48px;height:48px;border-radius:8px;object-fit:contain;"><div><b style="font-size:14px;">${c.title}</b><div style="font-size:12px;color:green;font-weight:bold;">${c.off}</div></div></div>
-      <p style="font-size:13px;color:#555;margin:8px 0;">${c.desc}</p>
-      <p style="font-size:13px;">Code: <b>${c.code}</b></p>
-      <a href="${c.link}" target="_blank" rel="nofollow sponsored" style="display:block;text-align:center;background:#111;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:8px;">Activate Offer →</a>
-    </div>`).join('') || '<p style="padding:20px;">No offers found for this filter. Try All Countries.</p>';
-}
-filterWorld();
-  
 </script>
 </body>
 </html>
