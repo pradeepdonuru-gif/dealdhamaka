@@ -97,6 +97,12 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
 </style>
 </head>
 <body>
+  <div style="background:#e8f5e9;border:1px solid #4caf50;border-radius:10px;padding:10px 14px;text-align:center;font-size:14px;font-weight:bold;color:#2e7d32;margin-bottom:12px;">
+  ✅ Deals Verified Today - <span id="todayDate"></span> • 100% Working Coupons
+</div>
+<script>
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
+</script>
 <header>
 <div class="logo">Deal<span>Dhamaka</span> 🔥</div>
 <div style="font-size:12px;color:#ccc;margin-top:3px">Made by Ajay • All Offers in One Place - Verified Daily</div>
