@@ -149,7 +149,7 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
 <!-- ===== AMAZON FASHION - 40-70% OFF - HANDBAGS ===== -->
 <section style="max-width:1600px;margin:auto;padding:10px 15px;">
 <div style="background:linear-gradient(90deg,#8b0000,#d32f2f);color:#fff;padding:20px;border-radius:12px;text-align:center;">
-<p style="font-size:12px;letter-spacing:1px;">AMAZON FASHION - ULTIMATE BRAND SALE - Dec 10-15</p>
+<p style="font-size:12px;letter-spacing:1px;">AMAZON FASHION - ULTIMATE BRAND SALE - LIMITED TIME OFFER</p>
 <h2 style="font-size:28px;margin:8px 0;">40-70% OFF - Handbags & Fashion</h2>
 <p style="font-size:13px;">Totes, Sling Bags & More - Min. 45% OFF - Wedding Selection</p>
 <p style="background:#ffcc00;color:#000;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px;margin-top:10px;">GIO | HIDESIGN | GUESS | ALDO | LAVIE | ZOUK | FASTRACK | ALLEN SOLLY</p>
@@ -762,6 +762,7 @@ currentCat=cat;
 document.querySelectorAll('nav button, .filters button').forEach(b=>b.classList.remove('active'));
 if(btn) btn.classList.add('active');
 render();
+if(cat==='all') document.getElementById('grid').scrollIntoView({behavior:'smooth'});
 }
 function render(){
 let q=document.getElementById('searchInput').value.toLowerCase();
@@ -818,21 +819,24 @@ coupons.unshift({title:t,cat:cat,code:code,off:off,old:"₹999",price:"Best Pric
 render();
 alert('Great Ajay! Your Coupon is Live Now 🔥');
 }
-render();
-  setTimeout(function(){
-  if(window.cuelinks) window.cuelinks();
-}, 2000);
-</script>
-  <script type="text/javascript">
-    var cId =  "341609";
-
+<script type="text/javascript">
+    var cId = "341609";
     (function(d, t) {
       var s = document.createElement("script");
       s.type = "text/javascript";
       s.async = true;
-      s.src = (document.location.protocol == "https:" ? "https://cdn0.cuelinks.com/js/" : "http://cdn0.cuelinks.com/js/")  + "cuelinksv2.js";
+      s.src = (document.location.protocol == "https:" ? "https://cdn0.cuelinks.com/js/" : "http://cdn0.cuelinks.com/js/") + "cuelinksv2.js";
       document.getElementsByTagName("body")[0].appendChild(s);
     }());
+</script>
+<script>
+render();
+setTimeout(function(){
+  if(window.cuelinks) window.cuelinks();
+}, 2000);
+setTimeout(function(){
+  if(window.cuelinks) window.cuelinks();
+}, 5000);
 </script>
   <a href="https://whatsapp.com/channel/0029Vb9QJQUKwqSJHAPpTy2P" target="_blank" style="position:fixed;bottom:15px;right:15px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:999;">💬</a>
 <script>
