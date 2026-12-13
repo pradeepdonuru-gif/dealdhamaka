@@ -770,8 +770,7 @@ function render(){
 let q=document.getElementById('searchInput').value.toLowerCase();
 let html='';
 coupons.filter(c=>(currentCat=='all'||c.cat==currentCat) && c.title.toLowerCase().includes(q)).forEach(c=>{
-html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><button class="grab" onclick="grabDeal('${c.code}','${c.link||''}')">Grab Deal →</button></div></div></div>`;
-});
+html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><a class="grab" href="${c.link||'https://www.amazon.in'}" target="_blank" rel="nofollow sponsored" onclick="copyCode('${c.code}')" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;});
 document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
 }
 function copyCode(code){
