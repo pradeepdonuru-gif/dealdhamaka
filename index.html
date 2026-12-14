@@ -964,19 +964,18 @@ function copyCode(code){
   t.style.display='block';
   setTimeout(()=>t.style.display='none',2000);
 }
-  function deleteCoupon(id) {
-  if (!id) return;
-  if (!confirm("Delete this custom coupon?")) return;
-  coupons = coupons.filter(function(c) { return c.id !== id; });
-  try {
-    var saved = JSON.parse(localStorage.getItem('dealdhamaka_custom') || "[]");
-    if (Array.isArray(saved)) {
-      saved = saved.filter(function(c) { return c && c.id !== id; });
-      localStorage.setItem('dealdhamaka_custom', JSON.stringify(saved));
-    }
-  } catch (e) { console.log("Delete save failed", e); }
-  render();
+  function render(){
+  let q=document.getElementById('searchInput').value.toLowerCase();
+  let html='';
+  coupons.filter(c=>(currentCat=='all'||c.cat==currentCat) && c.title.toLowerCase().includes(q)).forEach(c=>{
+    let delBtn = c.isCustom 
+      ? `<button onclick="deleteCoupon('${c.id}')" style="background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;cursor:pointer;float:right;">🗑️ Delete</button>` 
+      : '';
+    html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body">${delBtn}<span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><a class="grab" href="${c.link||'https://amazon.in'}" target="_blank" rel="nofollow sponsored" onclick="copyCode('${c.code}')" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;
+  });
+  document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
 }
+
 function grabDeal(code,link){
   if(code!=="NO CODE NEEDED"){ navigator.clipboard.writeText(code); }
 
@@ -1032,17 +1031,20 @@ function addCoupon() {
     domain = new URL(link).hostname.replace("www.", "");
   } catch (e) {}
 
-  var newCoupon = {
+    var newCoupon = {
+    id: 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
+    isCustom: true,
     title: t,
     cat: cat,
     code: code,
     off: off,
     old: "₹999",
     price: "Best Price",
-    img: "https://www.google.com/s2/favicons?domain=" + domain + "&sz=128",
+    img: "https://google.com" + domain + "&sz=128",
     desc: "Added by Ajay • Just Now • Verify in App",
     link: link
   };
+
 
   coupons.unshift(newCoupon);
 
