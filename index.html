@@ -871,11 +871,12 @@ let coupons = [
 ];
 let currentCat='all';
 function filterCat(cat,btn){
-currentCat=cat;
-document.querySelectorAll('nav button, .filters button').forEach(b=>b.classList.remove('active'));
-if(btn) btn.classList.add('active');
-render();
-if(cat!=='all') document.getElementById('grid').scrollIntoView({behavior:'smooth'});
+  currentCat=cat;
+  document.querySelectorAll('.filters button, nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  render();
+  var gridEl=document.getElementById('grid');
+  if(gridEl){ gridEl.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
 function render(){
 let q=document.getElementById('searchInput').value.toLowerCase();
