@@ -1174,7 +1174,19 @@ function filterWorld(){
   const grid=document.getElementById('worldGrid'); if(!grid) return;
   grid.innerHTML=list.map(c=>'<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;"><div style="display:flex;gap:10px;align-items:center;"><img src="'+c.img+'" style="width:48px;height:48px;border-radius:8px;object-fit:contain;"><div><b style="font-size:14px;">'+c.title+'</b><div style="font-size:12px;color:green;font-weight:bold;">'+c.off+' • '+countryName(c.country)+'</div></div></div><p style="font-size:13px;color:#555;margin:8px 0;">'+c.desc+'</p><p style="font-size:13px;">Code: <b>'+c.code+'</b></p><a href="'+c.link+'" target="_blank" rel="nofollow sponsored" style="display:block;text-align:center;background:#111;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:8px;">Activate Offer in '+countryName(c.country)+'</a></div>').join('')||'<p style="padding:20px;">No offers for '+countryName(userCountry)+' in this category yet. Try All categories.</p>';
 }
+// ===== FIX: Show coupons INSTANTLY, don't wait for IP detection =====
+try{ filterWorld(); }catch(e){}
 try{ detectCountry(false); }catch(e){ filterWorld(); }
+setTimeout(function(){
+  try{
+    var msg=document.getElementById('geoMsg');
+    var grid=document.getElementById('worldGrid');
+    if(msg && msg.textContent.indexOf('Detecting')!==-1){
+      msg.textContent='📍 Showing offers for: '+countryName(userCountry)+' - Change country above if wrong.';
+    }
+    if(grid && grid.innerHTML.trim()===''){ filterWorld(); }
+  }catch(e){}
+}, 2500);
 </script>
 </body>
 </html>
