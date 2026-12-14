@@ -712,13 +712,38 @@ setTimeout(()=>{
 </section>
 
 <div class="form-box" id="submit">
-<h3>➕ Add Your Coupon (Daily New Coupons)</h3>
-<p style="font-size:12px;color:#666">If your coupon is genuine, it will be visible to everyone.</p>
-<input id="cTitle" placeholder="Ex: Zomato 50% Off">
-<select id="cCat"><option value="food">Food</option><option value="bank">Bank</option><option value="shopping">Shopping</option><option value="recharge">Recharge</option></select>
-<input id="cCode" placeholder="Coupon Code - Ex: ZOMATO50">
-<input id="cOff" placeholder="Discount - Ex: 50% OFF">
-<button onclick="addCoupon()">Add Coupon Live →</button>
+  <h3>➕ Add Your Coupon (Daily New Coupons)</h3>
+  <p style="font-size:12px;color:#666">If your coupon is genuine, it will be visible to everyone.</p>
+  <input id="cTitle" placeholder="Ex: Zomato 50% Off">
+  <select id="cCat">
+    <option value="bank">Bank</option>
+    <option value="food">Food</option>
+    <option value="shopping">Shopping</option>
+    <option value="recharge">Recharge</option>
+    <option value="electricity">Electricity Bill</option>
+    <option value="gas">Gas / LPG</option>
+    <option value="water">Water Bill</option>
+    <option value="emi">EMI / Loan</option>
+    <option value="broadband">Broadband</option>
+    <option value="ott">OTT</option>
+    <option value="sim">SIM / Port</option>
+    <option value="dth">DTH / Cable</option>
+    <option value="grocery">Grocery / Daily</option>
+    <option value="gold">Gold</option>
+    <option value="silver">Silver</option>
+    <option value="fuel">Fuel / Petrol</option>
+    <option value="oil">Oil / Gas</option>
+    <option value="upi">UPI Offers</option>
+    <option value="pharmacy">Pharmacy / Hospital</option>
+    <option value="travel">Travel</option>
+    <option value="fastag">FASTag / Toll</option>
+    <option value="insurance">Insurance</option>
+    <option value="education">Education</option>
+  </select>
+  <input id="cCode" placeholder="Coupon Code - Ex: ZOMATO50 (Type NO CODE NEEDED if no code)">
+  <input id="cOff" placeholder="Discount - Ex: 50% OFF">
+  <input id="cLink" placeholder="Brand Website URL - Ex: https://zomato.com">
+  <button onclick="addCoupon()">Add Coupon Live →</button>
 </div>
   <div class="info-box">
   <h3>📖 Money Saving Guides</h3>
