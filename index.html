@@ -1075,7 +1075,18 @@ function addCoupon() {
   if (gridEl) gridEl.scrollIntoView({behavior:'smooth'});
   alert('Great Ajay! Your Coupon is Saved & Live Now 🔥');
 }
-
+function deleteCoupon(id) {
+  if (!id) return;
+  coupons = coupons.filter(function(c) { return c.id !== id; });
+  try {
+    var saved = JSON.parse(localStorage.getItem('dealdhamaka_custom') || "[]");
+    if (Array.isArray(saved)) {
+      saved = saved.filter(function(c) { return c && c.id !== id; });
+      localStorage.setItem('dealdhamaka_custom', JSON.stringify(saved));
+    }
+  } catch (e) { console.log("Delete save failed", e); }
+  render();
+}
 
 </script>
 <script type="text/javascript">
