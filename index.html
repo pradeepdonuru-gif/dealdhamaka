@@ -1182,11 +1182,15 @@ function renderWorldCats(){
   const el=document.getElementById('worldFilters'); if(!el) return;
   el.innerHTML=cats.map(c=>'<button onclick="worldCat=\''+c+'\';filterWorld()" style="padding:8px 12px;border-radius:20px;border:1px solid #ddd;background:'+(worldCat===c?'#ffcc00':'#fff')+';cursor:pointer;font-size:13px;">'+(labels[c]||c)+'</button>').join('');
 }
+  function escapeHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function filterWorld(){
   renderWorldCats();
   const list=worldCoupons.filter(c=>(worldCat==='all'||c.cat===worldCat)&&(c.country==='all'||c.country===userCountry));
   const grid=document.getElementById('worldGrid'); if(!grid) return;
-  grid.innerHTML=list.map(c=>'<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;"><div style="display:flex;gap:10px;align-items:center;"><img src="'+c.img+'" style="width:48px;height:48px;border-radius:8px;object-fit:contain;"><div><b style="font-size:14px;">'+c.title+'</b><div style="font-size:12px;color:green;font-weight:bold;">'+c.off+' • '+countryName(c.country)+'</div></div></div><p style="font-size:13px;color:#555;margin:8px 0;">'+c.desc+'</p><p style="font-size:13px;">Code: <b>'+c.code+'</b></p><a href="'+c.link+'" target="_blank" rel="nofollow sponsored" style="display:block;text-align:center;background:#111;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:8px;">Activate Offer in '+countryName(c.country)+'</a></div>').join('')||'<p style="padding:20px;">No offers for '+countryName(userCountry)+' in this category yet. Try All categories.</p>';
+  grid.innerHTML=list.map(c=>{
+    const codeLine = (c.code && c.code!=='NO CODE NEEDED') ? '<p style="font-size:13px;">Code: <b>'+escapeHtml(c.code)+'</b> <button onclick="copyCode(\''+escapeHtml(c.code)+'\')" style="background:#ffcc00;border:none;padding:4px 10px;border-radius:6px;font-weight:bold;cursor:pointer;margin-left:6px;">Copy</button></p>' : '<p style="font-size:13px;color:#0a7a42;font-weight:bold;">✅ No code needed - Discount on official site</p>';
+    return '<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;"><div style="display:flex;gap:10px;align-items:center;"><img src="'+escapeHtml(c.img)+'" style="width:48px;height:48px;border-radius:8px;object-fit:contain;" alt=""><div><b style="font-size:14px;">'+escapeHtml(c.title)+'</b><div style="font-size:12px;color:green;font-weight:bold;">'+escapeHtml(c.off)+' • '+escapeHtml(countryName(c.country))+'</div></div></div><p style="font-size:13px;color:#555;margin:8px 0;">'+escapeHtml(c.desc)+'</p>'+codeLine+'<a href="'+escapeHtml(c.link)+'" target="_blank" rel="nofollow sponsored noopener noreferrer" style="display:block;text-align:center;background:#111;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:8px;">Activate Offer in '+escapeHtml(countryName(c.country))+'</a></div>';
+  }).join('')||'<p style="padding:20px;">No offers for '+escapeHtml(countryName(userCountry))+' in this category yet. Try All categories.</p>';
 }
 // ===== FIX: Show coupons INSTANTLY, don't wait for IP detection =====
 // ===== FIX: Worldwide MUST show instantly, even if ipapi fails =====
