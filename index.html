@@ -293,11 +293,30 @@ setInterval(()=>{
 </script>
 </div>
 <div class="filters">
-<button class="active" onclick="filterCat('all',this)">All Deals (20+)</button>
+<button class="active" onclick="filterCat('all',this)">All Deals (70+)</button>
 <button onclick="filterCat('bank',this)">Bank</button>
 <button onclick="filterCat('food',this)">Food</button>
 <button onclick="filterCat('shopping',this)">Shopping</button>
 <button onclick="filterCat('recharge',this)">Recharge</button>
+<button onclick="filterCat('electricity',this)">Electricity Bill</button>
+<button onclick="filterCat('gas',this)">Gas / LPG</button>
+<button onclick="filterCat('water',this)">Water Bill</button>
+<button onclick="filterCat('emi',this)">EMI / Loan</button>
+<button onclick="filterCat('broadband',this)">Broadband</button>
+<button onclick="filterCat('ott',this)">OTT</button>
+<button onclick="filterCat('sim',this)">SIM / Port</button>
+<button onclick="filterCat('dth',this)">DTH / Cable</button>
+<button onclick="filterCat('grocery',this)">Grocery / Daily</button>
+<button onclick="filterCat('gold',this)">Gold</button>
+<button onclick="filterCat('silver',this)">Silver</button>
+<button onclick="filterCat('fuel',this)">Fuel / Petrol</button>
+<button onclick="filterCat('oil',this)">Oil / Gas</button>
+<button onclick="filterCat('upi',this)">UPI Offers</button>
+<button onclick="filterCat('pharmacy',this)">Pharmacy / Hospital</button>
+<button onclick="filterCat('travel',this)">Travel</button>
+<button onclick="filterCat('fastag',this)">FASTag / Toll</button>
+<button onclick="filterCat('insurance',this)">Insurance</button>
+<button onclick="filterCat('education',this)">Education</button>
 </div>
   <!-- ===== AMAZON ELECTRIC VEHICLES - GREEN SUNNY & TOP BRANDS ===== -->
 <section style="max-width:1600px;margin:auto;padding:10px 15px;">
@@ -765,6 +784,90 @@ let coupons = [
 {title:"BigBasket - ₹150 OFF Grocery",cat:"shopping",code:"BB150",off:"₹150 OFF",old:"₹999",price:"₹849",img:"https://www.google.com/s2/favicons?domain=bigbasket.com&sz=128",desc:"First Order",link:"https://www.bigbasket.com"},
 {title:"Blinkit - FREE Delivery",cat:"food",code:"BLINKFREE",off:"FREE DEL",old:"₹49",price:"₹0",img:"https://www.google.com/s2/favicons?domain=blinkit.com&sz=128",desc:"10 Mins Delivery",link:"https://www.blinkit.com"},
 {title:"Zepto - ₹100 OFF",cat:"food",code:"ZEPTO100",off:"₹100 OFF",old:"₹499",price:"₹399",img:"https://www.google.com/s2/favicons?domain=zepto.com&sz=128",desc:"Grocery Deals",link:"https://www.zepto.com"}
+// ===== ELECTRICITY BILL =====
+{title:"Electricity Bill Payment - Cashback on UPI",cat:"electricity",code:"NO CODE NEEDED",off:"Cashback",old:"₹1000",price:"Pay Bill",img:"https://www.google.com/s2/favicons?domain=phonepe.com&sz=128",desc:"Pay via PhonePe / Paytm / Amazon Pay. Cashback auto-credited in app. Check Offers section before paying.",link:"https://www.phonepe.com"},
+{title:"Electricity Bill - Amazon Pay Offer",cat:"electricity",code:"NO CODE NEEDED",off:"Cashback",old:"₹1000",price:"Pay Bill",img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128",desc:"Pay on Amazon Pay Bills. Offer varies by state board. No code needed.",link:"https://www.amazon.in"},
+{title:"Electricity Bill - Google Pay Offer",cat:"electricity",code:"NO CODE NEEDED",off:"Cashback",old:"₹1000",price:"Pay Bill",img:"https://www.google.com/s2/favicons?domain=pay.google.com&sz=128",desc:"Pay via GPay Bills. Scratch card / cashback if eligible.",link:"https://pay.google.com"},
+
+// ===== GAS / LPG =====
+{title:"LPG Gas Booking - Cashback",cat:"gas",code:"NO CODE NEEDED",off:"Cashback",old:"₹1100",price:"Book Now",img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128",desc:"Book Indane / HP / Bharat Gas on Paytm / PhonePe. Cashback in app.",link:"https://www.paytm.com"},
+{title:"PNG / Piped Gas Bill Payment",cat:"gas",code:"NO CODE NEEDED",off:"Cashback",old:"₹800",price:"Pay Bill",img:"https://www.google.com/s2/favicons?domain=phonepe.com&sz=128",desc:"Pay PNG bill on PhonePe / Amazon Pay. No code needed.",link:"https://www.phonepe.com"},
+
+// ===== WATER BILL =====
+{title:"Water Bill Payment - Cashback",cat:"water",code:"NO CODE NEEDED",off:"Cashback",old:"₹500",price:"Pay Bill",img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128",desc:"Pay Municipal Water Bill on Paytm / PhonePe / Amazon Pay.",link:"https://www.paytm.com"},
+{title:"HMWS&SB / Municipal Water Bill",cat:"water",code:"NO CODE NEEDED",off:"Cashback",old:"₹500",price:"Pay Bill",img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128",desc:"Hyderabad Water Board + All India Municipal Bills on Amazon Pay.",link:"https://www.amazon.in"},
+
+// ===== EMI / LOAN =====
+{title:"Credit Card EMI - No Cost EMI",cat:"emi",code:"NO CODE NEEDED",off:"No Cost EMI",old:"₹999",price:"FREE",img:"https://www.google.com/s2/favicons?domain=flipkart.com&sz=128",desc:"Flipkart / Amazon No Cost EMI on HDFC, ICICI, SBI, Axis Cards. Auto-applied at checkout.",link:"https://www.flipkart.com"},
+{title:"Personal Loan EMI - Check Offer",cat:"emi",code:"NO CODE NEEDED",off:"Low Interest",old:"14%",price:"Check",img:"https://www.google.com/s2/favicons?domain=hdfcbank.com&sz=128",desc:"Pre-approved loan offer in your bank app. Interest depends on CIBIL. No code.",link:"https://www.hdfcbank.com"},
+{title:"BNPL - Pay Later EMI Offer",cat:"emi",code:"NO CODE NEEDED",off:"0% Interest",old:"₹999",price:"FREE",img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128",desc:"Paytm Postpaid / Amazon Pay Later - Split into EMI, check eligibility in app.",link:"https://www.paytm.com"},
+
+// ===== MOBILE RECHARGE =====
+{title:"Jio Prepaid Recharge - Cashback",cat:"recharge",code:"NO CODE NEEDED",off:"Cashback",old:"₹299",price:"Recharge",img:"https://www.google.com/s2/favicons?domain=jio.com&sz=128",desc:"Recharge on MyJio / PhonePe / Paytm. Cashback in Offers tab.",link:"https://www.jio.com"},
+{title:"Airtel Prepaid Recharge - Cashback",cat:"recharge",code:"NO CODE NEEDED",off:"Cashback",old:"₹299",price:"Recharge",img:"https://www.google.com/s2/favicons?domain=airtel.in&sz=128",desc:"Recharge on Airtel Thanks App / PhonePe. No code needed.",link:"https://www.airtel.in"},
+{title:"Vi / BSNL Recharge - Cashback",cat:"recharge",code:"NO CODE NEEDED",off:"Cashback",old:"₹299",price:"Recharge",img:"https://www.google.com/s2/favicons?domain=myvi.in&sz=128",desc:"Recharge on Vi App / BSNL App / Paytm.",link:"https://www.myvi.in"},
+
+// ===== BROADBAND =====
+{title:"JioFiber Broadband - Free Installation",cat:"broadband",code:"NO CODE NEEDED",off:"Free Install",old:"₹1000",price:"FREE",img:"https://www.google.com/s2/favicons?domain=jio.com&sz=128",desc:"JioFiber 6-month plan - Installation + Router free on official site.",link:"https://www.jio.com"},
+{title:"Airtel Xstream Fiber - Extra Data",cat:"broadband",code:"NO CODE NEEDED",off:"Extra Data",old:"₹799",price:"₹799",img:"https://www.google.com/s2/favicons?domain=airtel.in&sz=128",desc:"Airtel Fiber - Free router + OTT benefits on long-term plans.",link:"https://www.airtel.in"},
+{title:"ACT Fibernet - First Month Offer",cat:"broadband",code:"NO CODE NEEDED",off:"1 Month Free",old:"₹1000",price:"Check",img:"https://www.google.com/s2/favicons?domain=actcorp.in&sz=128",desc:"ACT Hyderabad / Bangalore - Check plan offer on official site.",link:"https://www.actcorp.in"},
+
+// ===== OTT PLATFORMS =====
+{title:"JioHotstar - Annual Plan Offer",cat:"ott",code:"NO CODE NEEDED",off:"Up to 30% OFF",old:"₹1499",price:"₹999",img:"https://www.google.com/s2/favicons?domain=jiohotstar.com&sz=128",desc:"JioHotstar Premium - Bundle via Jio / TimesPrime cheaper.",link:"https://www.jiohotstar.com"},
+{title:"Netflix - Mobile Plan",cat:"ott",code:"NO CODE NEEDED",off:"₹149/mo",old:"₹199",price:"₹149",img:"https://www.google.com/s2/favicons?domain=netflix.com&sz=128",desc:"Netflix Mobile Plan - Pay via UPI / Card on official site.",link:"https://www.netflix.com"},
+{title:"Amazon Prime Video - Prime Offer",cat:"ott",code:"NO CODE NEEDED",off:"Prime ₹299",old:"₹599",price:"₹299",img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128",desc:"Prime Lite / Prime - Video + Delivery + Music.",link:"https://www.amazon.in"},
+{title:"SonyLIV / ZEE5 - Annual Offer",cat:"ott",code:"NO CODE NEEDED",off:"Up to 40% OFF",old:"₹999",price:"₹599",img:"https://www.google.com/s2/favicons?domain=sonyliv.com&sz=128",desc:"Annual plan cheaper on official app. Check TimesPrime bundle also.",link:"https://www.sonyliv.com"},
+
+// ===== SIM / PORT =====
+{title:"Jio New SIM - Free + Cashback",cat:"sim",code:"NO CODE NEEDED",off:"FREE SIM",old:"₹299",price:"FREE",img:"https://www.google.com/s2/favicons?domain=jio.com&sz=128",desc:"New Jio SIM - Home delivery + First recharge offer on MyJio.",link:"https://www.jio.com"},
+{title:"Airtel New SIM / Port to Airtel",cat:"sim",code:"NO CODE NEEDED",off:"FREE SIM",old:"₹299",price:"FREE",img:"https://www.google.com/s2/favicons?domain=airtel.in&sz=128",desc:"Port to Airtel - Free SIM + Cashback on first recharge.",link:"https://www.airtel.in"},
+{title:"Vi / BSNL Port Offer",cat:"sim",code:"NO CODE NEEDED",off:"FREE SIM",old:"₹299",price:"FREE",img:"https://www.google.com/s2/favicons?domain=myvi.in&sz=128",desc:"Port to Vi / BSNL - Check offer in store / app.",link:"https://www.myvi.in"},
+
+// ===== DTH / CABLE =====
+{title:"Tata Play DTH Recharge - Cashback",cat:"dth",code:"NO CODE NEEDED",off:"Cashback",old:"₹300",price:"Recharge",img:"https://www.google.com/s2/favicons?domain=tataplay.com&sz=128",desc:"Recharge on Tata Play App / PhonePe / Paytm. Cashback in app.",link:"https://www.tataplay.com"},
+{title:"Airtel DTH Recharge - Cashback",cat:"dth",code:"NO CODE NEEDED",off:"Cashback",old:"₹300",price:"Recharge",img:"https://www.google.com/s2/favicons?domain=airtel.in&sz=128",desc:"Airtel Digital TV Recharge - Offers on Airtel Thanks App.",link:"https://www.airtel.in"},
+{title:"Dish TV / d2h Recharge - Cashback",cat:"dth",code:"NO CODE NEEDED",off:"Cashback",old:"₹300",price:"Recharge",img:"https://www.google.com/s2/favicons?domain=dishtv.in&sz=128",desc:"Dish d2h Recharge on Paytm / PhonePe / Official App.",link:"https://www.dishtv.in"},
+
+// ===== GROCERY / DAILY USED =====
+{title:"Blinkit - Grocery 10 Min Delivery",cat:"grocery",code:"NO CODE NEEDED",off:"Free Delivery",old:"₹50",price:"FREE",img:"https://www.google.com/s2/favicons?domain=blinkit.com&sz=128",desc:"First order offer + Free delivery in app. Check Offers tab.",link:"https://www.blinkit.com"},
+{title:"Zepto - Grocery Offer",cat:"grocery",code:"NO CODE NEEDED",off:"Up to 50% OFF",old:"₹500",price:"Check",img:"https://www.google.com/s2/favicons?domain=zepto.com&sz=128",desc:"Daily essentials - Discount auto-applied in app.",link:"https://www.zepto.com"},
+{title:"BigBasket - Grocery Offer",cat:"grocery",code:"NO CODE NEEDED",off:"Up to 40% OFF",old:"₹1000",price:"Check",img:"https://www.google.com/s2/favicons?domain=bigbasket.com&sz=128",desc:"BigBasket - Bank + App offers on grocery.",link:"https://www.bigbasket.com"},
+{title:"Amazon Fresh - Grocery",cat:"grocery",code:"NO CODE NEEDED",off:"Up to 40% OFF",old:"₹1000",price:"Check",img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128",desc:"Amazon Fresh - Fruits, Vegetables, Daily Essentials.",link:"https://www.amazon.in"},
+
+// ===== GOLD =====
+{title:"Digital Gold - Tanishq / Malabar",cat:"gold",code:"NO CODE NEEDED",off:"0 Making*",old:"₹100",price:"Check",img:"https://www.google.com/s2/favicons?domain=tanishq.co.in&sz=128",desc:"Buy Digital Gold on PhonePe / Paytm Gold / Tanishq. Price = Live Market Price.",link:"https://www.tanishq.co.in"},
+{title:"Gold Jewellery - Making Charges Offer",cat:"gold",code:"NO CODE NEEDED",off:"Up to 50% OFF Making",old:"₹5000",price:"Check",img:"https://www.google.com/s2/favicons?domain=malabargoldanddiamonds.com&sz=128",desc:"Malabar / Kalyan / Tanishq - Making charge offer in store / site.",link:"https://www.malabargoldanddiamonds.com"},
+
+// ===== SILVER =====
+{title:"Silver Coins / Articles - Offer",cat:"silver",code:"NO CODE NEEDED",off:"Low Making",old:"₹500",price:"Check",img:"https://www.google.com/s2/favicons?domain=tanishq.co.in&sz=128",desc:"Silver Coins on Tanishq / Malabar / Amazon. Check live price.",link:"https://www.tanishq.co.in"},
+{title:"Digital Silver - PhonePe",cat:"silver",code:"NO CODE NEEDED",off:"Live Price",old:"₹100",price:"Check",img:"https://www.google.com/s2/favicons?domain=phonepe.com&sz=128",desc:"Buy Digital Silver from ₹10 on PhonePe. No code needed.",link:"https://www.phonepe.com"},
+
+// ===== FUEL / PETROL =====
+{title:"Petrol / Diesel - HP Pay Cashback",cat:"fuel",code:"NO CODE NEEDED",off:"Cashback",old:"₹100",price:"Check",img:"https://www.google.com/s2/favicons?domain=hppay.in&sz=128",desc:"Pay via HP Pay / IndianOil ONE App. Cashback / Points on fuel.",link:"https://www.hppay.in"},
+{title:"Fuel - IndianOil ONE App Offer",cat:"fuel",code:"NO CODE NEEDED",off:"Points",old:"₹100",price:"Check",img:"https://www.google.com/s2/favicons?domain=iocl.com&sz=128",desc:"IndianOil XTRAREWARDS - Earn points on Petrol / Diesel.",link:"https://www.iocl.com"},
+
+// ===== OIL / GAS (Cooking Oil) =====
+{title:"Cooking Oil - Fortune / Saffola Offer",cat:"oil",code:"NO CODE NEEDED",off:"Up to 30% OFF",old:"₹500",price:"Check",img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128",desc:"Sunflower / Groundnut Oil - Amazon Fresh / BigBasket / Blinkit.",link:"https://www.amazon.in"},
+{title:"CNG / Auto Gas - Cashback",cat:"oil",code:"NO CODE NEEDED",off:"Cashback",old:"₹500",price:"Check",img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128",desc:"Pay CNG bill on Paytm / PhonePe. Cashback in app.",link:"https://www.paytm.com"},
+
+// ===== UPI OFFERS =====
+{title:"PhonePe UPI - Scratch Card Offer",cat:"upi",code:"NO CODE NEEDED",off:"Cashback",old:"₹100",price:"FREE",img:"https://www.google.com/s2/favicons?domain=phonepe.com&sz=128",desc:"Pay via PhonePe UPI - Scratch cards on Recharge / Bills / Shopping.",link:"https://www.phonepe.com"},
+{title:"Google Pay UPI - Cashback Offer",cat:"upi",code:"NO CODE NEEDED",off:"Cashback",old:"₹100",price:"FREE",img:"https://www.google.com/s2/favicons?domain=pay.google.com&sz=128",desc:"GPay UPI - Offers in app. Pay merchant / Bills.",link:"https://pay.google.com"},
+{title:"Paytm UPI - Cashback Offer",cat:"upi",code:"NO CODE NEEDED",off:"Cashback",old:"₹100",price:"FREE",img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128",desc:"Paytm UPI - Cashback on Recharge, Bills, Shopping.",link:"https://www.paytm.com"},
+
+// ===== PHARMACY / HOSPITAL =====
+{title:"PharmEasy - Medicines Offer",cat:"pharmacy",code:"NO CODE NEEDED",off:"Up to 25% OFF",old:"₹500",price:"Check",img:"https://www.google.com/s2/favicons?domain=pharmeasy.in&sz=128",desc:"Order Medicines on PharmEasy / 1mg / Apollo 24/7. Discount auto-applied.",link:"https://www.pharmeasy.in"},
+{title:"Apollo Pharmacy - Medicines",cat:"pharmacy",code:"NO CODE NEEDED",off:"Up to 20% OFF",old:"₹500",price:"Check",img:"https://www.google.com/s2/favicons?domain=apollopharmacy.in&sz=128",desc:"Apollo 24/7 - Medicines + Lab Tests + Doctor Consult.",link:"https://www.apollopharmacy.in"},
+{title:"Netmeds / Tata 1mg - Lab Test Offer",cat:"pharmacy",code:"NO CODE NEEDED",off:"Up to 50% OFF Lab",old:"₹1000",price:"Check",img:"https://www.google.com/s2/favicons?domain=1mg.com&sz=128",desc:"Lab Tests + Health Checkup - Book on 1mg / Netmeds.",link:"https://www.1mg.com"},
+{title:"Hospital Health Checkup - Apollo",cat:"pharmacy",code:"NO CODE NEEDED",off:"Up to 40% OFF",old:"₹5000",price:"Check",img:"https://www.google.com/s2/favicons?domain=apollohospitals.com&sz=128",desc:"Full Body Checkup - Apollo / Medicover / Yashoda. Book on official site.",link:"https://www.apollohospitals.com"},
+
+// ===== YOU MISSED - I ADDED THESE =====
+{title:"FASTag Recharge - Cashback",cat:"fastag",code:"NO CODE NEEDED",off:"Cashback",old:"₹500",price:"Recharge",img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128",desc:"Recharge FASTag on Paytm / PhonePe / NHAI App.",link:"https://www.paytm.com"},
+{title:"Flight Booking - MakeMyTrip Offer",cat:"travel",code:"NO CODE NEEDED",off:"Up to ₹1200 OFF",old:"₹6000",price:"Check",img:"https://www.google.com/s2/favicons?domain=makemytrip.com&sz=128",desc:"Flights - Bank offer auto-applied at checkout.",link:"https://www.makemytrip.com"},
+{title:"Bus Booking - RedBus Offer",cat:"travel",code:"NO CODE NEEDED",off:"Up to ₹250 OFF",old:"₹1000",price:"Check",img:"https://www.google.com/s2/favicons?domain=redbus.in&sz=128",desc:"RedBus - First booking + Bank offers.",link:"https://www.redbus.in"},
+{title:"Train Booking - IRCTC Offer",cat:"travel",code:"NO CODE NEEDED",off:"Cashback",old:"₹1000",price:"Book",img:"https://www.google.com/s2/favicons?domain=irctc.co.in&sz=128",desc:"Train Tickets on IRCTC / ConfirmTkt. UPI / Card offers.",link:"https://www.irctc.co.in"},
+{title:"Health Insurance - PolicyBazaar",cat:"insurance",code:"NO CODE NEEDED",off:"Up to 20% OFF",old:"₹10000",price:"Check",img:"https://www.google.com/s2/favicons?domain=policybazaar.com&sz=128",desc:"Compare Health / Term / Car Insurance. Discount on official site.",link:"https://www.policybazaar.com"},
+{title:"Online Course - Udemy / Coursera",cat:"education",code:"NO CODE NEEDED",off:"Up to 90% OFF",old:"₹5000",price:"₹499",img:"https://www.google.com/s2/favicons?domain=udemy.com&sz=128",desc:"Courses on Udemy / Coursera / Physics Wallah - Sale price auto-applied.",link:"https://www.udemy.com"}
 ];
 let currentCat='all';
 function filterCat(cat,btn){
@@ -782,6 +885,14 @@ html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-bod
 document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
 }
 function copyCode(code){
+  if(code==="NO CODE NEEDED"){
+    let t=document.getElementById('toast');
+    if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:20px;z-index:999;font-size:14px;'; document.body.appendChild(t); }
+    t.textContent='✅ No code needed - Activate on official app!';
+    t.style.display='block';
+    setTimeout(()=>t.style.display='none',2200);
+    return;
+  }
   navigator.clipboard.writeText(code);
   let t=document.getElementById('toast');
   if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:20px;z-index:999;font-size:14px;'; document.body.appendChild(t); }
@@ -790,8 +901,7 @@ function copyCode(code){
   setTimeout(()=>t.style.display='none',2000);
 }
 function grabDeal(code,link){
-  navigator.clipboard.writeText(code);
-  if(link && link!==''){ window.open(link,'_blank'); return; }
+  if(code!=="NO CODE NEEDED"){ navigator.clipboard.writeText(code); }
 
   // Correct Site Map - No more Flipkart for all!
   let site = 'https://www.flipkart.com';
