@@ -897,6 +897,41 @@ let coupons = [
 {title:"Health Insurance - PolicyBazaar",cat:"insurance",code:"NO CODE NEEDED",off:"Up to 20% OFF",old:"₹10000",price:"Check",img:"https://www.google.com/s2/favicons?domain=policybazaar.com&sz=128",desc:"Compare Health / Term / Car Insurance. Discount on official site.",link:"https://www.policybazaar.com"},
 {title:"Online Course - Udemy / Coursera",cat:"education",code:"NO CODE NEEDED",off:"Up to 90% OFF",old:"₹5000",price:"₹499",img:"https://www.google.com/s2/favicons?domain=udemy.com&sz=128",desc:"Courses on Udemy / Coursera / Physics Wallah - Sale price auto-applied.",link:"https://www.udemy.com"}
 ];
+  // Load user-added coupons saved in this browser - must be BEFORE first render()
+// Load user-added coupons - must be BEFORE first render()
+try {
+  var savedCoupons = JSON.parse(localStorage.getItem('dealdhamaka_custom') || '[]');
+  if (Array.isArray(savedCoupons) && savedCoupons.length > 0) {
+    var seen = {};
+    coupons.forEach(function(c){ seen[(c.title + "|" + c.code)] = true; });
+    var freshSaved = savedCoupons.filter(function(c){
+      if (!c || !c.title || !c.code) return false;
+      var key = c.title + "|" + c.code;
+      if (seen[key]) return false;
+      seen[key] = true;
+      c.isCustom = true;
+      if (!c.id) c.id = 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      // Safety defaults - old saved coupons may miss these
+      if (!c.img) {
+        var d = "flipkart.com";
+        try { d = new URL(c.link || "https://www.flipkart.com").hostname.replace("www.", ""); } catch(e) {}
+        c.img = "https://www.google.com/s2/favicons?domain=" + d + "&sz=128";
+      }
+      if (!c.link) c.link = "https://www.flipkart.com";
+      if (!c.off) c.off = "Special Deal";
+      if (!c.old) c.old = "₹999";
+      if (!c.price) c.price = "Best Price";
+      if (!c.desc) c.desc = "Added by User • Verify in App";
+      if (!c.cat) c.cat = "shopping";
+      return true;
+    });
+    if (freshSaved.length > 0) {
+      coupons = freshSaved.concat(coupons);
+      // Save back once so new IDs are stable on next reload
+      try { localStorage.setItem('dealdhamaka_custom', JSON.stringify(savedCoupons)); } catch(e) {}
+    }
+  }
+} catch(e) { console.log("Saved coupons load failed", e); }
 let currentCat='all';
 function filterCat(cat,btn){
   currentCat=cat;
@@ -929,6 +964,19 @@ function copyCode(code){
   t.style.display='block';
   setTimeout(()=>t.style.display='none',2000);
 }
+  function deleteCoupon(id) {
+  if (!id) return;
+  if (!confirm("Delete this custom coupon?")) return;
+  coupons = coupons.filter(function(c) { return c.id !== id; });
+  try {
+    var saved = JSON.parse(localStorage.getItem('dealdhamaka_custom') || "[]");
+    if (Array.isArray(saved)) {
+      saved = saved.filter(function(c) { return c && c.id !== id; });
+      localStorage.setItem('dealdhamaka_custom', JSON.stringify(saved));
+    }
+  } catch (e) { console.log("Delete save failed", e); }
+  render();
+}
 function grabDeal(code,link){
   if(code!=="NO CODE NEEDED"){ navigator.clipboard.writeText(code); }
 
@@ -958,37 +1006,72 @@ function grabDeal(code,link){
   window.open(site,'_blank');
   alert('Coupon Copied! ✅ '+code+' - Site Opening');
 }
-function addCoupon(){
-let t=document.getElementById('cTitle').value;
-let code=document.getElementById('cCode').value;
-let off=document.getElementById('cOff').value;
-let cat=document.getElementById('cCat').value;
-if(!t||!code){alert('Please enter Title & Code, Ajay!');return;}
+function addCoupon() {
+  var tEl = document.getElementById('cTitle');
+  var codeEl = document.getElementById('cCode');
+  var offEl = document.getElementById('cOff');
+  var catEl = document.getElementById('cCat');
+  var linkEl = document.getElementById('cLink');
+  var t = tEl ? tEl.value.trim() : "";
+  var code = codeEl ? codeEl.value.trim().toUpperCase() : "";
+  var off = offEl ? offEl.value.trim() : "";
+  var cat = catEl ? catEl.value : "food";
+  var link = linkEl ? linkEl.value.trim() : "";
 
-let lower = t.toLowerCase();
-let domain = "flipkart.com";
-if(lower.includes("zomato")) domain = "zomato.com";
-else if(lower.includes("swiggy")) domain = "swiggy.com";
-else if(lower.includes("amazon")) domain = "amazon.in";
-else if(lower.includes("myntra")) domain = "myntra.com";
-else if(lower.includes("ajio")) domain = "ajio.com";
-else if(lower.includes("meesho")) domain = "meesho.com";
-else if(lower.includes("kotak")) domain = "kotak.com";
-else if(lower.includes("hdfc")) domain = "hdfcbank.com";
+  if (!t) { alert('Please enter Title!'); return; }
+  if (!code) { code = "NO CODE NEEDED"; }
+  if (!off) { off = "Special Deal"; }
+  if (!link) {
+    link = "https://www.flipkart.com";
+  } else if (link.indexOf("http://") !== 0 && link.indexOf("https://") !== 0) {
+    link = "https://" + link;
+  }
 
-coupons.unshift({
-  title: t,
-  cat: cat,
-  code: code,
-  off: off || "Special Deal",
-  old: "₹999",
-  price: "Best Price",
-  img: "https://google.com" + domain + "&sz=128",
-  desc: "Added by Ajay • Just Now • Verified",
-  link: "https://www." + domain
-});
-render();
-alert('Great Ajay! Your Coupon is Live Now 🔥');
+  var domain = "flipkart.com";
+  try {
+    domain = new URL(link).hostname.replace("www.", "");
+  } catch (e) {}
+
+  var newCoupon = {
+    title: t,
+    cat: cat,
+    code: code,
+    off: off,
+    old: "₹999",
+    price: "Best Price",
+    img: "https://www.google.com/s2/favicons?domain=" + domain + "&sz=128",
+    desc: "Added by Ajay • Just Now • Verify in App",
+    link: link
+  };
+
+  coupons.unshift(newCoupon);
+
+  // Save safely - will NOT crash if localStorage fails
+  try {
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem('dealdhamaka_custom') || "[]"); } catch(e) { saved = []; }
+    saved.unshift(newCoupon);
+    localStorage.setItem('dealdhamaka_custom', JSON.stringify(saved));
+  } catch(e) { console.log("Save failed, but coupon still live", e); }
+
+  // Clear form
+  if (tEl) tEl.value = '';
+  if (codeEl) codeEl.value = '';
+  if (offEl) offEl.value = '';
+  if (linkEl) linkEl.value = '';
+
+  // Reset filter to All + clear search so new coupon is visible on top
+  currentCat = 'all';
+  var searchEl = document.getElementById('searchInput');
+  if (searchEl) searchEl.value = "";
+  document.querySelectorAll('.filters button, nav button').forEach(function(b){ b.classList.remove('active'); });
+  var allBtn = document.querySelector('.filters button');
+  if (allBtn) allBtn.classList.add('active');
+
+  render();
+  var gridEl = document.getElementById('grid');
+  if (gridEl) gridEl.scrollIntoView({behavior:'smooth'});
+  alert('Great Ajay! Your Coupon is Saved & Live Now 🔥');
 }
 
 
