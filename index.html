@@ -292,6 +292,45 @@ setInterval(()=>{
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 </div>
+  <!-- ===== WORLDWIDE GEO COUPONS - NEW ===== -->
+<div style="background:#fff;padding:15px;margin:15px;border-radius:12px;">
+  <h3>🌍 Worldwide Coupons - Works In Your Country</h3>
+  <p id="geoMsg" style="font-size:13px;color:#0a7a42;font-weight:bold;">📍 Detecting your country...</p>
+    <select id="countryFilter" onchange="saveCountry(this.value)" style="padding:10px;width:100%;max-width:340px;border-radius:8px;">
+    <option value="auto">🌍 Auto Detect My Country</option>
+    <option value="IN">🇮🇳 India</option>
+    <option value="US">🇺🇸 USA</option>
+    <option value="UK">🇬🇧 UK</option>
+    <option value="AE">🇦🇪 UAE</option>
+    <option value="SA">🇸🇦 Saudi Arabia</option>
+    <option value="SG">🇸🇬 Singapore</option>
+    <option value="AU">🇦🇺 Australia</option>
+    <option value="CA">🇨🇦 Canada</option>
+    <option value="DE">🇩🇪 Germany</option>
+    <option value="FR">🇫🇷 France</option>
+    <option value="JP">🇯🇵 Japan</option>
+    <option value="KR">🇰🇷 South Korea</option>
+    <option value="MY">🇲🇾 Malaysia</option>
+    <option value="ID">🇮🇩 Indonesia</option>
+    <option value="TH">🇹🇭 Thailand</option>
+    <option value="PH">🇵🇭 Philippines</option>
+    <option value="VN">🇻🇳 Vietnam</option>
+    <option value="ZA">🇿🇦 South Africa</option>
+    <option value="BR">🇧🇷 Brazil</option>
+    <option value="MX">🇲🇽 Mexico</option>
+    <option value="NG">🇳🇬 Nigeria</option>
+    <option value="KE">🇰🇪 Kenya</option>
+    <option value="EG">🇪🇬 Egypt</option>
+    <option value="TR">🇹🇷 Turkey</option>
+    <option value="IT">🇮🇹 Italy</option>
+    <option value="ES">🇪🇸 Spain</option>
+    <option value="NL">🇳🇱 Netherlands</option>
+    <option value="SE">🇸🇪 Sweden</option>
+    <option value="NZ">🇳🇿 New Zealand</option>
+  </select>
+  <div id="worldFilters" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"></div>
+  <div id="worldGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:15px;"></div>
+</div>
 <div class="filters">
 <button class="active" onclick="filterCat('all',this)">All Deals (20+)</button>
 <button onclick="filterCat('bank',this)">Bank</button>
@@ -877,6 +916,265 @@ document.getElementById('installBtn').addEventListener('click', async () => {
 window.addEventListener('appinstalled', () => {
   document.getElementById('installBox').style.display = 'none';
 });
+  // ===== WORLDWIDE GEO COUPONS - PART 1 - DO NOT CLOSE YET =====
+const worldCoupons = [
+  // ---------- MOBILE RECHARGE / TOP-UP ----------
+  {title:"Mobile Recharge - India", cat:"recharge", country:"IN", code:"NO CODE NEEDED", off:"Recharge Offers", desc:"Jio, Airtel, Vi, BSNL - Check official recharge offers.", link:"https://www.jio.com/selfcare/recharge/mobility/", img:"https://www.google.com/s2/favicons?domain=jio.com&sz=128"},
+  {title:"Mobile Top-Up - USA", cat:"recharge", country:"US", code:"NO CODE NEEDED", off:"Top-Up Deals", desc:"T-Mobile, AT&T, Verizon, Mint Mobile - Check prepaid offers.", link:"https://www.t-mobile.com/offers", img:"https://www.google.com/s2/favicons?domain=t-mobile.com&sz=128"},
+  {title:"Mobile Top-Up - UK", cat:"recharge", country:"UK", code:"NO CODE NEEDED", off:"Top-Up Deals", desc:"EE, O2, Vodafone UK, Three - Check pay-as-you-go offers.", link:"https://ee.co.uk/", img:"https://www.google.com/s2/favicons?domain=ee.co.uk&sz=128"},
+  {title:"Mobile Top-Up - UAE", cat:"recharge", country:"AE", code:"NO CODE NEEDED", off:"Recharge Offers", desc:"Etisalat e&, du - Check recharge & data offers.", link:"https://www.etisalat.ae/", img:"https://www.google.com/s2/favicons?domain=etisalat.ae&sz=128"},
+  {title:"Mobile Top-Up - Australia", cat:"recharge", country:"AU", code:"NO CODE NEEDED", off:"Prepaid Deals", desc:"Telstra, Optus, Vodafone AU - Check prepaid offers.", link:"https://www.telstra.com.au/", img:"https://www.google.com/s2/favicons?domain=telstra.com.au&sz=128"},
+  {title:"Mobile Top-Up - Canada", cat:"recharge", country:"CA", code:"NO CODE NEEDED", off:"Prepaid Deals", desc:"Rogers, Bell, Telus, Freedom - Check offers.", link:"https://www.rogers.com/", img:"https://www.google.com/s2/favicons?domain=rogers.com&sz=128"},
+  {title:"International Top-Up - All Countries", cat:"recharge", country:"all", code:"NO CODE NEEDED", off:"Global Top-Up", desc:"Top up any country mobile from anywhere - Ding, Recharge.com.", link:"https://www.ding.com/", img:"https://www.google.com/s2/favicons?domain=ding.com&sz=128"},
+  // ---------- ELECTRICITY / UTILITY BILL ----------
+  {title:"Electricity Bill - India", cat:"electricity", country:"IN", code:"NO CODE NEEDED", off:"Cashback Offers", desc:"Pay on PhonePe / Paytm / Amazon Pay India - Check cashback.", link:"https://www.phonepe.com/", img:"https://www.google.com/s2/favicons?domain=phonepe.com&sz=128"},
+  {title:"Utility Bill - USA", cat:"electricity", country:"US", code:"NO CODE NEEDED", off:"Pay Bill Online", desc:"Pay electricity / gas / water bill on your provider site - Check autopay discount.", link:"https://www.coned.com/", img:"https://www.google.com/s2/favicons?domain=coned.com&sz=128"},
+  {title:"Energy Bill - UK", cat:"electricity", country:"UK", code:"NO CODE NEEDED", off:"Energy Deals", desc:"Compare energy - Octopus, British Gas, EDF UK - Check fixed tariffs.", link:"https://octopus.energy/", img:"https://www.google.com/s2/favicons?domain=octopus.energy&sz=128"},
+  {title:"DEWA / Utility - UAE", cat:"electricity", country:"AE", code:"NO CODE NEEDED", off:"Pay Online", desc:"DEWA bill payment - Check smart living offers.", link:"https://www.dewa.gov.ae/", img:"https://www.google.com/s2/favicons?domain=dewa.gov.ae&sz=128"},
+  // ---------- GAS / LPG ----------
+  {title:"Gas / LPG Booking - India", cat:"gas", country:"IN", code:"NO CODE NEEDED", off:"Cashback Offers", desc:"Indane, HP Gas, Bharat Gas - Book on official app.", link:"https://www.paytm.com/", img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128"},
+  {title:"Gas Bill - USA", cat:"gas", country:"US", code:"NO CODE NEEDED", off:"Pay Online", desc:"Natural gas bill - Check provider autopay discount.", link:"https://www.nationalgridus.com/", img:"https://www.google.com/s2/favicons?domain=nationalgridus.com&sz=128"},
+  {title:"Gas Bill - UK", cat:"gas", country:"UK", code:"NO CODE NEEDED", off:"Energy Deals", desc:"British Gas, Octopus Gas - Compare tariffs.", link:"https://www.britishgas.co.uk/", img:"https://www.google.com/s2/favicons?domain=britishgas.co.uk&sz=128"},
+  // ---------- FUEL / PETROL ----------
+  {title:"Fuel Offers - India", cat:"fuel", country:"IN", code:"NO CODE NEEDED", off:"Up to 5% Cashback", desc:"Fuel offers on HDFC, ICICI, SBI cards at HP / Indian Oil.", link:"https://www.hdfcbank.com/", img:"https://www.google.com/s2/favicons?domain=hdfcbank.com&sz=128"},
+  {title:"Fuel / Gas Offers - USA", cat:"fuel", country:"US", code:"NO CODE NEEDED", off:"Cash Back on Gas", desc:"GasBuddy, Upside, Shell / Chevron rewards - Check app.", link:"https://www.gasbuddy.com/", img:"https://www.google.com/s2/favicons?domain=gasbuddy.com&sz=128"},
+  {title:"Fuel Offers - UK", cat:"fuel", country:"UK", code:"NO CODE NEEDED", off:"Fuel Rewards", desc:"Shell Go+, BPme, Tesco Clubcard fuel - Check app.", link:"https://www.shell.co.uk/", img:"https://www.google.com/s2/favicons?domain=shell.co.uk&sz=128"},
+  {title:"Fuel Offers - UAE", cat:"fuel", country:"AE", code:"NO CODE NEEDED", off:"Fuel Rewards", desc:"ADNOC Rewards, ENOC - Check rewards app.", link:"https://www.adnocdistribution.ae/", img:"https://www.google.com/s2/favicons?domain=adnocdistribution.ae&sz=128"},
+  // ---------- EMI ----------
+  {title:"No Cost EMI - India", cat:"emi", country:"IN", code:"NO CODE NEEDED", off:"No Cost EMI", desc:"Amazon.in, Flipkart - Check product page for No Cost EMI.", link:"https://www.amazon.in/", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
+  {title:"Pay in 4 / EMI - USA", cat:"emi", country:"US", code:"NO CODE NEEDED", off:"Pay in 4 - 0% Interest", desc:"Klarna, Afterpay, Affirm, PayPal Pay in 4 - Check at checkout.", link:"https://www.klarna.com/us/", img:"https://www.google.com/s2/favicons?domain=klarna.com&sz=128"},
+  {title:"Pay in 3 - UK", cat:"emi", country:"UK", code:"NO CODE NEEDED", off:"Pay in 3 - 0% Interest", desc:"Klarna UK, Clearpay - Check at checkout.", link:"https://www.klarna.com/uk/", img:"https://www.google.com/s2/favicons?domain=klarna.com&sz=128"},
+  {title:"Buy Now Pay Later - All Countries", cat:"emi", country:"all", code:"NO CODE NEEDED", off:"0% BNPL", desc:"Klarna, Afterpay, Tabby - Check eligibility at checkout.", link:"https://www.klarna.com/", img:"https://www.google.com/s2/favicons?domain=klarna.com&sz=128"},
+  // ---------- BROADBAND ----------
+  {title:"Broadband - India", cat:"broadband", country:"IN", code:"NO CODE NEEDED", off:"Free Installation", desc:"JioFiber, Airtel Xstream, ACT - Check plans.", link:"https://www.jio.com/fiber", img:"https://www.google.com/s2/favicons?domain=jio.com&sz=128"},
+  {title:"Internet - USA", cat:"broadband", country:"US", code:"NO CODE NEEDED", off:"Internet Deals", desc:"Xfinity, Spectrum, AT&T Fiber - Check deals in your ZIP.", link:"https://www.xfinity.com/", img:"https://www.google.com/s2/favicons?domain=xfinity.com&sz=128"},
+  {title:"Broadband - UK", cat:"broadband", country:"UK", code:"NO CODE NEEDED", off:"Broadband Deals", desc:"BT, Sky, Virgin Media, TalkTalk - Compare deals.", link:"https://www.bt.com/", img:"https://www.google.com/s2/favicons?domain=bt.com&sz=128"},
+  {title:"Internet - UAE", cat:"broadband", country:"AE", code:"NO CODE NEEDED", off:"Home Internet Offers", desc:"Etisalat e&, du Home Internet - Check offers.", link:"https://www.etisalat.ae/", img:"https://www.google.com/s2/favicons?domain=etisalat.ae&sz=128"},
+  // ---------- DTH / CABLE / TV ----------
+  {title:"DTH - India", cat:"dth", country:"IN", code:"NO CODE NEEDED", off:"Up to 30% OFF", desc:"Tata Play, Airtel DTH, Dish D2H.", link:"https://www.tataplay.com/", img:"https://www.google.com/s2/favicons?domain=tataplay.com&sz=128"},
+  {title:"Cable / TV - USA", cat:"dth", country:"US", code:"NO CODE NEEDED", off:"TV Deals", desc:"Xfinity TV, Spectrum TV, YouTube TV - Check deals.", link:"https://tv.youtube.com/", img:"https://www.google.com/s2/favicons?domain=tv.youtube.com&sz=128"},
+  {title:"TV - UK", cat:"dth", country:"UK", code:"NO CODE NEEDED", off:"TV Deals", desc:"Sky, Virgin Media TV, NOW - Check deals.", link:"https://www.sky.com/", img:"https://www.google.com/s2/favicons?domain=sky.com&sz=128"},
+  // ---------- MOVIES ----------
+  {title:"Movie Tickets - India", cat:"movies", country:"IN", code:"NO CODE NEEDED", off:"B1G1 Offers", desc:"BookMyShow, PVR, INOX - Bank B1G1 offers.", link:"https://in.bookmyshow.com/offers", img:"https://www.google.com/s2/favicons?domain=bookmyshow.com&sz=128"},
+  {title:"Movie Tickets - USA", cat:"movies", country:"US", code:"NO CODE NEEDED", off:"Ticket Deals", desc:"Fandango, AMC, Regal - Check discount Tuesdays.", link:"https://www.fandango.com/", img:"https://www.google.com/s2/favicons?domain=fandango.com&sz=128"},
+  {title:"Cinema Tickets - UK", cat:"movies", country:"UK", code:"NO CODE NEEDED", off:"Cinema Deals", desc:"Odeon, Vue, Cineworld - Check Meerkat Movies 2-for-1.", link:"https://www.odeon.co.uk/", img:"https://www.google.com/s2/favicons?domain=odeon.co.uk&sz=128"},
+  {title:"Movie Tickets - UAE", cat:"movies", country:"AE", code:"NO CODE NEEDED", off:"Cinema Deals", desc:"VOX Cinemas, Novo Cinemas - Check offers.", link:"https://uae.voxcinemas.com/", img:"https://www.google.com/s2/favicons?domain=voxcinemas.com&sz=128"},
+  {title:"Movie Tickets - Australia", cat:"movies", country:"AU", code:"NO CODE NEEDED", off:"Cinema Deals", desc:"Event Cinemas, Hoyts - Check offers.", link:"https://www.eventcinemas.com.au/", img:"https://www.google.com/s2/favicons?domain=eventcinemas.com.au&sz=128"},
+  // ---------- SPORTS ----------
+  {title:"Sports Tickets - India", cat:"sports", country:"IN", code:"NO CODE NEEDED", off:"Early Bird", desc:"IPL, Cricket - BookMyShow Sports.", link:"https://in.bookmyshow.com/sports", img:"https://www.google.com/s2/favicons?domain=bookmyshow.com&sz=128"},
+  {title:"Sports Tickets - USA", cat:"sports", country:"US", code:"NO CODE NEEDED", off:"Ticket Deals", desc:"Ticketmaster, StubHub, SeatGeek - NFL, NBA, MLB.", link:"https://www.ticketmaster.com/", img:"https://www.google.com/s2/favicons?domain=ticketmaster.com&sz=128"},
+  {title:"Sports Tickets - UK", cat:"sports", country:"UK", code:"NO CODE NEEDED", off:"Ticket Deals", desc:"Ticketmaster UK, StubHub UK - Premier League, Rugby.", link:"https://www.ticketmaster.co.uk/", img:"https://www.google.com/s2/favicons?domain=ticketmaster.co.uk&sz=128"},
+  {title:"Sports Tickets - All Countries", cat:"sports", country:"all", code:"NO CODE NEEDED", off:"Global Tickets", desc:"StubHub International - Check event in your country.", link:"https://www.stubhub.com/", img:"https://www.google.com/s2/favicons?domain=stubhub.com&sz=128"},
+  // ---------- OTT ----------
+  {title:"OTT - India", cat:"ott", country:"IN", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"Hotstar, SonyLIV, Zee5, Prime Video IN - Annual plans.", link:"https://www.hotstar.com/", img:"https://www.google.com/s2/favicons?domain=hotstar.com&sz=128"},
+  {title:"OTT / Streaming - USA", cat:"ott", country:"US", code:"NO CODE NEEDED", off:"Streaming Deals", desc:"Netflix, Hulu, Disney+, Max, Peacock - Check plans.", link:"https://www.netflix.com/", img:"https://www.google.com/s2/favicons?domain=netflix.com&sz=128"},
+  {title:"Streaming - UK", cat:"ott", country:"UK", code:"NO CODE NEEDED", off:"Streaming Deals", desc:"Netflix UK, Disney+ UK, NOW, BBC iPlayer - Check plans.", link:"https://www.netflix.com/gb/", img:"https://www.google.com/s2/favicons?domain=netflix.com&sz=128"},
+  {title:"OTT - All Countries", cat:"ott", country:"all", code:"NO CODE NEEDED", off:"Global Streaming", desc:"Netflix, Prime Video, Disney+ - Price depends on your country.", link:"https://www.netflix.com/", img:"https://www.google.com/s2/favicons?domain=netflix.com&sz=128"},
+  // ---------- PUB / EVENTS ----------
+  {title:"Pub / Events - India", cat:"pub", country:"IN", code:"NO CODE NEEDED", off:"Up to 40% OFF", desc:"District, BookMyShow Live, Zomato Live.", link:"https://www.district.in/", img:"https://www.google.com/s2/favicons?domain=district.in&sz=128"},
+  {title:"Events / Nightlife - USA", cat:"pub", country:"US", code:"NO CODE NEEDED", off:"Event Deals", desc:"Eventbrite, Ticketmaster, Fever US - Check events near you.", link:"https://www.eventbrite.com/", img:"https://www.google.com/s2/favicons?domain=eventbrite.com&sz=128"},
+  {title:"Events - UK", cat:"pub", country:"UK", code:"NO CODE NEEDED", off:"Event Deals", desc:"Eventbrite UK, DICE, Skiddle - Check events.", link:"https://www.eventbrite.co.uk/", img:"https://www.google.com/s2/favicons?domain=eventbrite.co.uk&sz=128"},
+    // ---------- FLIGHTS ----------
+  {title:"Flights - India", cat:"flights", country:"IN", code:"NO CODE NEEDED", off:"Up to 25% OFF", desc:"MakeMyTrip, Ixigo, Goibibo - Flight sale.", link:"https://www.makemytrip.com/flights/", img:"https://www.google.com/s2/favicons?domain=makemytrip.com&sz=128"},
+  {title:"Flights - USA", cat:"flights", country:"US", code:"NO CODE NEEDED", off:"Flight Deals", desc:"Expedia, Kayak, Google Flights, Skyscanner US.", link:"https://www.expedia.com/Flights", img:"https://www.google.com/s2/favicons?domain=expedia.com&sz=128"},
+  {title:"Flights - UK", cat:"flights", country:"UK", code:"NO CODE NEEDED", off:"Flight Deals", desc:"Skyscanner UK, Kayak UK, Ryanair, easyJet.", link:"https://www.skyscanner.co.uk/", img:"https://www.google.com/s2/favicons?domain=skyscanner.co.uk&sz=128"},
+  {title:"Flights - UAE", cat:"flights", country:"AE", code:"NO CODE NEEDED", off:"Flight Deals", desc:"Emirates, Etihad, flydubai, Skyscanner AE.", link:"https://www.emirates.com/ae/english/", img:"https://www.google.com/s2/favicons?domain=emirates.com&sz=128"},
+  {title:"Flights - All Countries", cat:"flights", country:"all", code:"NO CODE NEEDED", off:"Compare Worldwide", desc:"Skyscanner, Google Flights - Price in your currency.", link:"https://www.skyscanner.com/", img:"https://www.google.com/s2/favicons?domain=skyscanner.com&sz=128"},
+  // ---------- BUS ----------
+  {title:"Bus Tickets - India", cat:"bus", country:"IN", code:"NO CODE NEEDED", off:"Up to 20% OFF", desc:"RedBus, AbhiBus.", link:"https://www.redbus.in/", img:"https://www.google.com/s2/favicons?domain=redbus.in&sz=128"},
+  {title:"Bus Tickets - USA", cat:"bus", country:"US", code:"NO CODE NEEDED", off:"Bus Deals", desc:"Greyhound, FlixBus US, Megabus.", link:"https://www.greyhound.com/", img:"https://www.google.com/s2/favicons?domain=greyhound.com&sz=128"},
+  {title:"Bus / Coach - UK", cat:"bus", country:"UK", code:"NO CODE NEEDED", off:"Coach Deals", desc:"National Express, Megabus UK, FlixBus UK.", link:"https://www.nationalexpress.com/", img:"https://www.google.com/s2/favicons?domain=nationalexpress.com&sz=128"},
+  {title:"Bus - All Countries", cat:"bus", country:"all", code:"NO CODE NEEDED", off:"Global Bus", desc:"FlixBus - Check routes in your country.", link:"https://www.flixbus.com/", img:"https://www.google.com/s2/favicons?domain=flixbus.com&sz=128"},
+  // ---------- TRAIN ----------
+  {title:"Train Tickets - India", cat:"train", country:"IN", code:"NO CODE NEEDED", off:"Zero Convenience Fee*", desc:"IRCTC - Check offers.", link:"https://www.irctc.co.in/", img:"https://www.google.com/s2/favicons?domain=irctc.co.in&sz=128"},
+  {title:"Train Tickets - USA", cat:"train", country:"US", code:"NO CODE NEEDED", off:"Amtrak Deals", desc:"Amtrak - Check USA Rail Pass & deals.", link:"https://www.amtrak.com/", img:"https://www.google.com/s2/favicons?domain=amtrak.com&sz=128"},
+  {title:"Train Tickets - UK", cat:"train", country:"UK", code:"NO CODE NEEDED", off:"Rail Deals", desc:"Trainline UK, National Rail - Check Advance & Railcard.", link:"https://www.thetrainline.com/", img:"https://www.google.com/s2/favicons?domain=thetrainline.com&sz=128"},
+  {title:"Train - Europe", cat:"train", country:"DE", code:"NO CODE NEEDED", off:"Rail Deals", desc:"Deutsche Bahn, Eurail, Trainline EU.", link:"https://www.bahn.com/", img:"https://www.google.com/s2/favicons?domain=bahn.com&sz=128"},
+  {title:"Train - All Countries", cat:"train", country:"all", code:"NO CODE NEEDED", off:"Global Rail", desc:"Trainline, Eurail - Check in your country.", link:"https://www.thetrainline.com/", img:"https://www.google.com/s2/favicons?domain=thetrainline.com&sz=128"},
+  // ---------- CABS ----------
+  {title:"Cabs - India", cat:"cabs", country:"IN", code:"NO CODE NEEDED", off:"Up to 30% OFF", desc:"Ola, Uber IN, Rapido.", link:"https://www.olacabs.com/", img:"https://www.google.com/s2/favicons?domain=olacabs.com&sz=128"},
+  {title:"Cabs / Rides - USA", cat:"cabs", country:"US", code:"NO CODE NEEDED", off:"Ride Deals", desc:"Uber US, Lyft - Check first ride offers.", link:"https://www.uber.com/us/en/", img:"https://www.google.com/s2/favicons?domain=uber.com&sz=128"},
+  {title:"Cabs - UK", cat:"cabs", country:"UK", code:"NO CODE NEEDED", off:"Ride Deals", desc:"Uber UK, Bolt UK, FREE NOW.", link:"https://www.uber.com/gb/en/", img:"https://www.google.com/s2/favicons?domain=uber.com&sz=128"},
+  {title:"Cabs - UAE", cat:"cabs", country:"AE", code:"NO CODE NEEDED", off:"Ride Deals", desc:"Careem, Uber UAE, Yango.", link:"https://www.careem.com/", img:"https://www.google.com/s2/favicons?domain=careem.com&sz=128"},
+  {title:"Cabs - All Countries", cat:"cabs", country:"all", code:"NO CODE NEEDED", off:"Global Rides", desc:"Uber, Bolt, Grab - Works in your country.", link:"https://www.uber.com/", img:"https://www.google.com/s2/favicons?domain=uber.com&sz=128"},
+  // ---------- HOTELS ----------
+  {title:"Hotels - India", cat:"hotels", country:"IN", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"MakeMyTrip Hotels, OYO, Goibibo.", link:"https://www.makemytrip.com/hotels/", img:"https://www.google.com/s2/favicons?domain=makemytrip.com&sz=128"},
+  {title:"Hotels - USA", cat:"hotels", country:"US", code:"NO CODE NEEDED", off:"Hotel Deals", desc:"Booking.com US, Expedia, Hotels.com - Member prices.", link:"https://www.booking.com/", img:"https://www.google.com/s2/favicons?domain=booking.com&sz=128"},
+  {title:"Hotels - UK", cat:"hotels", country:"UK", code:"NO CODE NEEDED", off:"Hotel Deals", desc:"Booking.com UK, Premier Inn, Travelodge UK.", link:"https://www.booking.com/", img:"https://www.google.com/s2/favicons?domain=booking.com&sz=128"},
+  {title:"Hotels - All Countries", cat:"hotels", country:"all", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"Booking.com, Agoda - Price in your currency.", link:"https://www.booking.com/", img:"https://www.google.com/s2/favicons?domain=booking.com&sz=128"},
+  // ---------- FOREX / CURRENCY EXCHANGE ----------
+  {title:"Forex - India", cat:"forex", country:"IN", code:"NO CODE NEEDED", off:"Zero Margin Offers", desc:"BookMyForex, Thomas Cook IN - Compare rates.", link:"https://www.bookmyforex.com/", img:"https://www.google.com/s2/favicons?domain=bookmyforex.com&sz=128"},
+  {title:"Currency Exchange - USA", cat:"forex", country:"US", code:"NO CODE NEEDED", off:"Low Fee Exchange", desc:"Wise US, Revolut US - Send money worldwide.", link:"https://wise.com/us/", img:"https://www.google.com/s2/favicons?domain=wise.com&sz=128"},
+  {title:"Currency Exchange - UK", cat:"forex", country:"UK", code:"NO CODE NEEDED", off:"Low Fee Exchange", desc:"Wise UK, Revolut UK - Send money worldwide.", link:"https://wise.com/gb/", img:"https://www.google.com/s2/favicons?domain=wise.com&sz=128"},
+  {title:"Forex - All Countries", cat:"forex", country:"all", code:"NO CODE NEEDED", off:"0% Markup Cards", desc:"Wise, Revolut, Niyo - Zero forex markup cards.", link:"https://wise.com/", img:"https://www.google.com/s2/favicons?domain=wise.com&sz=128"},
+  // ---------- CREDIT CARD / BANK ----------
+  {title:"Credit Card Offers - India", cat:"creditcard", country:"IN", code:"NO CODE NEEDED", off:"Up to 10% Instant Discount", desc:"HDFC, ICICI, SBI, Kotak, Axis - Check card offers.", link:"https://www.hdfcbank.com/personal/pay/cards", img:"https://www.google.com/s2/favicons?domain=hdfcbank.com&sz=128"},
+  {title:"Credit Card Offers - USA", cat:"creditcard", country:"US", code:"NO CODE NEEDED", off:"Cash Back Offers", desc:"Chase, Amex, Citi, Capital One - Check welcome offers.", link:"https://www.chase.com/", img:"https://www.google.com/s2/favicons?domain=chase.com&sz=128"},
+  {title:"Credit Card Offers - UK", cat:"creditcard", country:"UK", code:"NO CODE NEEDED", off:"Cash Back Offers", desc:"Barclaycard, HSBC UK, Amex UK - Check offers.", link:"https://www.barclaycard.co.uk/", img:"https://www.google.com/s2/favicons?domain=barclaycard.co.uk&sz=128"},
+  {title:"Credit Card Offers - UAE", cat:"creditcard", country:"AE", code:"NO CODE NEEDED", off:"Cash Back Offers", desc:"Emirates NBD, ADCB, FAB - Check card offers.", link:"https://www.emiratesnbd.com/", img:"https://www.google.com/s2/favicons?domain=emiratesnbd.com&sz=128"},
+  {title:"Bank Offers - All Countries", cat:"bank", country:"all", code:"NO CODE NEEDED", off:"Welcome Offers", desc:"Check your local bank - welcome, cashback, zero balance.", link:"https://www.google.com/", img:"https://www.google.com/s2/favicons?domain=google.com&sz=128"},
+  // ---------- FOOD ----------
+  {title:"Food Delivery - India", cat:"food", country:"IN", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"Zomato, Swiggy - Restaurant offers.", link:"https://www.zomato.com/", img:"https://www.google.com/s2/favicons?domain=zomato.com&sz=128"},
+  {title:"Food Delivery - USA", cat:"food", country:"US", code:"NO CODE NEEDED", off:"Food Deals", desc:"DoorDash, Uber Eats US, Grubhub - Check offers.", link:"https://www.doordash.com/", img:"https://www.google.com/s2/favicons?domain=doordash.com&sz=128"},
+  {title:"Food Delivery - UK", cat:"food", country:"UK", code:"NO CODE NEEDED", off:"Food Deals", desc:"Deliveroo, Just Eat UK, Uber Eats UK.", link:"https://deliveroo.co.uk/", img:"https://www.google.com/s2/favicons?domain=deliveroo.co.uk&sz=128"},
+  {title:"Food Delivery - UAE", cat:"food", country:"AE", code:"NO CODE NEEDED", off:"Food Deals", desc:"Talabat, Deliveroo UAE, Careem Food.", link:"https://www.talabat.com/uae", img:"https://www.google.com/s2/favicons?domain=talabat.com&sz=128"},
+  {title:"Food Delivery - All Countries", cat:"food", country:"all", code:"NO CODE NEEDED", off:"Global Food", desc:"Uber Eats, DoorDash - Check in your country.", link:"https://www.ubereats.com/", img:"https://www.google.com/s2/favicons?domain=ubereats.com&sz=128"},
+  // ---------- SHOPPING ONLINE / OFFLINE / MEN / WOMEN ----------
+  {title:"Online Shopping - India", cat:"shopping", country:"IN", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.in, Flipkart, Myntra, Ajio.", link:"https://www.amazon.in/", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
+  {title:"Online Shopping - USA", cat:"shopping", country:"US", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.com, Walmart, Target, eBay US.", link:"https://www.amazon.com/", img:"https://www.google.com/s2/favicons?domain=amazon.com&sz=128"},
+  {title:"Online Shopping - UK", cat:"shopping", country:"UK", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.co.uk, ASOS, Argos, Tesco.", link:"https://www.amazon.co.uk/", img:"https://www.google.com/s2/favicons?domain=amazon.co.uk&sz=128"},
+  {title:"Online Shopping - UAE", cat:"shopping", country:"AE", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.ae, Noon, Namshi.", link:"https://www.amazon.ae/", img:"https://www.google.com/s2/favicons?domain=amazon.ae&sz=128"},
+  {title:"Online Shopping - All Countries", cat:"shopping", country:"all", code:"NO CODE NEEDED", off:"Global Sale", desc:"Amazon, AliExpress, eBay - Ships to your country.", link:"https://www.aliexpress.com/", img:"https://www.google.com/s2/favicons?domain=aliexpress.com&sz=128"},
+  {title:"Offline / In-Store Shopping - All Countries", cat:"offline", country:"all", code:"NO CODE NEEDED", off:"In-Store Offers", desc:"Show this page in store. Check Zara, H&M, Nike store offers in your city.", link:"https://www.google.com/maps", img:"https://www.google.com/s2/favicons?domain=google.com&sz=128"},
+  {title:"Men Fashion - India", cat:"men", country:"IN", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"Myntra Men, Ajio Men.", link:"https://www.myntra.com/men", img:"https://www.google.com/s2/favicons?domain=myntra.com&sz=128"},
+  {title:"Men Fashion - USA", cat:"men", country:"US", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"Nike US, ASOS US, Nordstrom Men.", link:"https://www.nike.com/men", img:"https://www.google.com/s2/favicons?domain=nike.com&sz=128"},
+  {title:"Men Fashion - UK", cat:"men", country:"UK", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"ASOS Men UK, Next Men.", link:"https://www.asos.com/men/", img:"https://www.google.com/s2/favicons?domain=asos.com&sz=128"},
+  {title:"Women Fashion - India", cat:"women", country:"IN", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"Myntra Women, Nykaa, Ajio Women.", link:"https://www.myntra.com/women", img:"https://www.google.com/s2/favicons?domain=myntra.com&sz=128"},
+  {title:"Women Fashion - USA", cat:"women", country:"US", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"Nike Women US, ASOS US, Nordstrom Women.", link:"https://www.nike.com/women", img:"https://www.google.com/s2/favicons?domain=nike.com&sz=128"},
+  {title:"Women Fashion - UK", cat:"women", country:"UK", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"ASOS Women UK, Next Women.", link:"https://www.asos.com/women/", img:"https://www.google.com/s2/favicons?domain=asos.com&sz=128"},
+    // ---------- KIDS / BABY ----------
+  {title:"Boys / Girls / Kids - India", cat:"kids", country:"IN", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"FirstCry, Hopscotch.", link:"https://www.firstcry.com/", img:"https://www.google.com/s2/favicons?domain=firstcry.com&sz=128"},
+  {title:"Kids - USA", cat:"kids", country:"US", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"Amazon Kids US, Carter's, Target Kids.", link:"https://www.amazon.com/", img:"https://www.google.com/s2/favicons?domain=amazon.com&sz=128"},
+  {title:"Kids - UK", cat:"kids", country:"UK", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"Next Kids UK, Amazon.co.uk Kids.", link:"https://www.next.co.uk/", img:"https://www.google.com/s2/favicons?domain=next.co.uk&sz=128"},
+  {title:"Kids - All Countries", cat:"kids", country:"all", code:"NO CODE NEEDED", off:"Kids Deals", desc:"Amazon Kids, FirstCry - Check in your country.", link:"https://www.amazon.com/", img:"https://www.google.com/s2/favicons?domain=amazon.com&sz=128"},
+  {title:"Baby Care - India", cat:"baby", country:"IN", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"FirstCry, Babyhug.", link:"https://www.firstcry.com/", img:"https://www.google.com/s2/favicons?domain=firstcry.com&sz=128"},
+  {title:"Baby - USA", cat:"baby", country:"US", code:"NO CODE NEEDED", off:"Baby Deals", desc:"Amazon Baby US, Target Baby, Walmart Baby.", link:"https://www.amazon.com/", img:"https://www.google.com/s2/favicons?domain=amazon.com&sz=128"},
+  {title:"Baby - UK", cat:"baby", country:"UK", code:"NO CODE NEEDED", off:"Baby Deals", desc:"Amazon.co.uk Baby, Boots Baby.", link:"https://www.amazon.co.uk/", img:"https://www.google.com/s2/favicons?domain=amazon.co.uk&sz=128"},
+  // ---------- PETS ----------
+  {title:"Pets - India", cat:"pets", country:"IN", code:"NO CODE NEEDED", off:"Up to 40% OFF", desc:"Amazon Pets IN, Heads Up For Tails.", link:"https://www.amazon.in/pets", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
+  {title:"Pets - USA", cat:"pets", country:"US", code:"NO CODE NEEDED", off:"Up to 40% OFF", desc:"Chewy, Petco, Amazon Pets US.", link:"https://www.chewy.com/", img:"https://www.google.com/s2/favicons?domain=chewy.com&sz=128"},
+  {title:"Pets - UK", cat:"pets", country:"UK", code:"NO CODE NEEDED", off:"Up to 40% OFF", desc:"Pets at Home, Amazon.co.uk Pets.", link:"https://www.petsathome.com/", img:"https://www.google.com/s2/favicons?domain=petsathome.com&sz=128"},
+  {title:"Pets - All Countries", cat:"pets", country:"all", code:"NO CODE NEEDED", off:"Pet Deals", desc:"Chewy, Amazon Pets - Check in your country.", link:"https://www.amazon.com/", img:"https://www.google.com/s2/favicons?domain=amazon.com&sz=128"},
+  // ---------- GROCERY ----------
+  {title:"Grocery - India", cat:"grocery", country:"IN", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"BigBasket, Blinkit, Zepto.", link:"https://www.bigbasket.com/", img:"https://www.google.com/s2/favicons?domain=bigbasket.com&sz=128"},
+  {title:"Grocery - USA", cat:"grocery", country:"US", code:"NO CODE NEEDED", off:"Grocery Deals", desc:"Walmart Grocery, Instacart, Amazon Fresh US.", link:"https://www.walmart.com/", img:"https://www.google.com/s2/favicons?domain=walmart.com&sz=128"},
+  {title:"Grocery - UK", cat:"grocery", country:"UK", code:"NO CODE NEEDED", off:"Grocery Deals", desc:"Tesco, Sainsbury's, Ocado.", link:"https://www.tesco.com/", img:"https://www.google.com/s2/favicons?domain=tesco.com&sz=128"},
+  {title:"Grocery - UAE", cat:"grocery", country:"AE", code:"NO CODE NEEDED", off:"Grocery Deals", desc:"Carrefour UAE, Instashop, Noon Grocery.", link:"https://www.carrefouruae.com/", img:"https://www.google.com/s2/favicons?domain=carrefouruae.com&sz=128"},
+  // ---------- ELECTRONICS ----------
+  {title:"Electronics - India", cat:"electronics", country:"IN", code:"NO CODE NEEDED", off:"Up to 75% OFF", desc:"Amazon.in Electronics, Flipkart, Croma.", link:"https://www.amazon.in/electronics", img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128"},
+  {title:"Electronics - USA", cat:"electronics", country:"US", code:"NO CODE NEEDED", off:"Up to 75% OFF", desc:"Best Buy, Amazon.com Electronics, Apple US.", link:"https://www.bestbuy.com/", img:"https://www.google.com/s2/favicons?domain=bestbuy.com&sz=128"},
+  {title:"Electronics - UK", cat:"electronics", country:"UK", code:"NO CODE NEEDED", off:"Up to 75% OFF", desc:"Currys, Argos, Amazon.co.uk Electronics.", link:"https://www.currys.co.uk/", img:"https://www.google.com/s2/favicons?domain=currys.co.uk&sz=128"},
+  // ---------- BEAUTY / HEALTH ----------
+  {title:"Beauty / Salon - India", cat:"beauty", country:"IN", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"Nykaa, Lakme Salon.", link:"https://www.nykaa.com/", img:"https://www.google.com/s2/favicons?domain=nykaa.com&sz=128"},
+  {title:"Beauty - USA", cat:"beauty", country:"US", code:"NO CODE NEEDED", off:"Beauty Deals", desc:"Sephora US, Ulta, Amazon Beauty US.", link:"https://www.sephora.com/", img:"https://www.google.com/s2/favicons?domain=sephora.com&sz=128"},
+  {title:"Beauty - UK", cat:"beauty", country:"UK", code:"NO CODE NEEDED", off:"Beauty Deals", desc:"Sephora UK, Boots, Lookfantastic.", link:"https://www.boots.com/", img:"https://www.google.com/s2/favicons?domain=boots.com&sz=128"},
+  {title:"Health / Pharmacy - India", cat:"health", country:"IN", code:"NO CODE NEEDED", off:"Up to 30% OFF", desc:"PharmEasy, 1mg, Netmeds.", link:"https://pharmeasy.in/", img:"https://www.google.com/s2/favicons?domain=pharmeasy.in&sz=128"},
+  {title:"Pharmacy - USA", cat:"health", country:"US", code:"NO CODE NEEDED", off:"Pharmacy Deals", desc:"CVS, Walgreens, Amazon Pharmacy US.", link:"https://www.cvs.com/", img:"https://www.google.com/s2/favicons?domain=cvs.com&sz=128"},
+  {title:"Pharmacy - UK", cat:"health", country:"UK", code:"NO CODE NEEDED", off:"Pharmacy Deals", desc:"Boots Pharmacy, LloydsPharmacy.", link:"https://www.boots.com/", img:"https://www.google.com/s2/favicons?domain=boots.com&sz=128"},
+  // ---------- EDUCATION / FITNESS / HOME / GIFTS / GAMING / SOFTWARE ----------
+  {title:"Education / Courses - All Countries", cat:"education", country:"all", code:"NO CODE NEEDED", off:"Up to 90% OFF", desc:"Udemy, Coursera - Price in your country currency.", link:"https://www.udemy.com/", img:"https://www.google.com/s2/favicons?domain=udemy.com&sz=128"},
+  {title:"Gym / Fitness - India", cat:"fitness", country:"IN", code:"NO CODE NEEDED", off:"Up to 50% OFF", desc:"Cult.fit, Decathlon IN.", link:"https://www.cult.fit/", img:"https://www.google.com/s2/favicons?domain=cult.fit&sz=128"},
+  {title:"Fitness - USA", cat:"fitness", country:"US", code:"NO CODE NEEDED", off:"Fitness Deals", desc:"Planet Fitness, Dick's Sporting Goods, Decathlon US.", link:"https://www.planetfitness.com/", img:"https://www.google.com/s2/favicons?domain=planetfitness.com&sz=128"},
+  {title:"Fitness - UK", cat:"fitness", country:"UK", code:"NO CODE NEEDED", off:"Fitness Deals", desc:"PureGym, Decathlon UK.", link:"https://www.puregym.com/", img:"https://www.google.com/s2/favicons?domain=puregym.com&sz=128"},
+  {title:"Home / Furniture - India", cat:"home", country:"IN", code:"NO CODE NEEDED", off:"Up to 60% OFF", desc:"Pepperfry, IKEA IN, Amazon Home IN.", link:"https://www.pepperfry.com/", img:"https://www.google.com/s2/favicons?domain=pepperfry.com&sz=128"},
+  {title:"Home - USA", cat:"home", country:"US", code:"NO CODE NEEDED", off:"Home Deals", desc:"IKEA US, Wayfair, Amazon Home US.", link:"https://www.ikea.com/us/en/", img:"https://www.google.com/s2/favicons?domain=ikea.com&sz=128"},
+  {title:"Home - UK", cat:"home", country:"UK", code:"NO CODE NEEDED", off:"Home Deals", desc:"IKEA UK, Dunelm, Wayfair UK.", link:"https://www.ikea.com/gb/en/", img:"https://www.google.com/s2/favicons?domain=ikea.com&sz=128"},
+  {title:"Flowers / Gifts - All Countries", cat:"gifts", country:"all", code:"NO CODE NEEDED", off:"Up to 30% OFF", desc:"Ferns N Petals IN, 1800Flowers US, Interflora UK - Check your country.", link:"https://www.fnp.com/", img:"https://www.google.com/s2/favicons?domain=fnp.com&sz=128"},
+  {title:"Gaming - All Countries", cat:"gaming", country:"all", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Steam, PlayStation, Xbox - Price in your country.", link:"https://store.steampowered.com/", img:"https://www.google.com/s2/favicons?domain=steampowered.com&sz=128"},
+  {title:"Software / Hosting - All Countries", cat:"software", country:"all", code:"NO CODE NEEDED", off:"Up to 70% OFF", desc:"Hostinger, GoDaddy, Canva Pro - Check your country pricing.", link:"https://www.hostinger.com/", img:"https://www.google.com/s2/favicons?domain=hostinger.com&sz=128"},
+  // ---------- INSURANCE / RENTAL / TOLL / OIL / JOBS ----------
+  {title:"Insurance - India", cat:"insurance", country:"IN", code:"NO CODE NEEDED", off:"Up to 20% OFF", desc:"Policybazaar, Acko.", link:"https://www.policybazaar.com/", img:"https://www.google.com/s2/favicons?domain=policybazaar.com&sz=128"},
+  {title:"Insurance - USA", cat:"insurance", country:"US", code:"NO CODE NEEDED", off:"Insurance Quotes", desc:"Geico, Progressive, State Farm - Compare quotes.", link:"https://www.geico.com/", img:"https://www.google.com/s2/favicons?domain=geico.com&sz=128"},
+  {title:"Insurance - UK", cat:"insurance", country:"UK", code:"NO CODE NEEDED", off:"Insurance Quotes", desc:"Compare the Market, GoCompare - Compare quotes.", link:"https://www.comparethemarket.com/", img:"https://www.google.com/s2/favicons?domain=comparethemarket.com&sz=128"},
+  {title:"Car / Bike Rental - India", cat:"rental", country:"IN", code:"NO CODE NEEDED", off:"Up to 40% OFF", desc:"Zoomcar, Revv.", link:"https://www.zoomcar.com/", img:"https://www.google.com/s2/favicons?domain=zoomcar.com&sz=128"},
+  {title:"Car Rental - USA", cat:"rental", country:"US", code:"NO CODE NEEDED", off:"Rental Deals", desc:"Enterprise, Hertz, Avis US.", link:"https://www.enterprise.com/", img:"https://www.google.com/s2/favicons?domain=enterprise.com&sz=128"},
+  {title:"Car Rental - UK", cat:"rental", country:"UK", code:"NO CODE NEEDED", off:"Rental Deals", desc:"Enterprise UK, Hertz UK, Sixt UK.", link:"https://www.enterprise.co.uk/", img:"https://www.google.com/s2/favicons?domain=enterprise.co.uk&sz=128"},
+  {title:"Car Rental - All Countries", cat:"rental", country:"all", code:"NO CODE NEEDED", off:"Global Rental", desc:"Discover Cars, Rentalcars.com - Check in your country.", link:"https://www.discovercars.com/", img:"https://www.google.com/s2/favicons?domain=discovercars.com&sz=128"},
+  {title:"FASTag / Toll - India", cat:"toll", country:"IN", code:"NO CODE NEEDED", off:"Cashback Offers", desc:"NHAI FASTag, Paytm FASTag.", link:"https://www.paytm.com/fastag", img:"https://www.google.com/s2/favicons?domain=paytm.com&sz=128"},
+  {title:"Toll - USA", cat:"toll", country:"US", code:"NO CODE NEEDED", off:"Toll Deals", desc:"E-ZPass, SunPass - Check your state.", link:"https://www.e-zpassny.com/", img:"https://www.google.com/s2/favicons?domain=e-zpassny.com&sz=128"},
+  {title:"Toll / Congestion - UK", cat:"toll", country:"UK", code:"NO CODE NEEDED", off:"Pay Online", desc:"TfL Congestion Charge, Dart Charge.", link:"https://tfl.gov.uk/", img:"https://www.google.com/s2/favicons?domain=tfl.gov.uk&sz=128"},
+  {title:"Oil / Lubricant - All Countries", cat:"oil", country:"all", code:"NO CODE NEEDED", off:"Up to 20% OFF", desc:"Engine oil, cooking oil - Amazon in your country, Shell.", link:"https://www.amazon.com/", img:"https://www.google.com/s2/favicons?domain=amazon.com&sz=128"},
+  {title:"Jobs / Matrimony - India", cat:"jobs", country:"IN", code:"NO CODE NEEDED", off:"Free Trial", desc:"Naukri, Shaadi.com.", link:"https://www.naukri.com/", img:"https://www.google.com/s2/favicons?domain=naukri.com&sz=128"},
+  {title:"Jobs - USA", cat:"jobs", country:"US", code:"NO CODE NEEDED", off:"Job Search", desc:"Indeed US, LinkedIn US.", link:"https://www.indeed.com/", img:"https://www.google.com/s2/favicons?domain=indeed.com&sz=128"},
+  {title:"Jobs - UK", cat:"jobs", country:"UK", code:"NO CODE NEEDED", off:"Job Search", desc:"Indeed UK, Reed.", link:"https://uk.indeed.com/", img:"https://www.google.com/s2/favicons?domain=indeed.com&sz=128"},
+  {title:"Jobs - All Countries", cat:"jobs", country:"all", code:"NO CODE NEEDED", off:"Global Jobs", desc:"LinkedIn, Indeed - Check in your country.", link:"https://www.linkedin.com/", img:"https://www.google.com/s2/favicons?domain=linkedin.com&sz=128"}
+    // ---------- PART 4 - REST OF WORLD - SAUDI / SINGAPORE / ASIA / EUROPE / AFRICA / AMERICAS ----------
+  {title:"Mobile Top-Up - Saudi Arabia", cat:"recharge", country:"SA", code:"NO CODE NEEDED", off:"Recharge Offers", desc:"STC, Mobily, Zain KSA - Check recharge offers.", link:"https://www.stc.com.sa/", img:"https://www.google.com/s2/favicons?domain=stc.com.sa&sz=128"},
+  {title:"Mobile Top-Up - Singapore", cat:"recharge", country:"SG", code:"NO CODE NEEDED", off:"Prepaid Deals", desc:"Singtel, StarHub, M1 - Check prepaid offers.", link:"https://www.singtel.com/", img:"https://www.google.com/s2/favicons?domain=singtel.com&sz=128"},
+  {title:"Mobile Top-Up - Malaysia", cat:"recharge", country:"MY", code:"NO CODE NEEDED", off:"Prepaid Deals", desc:"CelcomDigi, Maxis, U Mobile - Check offers.", link:"https://www.celcomdigi.com/", img:"https://www.google.com/s2/favicons?domain=celcomdigi.com&sz=128"},
+  {title:"Mobile Top-Up - Japan", cat:"recharge", country:"JP", code:"NO CODE NEEDED", off:"Prepaid Deals", desc:"Docomo, SoftBank, au - Check offers.", link:"https://www.docomo.ne.jp/", img:"https://www.google.com/s2/favicons?domain=docomo.ne.jp&sz=128"},
+  {title:"Mobile Top-Up - Germany", cat:"recharge", country:"DE", code:"NO CODE NEEDED", off:"Prepaid Deals", desc:"Telekom DE, Vodafone DE, O2 DE - Check offers.", link:"https://www.telekom.de/", img:"https://www.google.com/s2/favicons?domain=telekom.de&sz=128"},
+  {title:"Food Delivery - Saudi Arabia", cat:"food", country:"SA", code:"NO CODE NEEDED", off:"Food Deals", desc:"HungerStation, Jahez, The Chefz.", link:"https://www.hungerstation.com/sa-en", img:"https://www.google.com/s2/favicons?domain=hungerstation.com&sz=128"},
+  {title:"Food Delivery - Singapore", cat:"food", country:"SG", code:"NO CODE NEEDED", off:"Food Deals", desc:"GrabFood, Foodpanda SG, Deliveroo SG.", link:"https://food.grab.com/", img:"https://www.google.com/s2/favicons?domain=grab.com&sz=128"},
+  {title:"Food Delivery - Malaysia", cat:"food", country:"MY", code:"NO CODE NEEDED", off:"Food Deals", desc:"GrabFood MY, Foodpanda MY.", link:"https://food.grab.com/", img:"https://www.google.com/s2/favicons?domain=grab.com&sz=128"},
+  {title:"Food Delivery - Germany", cat:"food", country:"DE", code:"NO CODE NEEDED", off:"Food Deals", desc:"Lieferando, Uber Eats DE.", link:"https://www.lieferando.de/", img:"https://www.google.com/s2/favicons?domain=lieferando.de&sz=128"},
+  {title:"Food Delivery - France", cat:"food", country:"FR", code:"NO CODE NEEDED", off:"Food Deals", desc:"Uber Eats FR, Deliveroo FR.", link:"https://www.ubereats.com/fr", img:"https://www.google.com/s2/favicons?domain=ubereats.com&sz=128"},
+  {title:"Food Delivery - South Africa", cat:"food", country:"ZA", code:"NO CODE NEEDED", off:"Food Deals", desc:"Uber Eats ZA, Mr D Food.", link:"https://www.ubereats.com/za", img:"https://www.google.com/s2/favicons?domain=ubereats.com&sz=128"},
+  {title:"Food Delivery - Brazil", cat:"food", country:"BR", code:"NO CODE NEEDED", off:"Food Deals", desc:"iFood, Rappi BR.", link:"https://www.ifood.com.br/", img:"https://www.google.com/s2/favicons?domain=ifood.com.br&sz=128"},
+  {title:"Flights - Saudi Arabia", cat:"flights", country:"SA", code:"NO CODE NEEDED", off:"Flight Deals", desc:"Saudia, Flynas, Almosafer.", link:"https://www.saudia.com/", img:"https://www.google.com/s2/favicons?domain=saudia.com&sz=128"},
+  {title:"Flights - Singapore", cat:"flights", country:"SG", code:"NO CODE NEEDED", off:"Flight Deals", desc:"Singapore Airlines, Scoot, Skyscanner SG.", link:"https://www.singaporeair.com/", img:"https://www.google.com/s2/favicons?domain=singaporeair.com&sz=128"},
+  {title:"Flights - Germany", cat:"flights", country:"DE", code:"NO CODE NEEDED", off:"Flight Deals", desc:"Lufthansa, Eurowings, Skyscanner DE.", link:"https://www.lufthansa.com/", img:"https://www.google.com/s2/favicons?domain=lufthansa.com&sz=128"},
+  {title:"Flights - Japan", cat:"flights", country:"JP", code:"NO CODE NEEDED", off:"Flight Deals", desc:"ANA, JAL, Peach, Skyscanner JP.", link:"https://www.ana.co.jp/", img:"https://www.google.com/s2/favicons?domain=ana.co.jp&sz=128"},
+  {title:"Shopping - Saudi Arabia", cat:"shopping", country:"SA", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.sa, Noon, Salla.", link:"https://www.amazon.sa/", img:"https://www.google.com/s2/favicons?domain=amazon.sa&sz=128"},
+  {title:"Shopping - Singapore", cat:"shopping", country:"SG", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Shopee SG, Lazada SG, Amazon.sg.", link:"https://shopee.sg/", img:"https://www.google.com/s2/favicons?domain=shopee.sg&sz=128"},
+  {title:"Shopping - Malaysia", cat:"shopping", country:"MY", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Shopee MY, Lazada MY.", link:"https://shopee.com.my/", img:"https://www.google.com/s2/favicons?domain=shopee.com.my&sz=128"},
+  {title:"Shopping - Germany", cat:"shopping", country:"DE", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.de, Otto, Zalando DE.", link:"https://www.amazon.de/", img:"https://www.google.com/s2/favicons?domain=amazon.de&sz=128"},
+  {title:"Shopping - France", cat:"shopping", country:"FR", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.fr, Cdiscount, Fnac.", link:"https://www.amazon.fr/", img:"https://www.google.com/s2/favicons?domain=amazon.fr&sz=128"},
+  {title:"Shopping - Japan", cat:"shopping", country:"JP", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.co.jp, Rakuten.", link:"https://www.amazon.co.jp/", img:"https://www.google.com/s2/favicons?domain=amazon.co.jp&sz=128"},
+  {title:"Shopping - Brazil", cat:"shopping", country:"BR", code:"NO CODE NEEDED", off:"Up to 80% OFF", desc:"Amazon.com.br, Mercado Livre.", link:"https://www.amazon.com.br/", img:"https://www.google.com/s2/favicons?domain=amazon.com.br&sz=128"},
+  {title:"Cabs - Saudi Arabia", cat:"cabs", country:"SA", code:"NO CODE NEEDED", off:"Ride Deals", desc:"Uber SA, Careem, Bolt SA.", link:"https://www.uber.com/sa/en/", img:"https://www.google.com/s2/favicons?domain=uber.com&sz=128"},
+  {title:"Cabs - Singapore", cat:"cabs", country:"SG", code:"NO CODE NEEDED", off:"Ride Deals", desc:"Grab SG, Gojek SG.", link:"https://www.grab.com/sg/", img:"https://www.google.com/s2/favicons?domain=grab.com&sz=128"},
+  {title:"Cabs - Malaysia", cat:"cabs", country:"MY", code:"NO CODE NEEDED", off:"Ride Deals", desc:"Grab MY, AirAsia Ride.", link:"https://www.grab.com/my/", img:"https://www.google.com/s2/favicons?domain=grab.com&sz=128"},
+  {title:"Cabs - Germany", cat:"cabs", country:"DE", code:"NO CODE NEEDED", off:"Ride Deals", desc:"Uber DE, FREE NOW, Bolt DE.", link:"https://www.uber.com/de/en/", img:"https://www.google.com/s2/favicons?domain=uber.com&sz=128"},
+  {title:"Hotels - Saudi Arabia", cat:"hotels", country:"SA", code:"NO CODE NEEDED", off:"Hotel Deals", desc:"Booking.com SA, Almosafer, Agoda SA.", link:"https://www.booking.com/", img:"https://www.google.com/s2/favicons?domain=booking.com&sz=128"},
+  {title:"Hotels - Singapore", cat:"hotels", country:"SG", code:"NO CODE NEEDED", off:"Hotel Deals", desc:"Booking.com SG, Agoda SG.", link:"https://www.agoda.com/", img:"https://www.google.com/s2/favicons?domain=agoda.com&sz=128"},
+  {title:"Hotels - Germany", cat:"hotels", country:"DE", code:"NO CODE NEEDED", off:"Hotel Deals", desc:"Booking.com DE, HRS.", link:"https://www.booking.com/", img:"https://www.google.com/s2/favicons?domain=booking.com&sz=128"},
+  {title:"Movies - Saudi Arabia", cat:"movies", country:"SA", code:"NO CODE NEEDED", off:"Cinema Deals", desc:"VOX Cinemas SA, Muvi Cinemas.", link:"https://www.voxcinemas.com/", img:"https://www.google.com/s2/favicons?domain=voxcinemas.com&sz=128"},
+  {title:"Movies - Singapore", cat:"movies", country:"SG", code:"NO CODE NEEDED", off:"Cinema Deals", desc:"Golden Village, Cathay Cineplexes, Shaw.", link:"https://www.gv.com.sg/", img:"https://www.google.com/s2/favicons?domain=gv.com.sg&sz=128"},
+  {title:"Movies - Germany", cat:"movies", country:"DE", code:"NO CODE NEEDED", off:"Cinema Deals", desc:"UCI, CineStar, Kinopolis.", link:"https://www.uci-kinowelt.de/", img:"https://www.google.com/s2/favicons?domain=uci-kinowelt.de&sz=128"},
+  {title:"Credit Card - Singapore", cat:"creditcard", country:"SG", code:"NO CODE NEEDED", off:"Cash Back Offers", desc:"DBS, OCBC, UOB - Check card offers.", link:"https://www.dbs.com.sg/", img:"https://www.google.com/s2/favicons?domain=dbs.com.sg&sz=128"},
+  {title:"Credit Card - Saudi Arabia", cat:"creditcard", country:"SA", code:"NO CODE NEEDED", off:"Cash Back Offers", desc:"Al Rajhi, SNB, Riyad Bank - Check offers.", link:"https://www.alrajhibank.com.sa/", img:"https://www.google.com/s2/favicons?domain=alrajhibank.com.sa&sz=128"},
+  {title:"Credit Card - Germany", cat:"creditcard", country:"DE", code:"NO CODE NEEDED", off:"Cash Back Offers", desc:"DKB, N26, Barclays DE - Check offers.", link:"https://www.dkb.de/", img:"https://www.google.com/s2/favicons?domain=dkb.de&sz=128"},
+  {title:"Grocery - Singapore", cat:"grocery", country:"SG", code:"NO CODE NEEDED", off:"Grocery Deals", desc:"FairPrice, Cold Storage, Shopee Supermarket SG.", link:"https://www.fairprice.com.sg/", img:"https://www.google.com/s2/favicons?domain=fairprice.com.sg&sz=128"},
+  {title:"Grocery - Saudi Arabia", cat:"grocery", country:"SA", code:"NO CODE NEEDED", off:"Grocery Deals", desc:"Carrefour SA, Panda, Othaim.", link:"https://www.carrefourksa.com/", img:"https://www.google.com/s2/favicons?domain=carrefourksa.com&sz=128"},
+  {title:"Grocery - Germany", cat:"grocery", country:"DE", code:"NO CODE NEEDED", off:"Grocery Deals", desc:"REWE, Edeka, Lidl DE.", link:"https://www.rewe.de/", img:"https://www.google.com/s2/favicons?domain=rewe.de&sz=128"},
+]; // <-- CLOSE LIST HERE - VERY IMPORTANT
+
+// ===== COUNTRY-SMART LOGIC - FULL VERSION - DO NOT REMOVE =====
+let worldCat='all';
+let userCountry='IN';
+function countryName(code){const m={IN:'India',US:'USA',UK:'United Kingdom',AE:'UAE',SA:'Saudi Arabia',SG:'Singapore',AU:'Australia',CA:'Canada',DE:'Germany',FR:'France',JP:'Japan',KR:'South Korea',MY:'Malaysia',ID:'Indonesia',TH:'Thailand',PH:'Philippines',VN:'Vietnam',ZA:'South Africa',BR:'Brazil',MX:'Mexico',NG:'Nigeria',KE:'Kenya',EG:'Egypt',TR:'Turkey',IT:'Italy',ES:'Spain',NL:'Netherlands',SE:'Sweden',NZ:'New Zealand',all:'All Countries'};return m[code]||code;}
+function saveCountry(v){
+  if(v==='auto'){ localStorage.removeItem('dd_country'); detectCountry(true); return; }
+  userCountry=v; localStorage.setItem('dd_country',v);
+  document.getElementById('geoMsg').textContent='📍 Showing offers for: '+countryName(v)+' - Change country anytime above.';
+  filterWorld();
+}
+function detectCountry(force){
+  const saved=localStorage.getItem('dd_country');
+  if(saved && !force){ userCountry=saved; document.getElementById('countryFilter').value=saved; document.getElementById('geoMsg').textContent='📍 Showing offers for: '+countryName(saved)+' (Your saved country)'; filterWorld(); return; }
+  fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
+    if(d && d.country_code){ userCountry=d.country_code; document.getElementById('countryFilter').value=userCountry; document.getElementById('geoMsg').textContent='📍 Detected: You are in '+countryName(userCountry)+' - Showing '+countryName(userCountry)+' offers only. Change above if wrong.'; filterWorld(); return; }
+    throw new Error('no ip');
+  }).catch(()=>{
+    try{
+      const lang=(navigator.language||'en-IN').toUpperCase();
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+      let guess='IN';
+      if(lang.includes('-US')||tz.includes('New_York')||tz.includes('Los_Angeles')) guess='US';
+      else if(lang.includes('-GB')||tz.includes('London')) guess='UK';
+      else if(tz.includes('Dubai')) guess='AE';
+      else if(tz.includes('Singapore')) guess='SG';
+      else if(tz.includes('Sydney')) guess='AU';
+      else if(tz.includes('Toronto')) guess='CA';
+      userCountry=guess; document.getElementById('countryFilter').value=guess; document.getElementById('geoMsg').textContent='📍 Detected (approx): '+countryName(guess)+' - Change country above if wrong.';
+    }catch(e){ userCountry='IN'; }
+    filterWorld();
+  });
+}
+function renderWorldCats(){
+  const cats=['all','recharge','electricity','gas','fuel','emi','broadband','dth','movies','sports','ott','pub','flights','bus','train','cabs','hotels','forex','rental','creditcard','bank','insurance','food','shopping','offline','men','women','kids','baby','pets','grocery','electronics','beauty','health','education','fitness','home','gifts','gaming','software','jobs','toll','oil'];
+  const labels={all:'All',recharge:'Recharge',electricity:'Electricity',gas:'Gas',fuel:'Fuel',emi:'EMI',broadband:'Broadband',dth:'DTH',movies:'Movies',sports:'Sports',ott:'OTT',pub:'Pub',flights:'Flights',bus:'Bus',train:'Train',cabs:'Cabs',hotels:'Hotels',forex:'Forex',rental:'Rental',creditcard:'Credit Card',bank:'Bank',insurance:'Insurance',food:'Food',shopping:'Shopping',offline:'Offline Shopping',men:'Men',women:'Women',kids:'Kids',baby:'Baby',pets:'Pets',grocery:'Grocery',electronics:'Electronics',beauty:'Beauty',health:'Health',education:'Education',fitness:'Fitness',home:'Home',gifts:'Gifts',gaming:'Gaming',software:'Software',jobs:'Jobs',toll:'FASTag / Toll',oil:'Oil'};
+  const el=document.getElementById('worldFilters'); if(!el) return;
+  el.innerHTML=cats.map(c=>'<button onclick="worldCat=\''+c+'\';filterWorld()" style="padding:8px 12px;border-radius:20px;border:1px solid #ddd;background:'+(worldCat===c?'#ffcc00':'#fff')+';cursor:pointer;font-size:13px;">'+(labels[c]||c)+'</button>').join('');
+}
+function filterWorld(){
+  renderWorldCats();
+  const list=worldCoupons.filter(c=>(worldCat==='all'||c.cat===worldCat)&&(c.country==='all'||c.country===userCountry));
+  const grid=document.getElementById('worldGrid'); if(!grid) return;
+  grid.innerHTML=list.map(c=>'<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;"><div style="display:flex;gap:10px;align-items:center;"><img src="'+c.img+'" style="width:48px;height:48px;border-radius:8px;object-fit:contain;"><div><b style="font-size:14px;">'+c.title+'</b><div style="font-size:12px;color:green;font-weight:bold;">'+c.off+' • '+countryName(c.country)+'</div></div></div><p style="font-size:13px;color:#555;margin:8px 0;">'+c.desc+'</p><p style="font-size:13px;">Code: <b>'+c.code+'</b></p><a href="'+c.link+'" target="_blank" rel="nofollow sponsored" style="display:block;text-align:center;background:#111;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:8px;">Activate Offer in '+countryName(c.country)+'</a></div>').join('')||'<p style="padding:20px;">No offers for '+countryName(userCountry)+' in this category yet. Try All categories.</p>';
+}
+try{ detectCountry(false); }catch(e){ filterWorld(); }
 </script>
 </body>
 </html>
