@@ -939,6 +939,18 @@ let code=document.getElementById('cCode').value;
 let off=document.getElementById('cOff').value;
 let cat=document.getElementById('cCat').value;
 if(!t||!code){alert('Please enter Title & Code, Ajay!');return;}
+
+let lower = t.toLowerCase();
+let domain = "flipkart.com";
+if(lower.includes("zomato")) domain = "zomato.com";
+else if(lower.includes("swiggy")) domain = "swiggy.com";
+else if(lower.includes("amazon")) domain = "amazon.in";
+else if(lower.includes("myntra")) domain = "myntra.com";
+else if(lower.includes("ajio")) domain = "ajio.com";
+else if(lower.includes("meesho")) domain = "meesho.com";
+else if(lower.includes("kotak")) domain = "kotak.com";
+else if(lower.includes("hdfc")) domain = "hdfcbank.com";
+
 coupons.unshift({
   title: t,
   cat: cat,
@@ -946,13 +958,14 @@ coupons.unshift({
   off: off || "Special Deal",
   old: "₹999",
   price: "Best Price",
-  img: "https://unsplash.com",
+  img: "https://google.com" + domain + "&sz=128",
   desc: "Added by Ajay • Just Now • Verified",
-  link: "https://www.flipkart.com"
+  link: "https://www." + domain
 });
 render();
 alert('Great Ajay! Your Coupon is Live Now 🔥');
 }
+
 
 </script>
 <script type="text/javascript">
