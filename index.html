@@ -721,15 +721,18 @@ setTimeout(()=>{
 <button onclick="addCoupon()">Add Coupon Live →</button>
 </div>
   <div class="info-box">
-<h3>📖 Money Saving Guides</h3>
-<p><a href="/how-to-save-money-on-amazon.html">How to Save Money on Amazon - 9 Proven Tips →</a><br>
-<a href="/zomato-coupon-guide.html">How to Get 50% OFF on Zomato →</a><br>
-<a href="/flipkart-deals-guide.html">How to Find Best Flipkart Deals →</a><br>
-<a href="/hyderabad-metro-bookmyshow-offers.html">Hyderabad Metro & BookMyShow B1G1 Movie Ticket Offers →</a></p>
-<a href="/lifetime-free-credit-cards.html">Best Lifetime-Free Credit Cards in India (2026) →</a></p>
-<a href="/myntra-ajio-sale-guide.html">Myntra & Ajio Sale Calendar 2026 →</a><br>
-  <a href="/swiggy-blinkit-promo-guide.html">Swiggy & Blinkit Promo Codes 2026 →</a><br>
-  </div>
+  <h3>📖 Money Saving Guides</h3>
+  <p>
+    <a href="/how-to-save-money-on-amazon.html">How to Save Money on Amazon - 9 Proven Tips →</a><br>
+    <a href="/zomato-coupon-guide.html">How to Get 50% OFF on Zomato →</a><br>
+    <a href="/flipkart-deals-guide.html">How to Find Best Flipkart Deals →</a><br>
+    <a href="/hyderabad-metro-bookmyshow-offers.html">Hyderabad Metro & BookMyShow B1G1 Movie Ticket Offers →</a><br>
+    <a href="/lifetime-free-credit-cards.html">Best Lifetime-Free Credit Cards in India (2026) →</a><br>
+    <a href="/myntra-ajio-sale-guide.html">Myntra & Ajio Sale Calendar 2026 →</a><br>
+    <a href="/swiggy-blinkit-promo-guide.html">Swiggy & Blinkit Promo Codes 2026 →</a>
+  </p>
+</div>
+
 
 <div class="info-box" id="about">
 <h3>ℹ️ About Us - DealDhamaka by Ajay</h3>
@@ -783,7 +786,7 @@ let coupons = [
 {title:"Nykaa - 20% OFF Beauty",cat:"shopping",code:"NYKAA20",off:"20% OFF",old:"₹999",price:"₹799",img:"https://www.google.com/s2/favicons?domain=nykaa.com&sz=128",desc:"Makeup Deals",link:"https://www.nykaa.com"},
 {title:"BigBasket - ₹150 OFF Grocery",cat:"shopping",code:"BB150",off:"₹150 OFF",old:"₹999",price:"₹849",img:"https://www.google.com/s2/favicons?domain=bigbasket.com&sz=128",desc:"First Order",link:"https://www.bigbasket.com"},
 {title:"Blinkit - FREE Delivery",cat:"food",code:"BLINKFREE",off:"FREE DEL",old:"₹49",price:"₹0",img:"https://www.google.com/s2/favicons?domain=blinkit.com&sz=128",desc:"10 Mins Delivery",link:"https://www.blinkit.com"},
-{title:"Zepto - ₹100 OFF",cat:"food",code:"ZEPTO100",off:"₹100 OFF",old:"₹499",price:"₹399",img:"https://www.google.com/s2/favicons?domain=zepto.com&sz=128",desc:"Grocery Deals",link:"https://www.zepto.com"}
+{title:"Zepto - ₹100 OFF",cat:"food",code:"ZEPTO100",off:"₹100 OFF",old:"₹499",price:"₹399",img:"https://www.google.com/s2/favicons?domain=zepto.com&sz=128",desc:"Grocery Deals",link:"https://www.zepto.com"},
 // ===== ELECTRICITY BILL =====
 {title:"Electricity Bill Payment - Cashback on UPI",cat:"electricity",code:"NO CODE NEEDED",off:"Cashback",old:"₹1000",price:"Pay Bill",img:"https://www.google.com/s2/favicons?domain=phonepe.com&sz=128",desc:"Pay via PhonePe / Paytm / Amazon Pay. Cashback auto-credited in app. Check Offers section before paying.",link:"https://www.phonepe.com"},
 {title:"Electricity Bill - Amazon Pay Offer",cat:"electricity",code:"NO CODE NEEDED",off:"Cashback",old:"₹1000",price:"Pay Bill",img:"https://www.google.com/s2/favicons?domain=amazon.in&sz=128",desc:"Pay on Amazon Pay Bills. Offer varies by state board. No code needed.",link:"https://www.amazon.in"},
@@ -936,10 +939,21 @@ let code=document.getElementById('cCode').value;
 let off=document.getElementById('cOff').value;
 let cat=document.getElementById('cCat').value;
 if(!t||!code){alert('Please enter Title & Code, Ajay!');return;}
-coupons.unshift({title:t,cat:cat,code:code,off:off,old:"₹999",price:"Best Price",img:"https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=500",desc:"Added by Ajay • Just Now • Verified"});
+coupons.unshift({
+  title: t,
+  cat: cat,
+  code: code,
+  off: off || "Special Deal",
+  old: "₹999",
+  price: "Best Price",
+  img: "https://unsplash.com",
+  desc: "Added by Ajay • Just Now • Verified",
+  link: "https://www.flipkart.com"
+});
 render();
 alert('Great Ajay! Your Coupon is Live Now 🔥');
 }
+
 </script>
 <script type="text/javascript">
     var cId = "341609";
