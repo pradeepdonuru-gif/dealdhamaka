@@ -1136,19 +1136,30 @@ const worldCoupons = [
 let worldCat='all';
 let userCountry='IN';
 function countryName(code){const m={IN:'India',US:'USA',UK:'United Kingdom',AE:'UAE',SA:'Saudi Arabia',SG:'Singapore',AU:'Australia',CA:'Canada',DE:'Germany',FR:'France',JP:'Japan',KR:'South Korea',MY:'Malaysia',ID:'Indonesia',TH:'Thailand',PH:'Philippines',VN:'Vietnam',ZA:'South Africa',BR:'Brazil',MX:'Mexico',NG:'Nigeria',KE:'Kenya',EG:'Egypt',TR:'Turkey',IT:'Italy',ES:'Spain',NL:'Netherlands',SE:'Sweden',NZ:'New Zealand',all:'All Countries'};return m[code]||code;}
+function safeGetCountry(){ try{ return localStorage.getItem('dd_country'); }catch(e){ return null; } }
+function safeSetCountry(v){ try{ localStorage.setItem('dd_country',v); }catch(e){} }
+function setCountryDropdown(v){
+  const sel=document.getElementById('countryFilter'); if(!sel) return;
+  const hasOption=[...sel.options].some(o=>o.value===v);
+  sel.value = hasOption ? v : 'auto';
+}
 function saveCountry(v){
-  if(v==='auto'){ localStorage.removeItem('dd_country'); detectCountry(true); return; }
-  userCountry=v; localStorage.setItem('dd_country',v);
-  document.getElementById('geoMsg').textContent='📍 Showing offers for: '+countryName(v)+' - Change country anytime above.';
-  filterWorld();
+  if(v==='auto'){ try{localStorage.removeItem('dd_country');}catch(e){} detectCountry(true); return; }
+  userCountry=v; safeSetCountry(v);
+  const m=document.getElementById('geoMsg'); if(m) m.textContent='📍 Showing offers for: '+countryName(v)+' - Change country anytime above.';
+  setCountryDropdown(v); filterWorld();
 }
 function detectCountry(force){
-  const saved=localStorage.getItem('dd_country');
-  if(saved && !force){ userCountry=saved; document.getElementById('countryFilter').value=saved; document.getElementById('geoMsg').textContent='📍 Showing offers for: '+countryName(saved)+' (Your saved country)'; filterWorld(); return; }
+  const saved=safeGetCountry();
+  if(saved && !force){ userCountry=saved; setCountryDropdown(saved); const m=document.getElementById('geoMsg'); if(m) m.textContent='📍 Showing offers for: '+countryName(saved)+' (Your saved country)'; filterWorld(); return; }
+  let timedOut=false;
+  const timer=setTimeout(()=>{ timedOut=true; fallbackGeo(); },3000);
   fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
-    if(d && d.country_code){ userCountry=d.country_code; document.getElementById('countryFilter').value=userCountry; document.getElementById('geoMsg').textContent='📍 Detected: You are in '+countryName(userCountry)+' - Showing '+countryName(userCountry)+' offers only. Change above if wrong.'; filterWorld(); return; }
+    if(timedOut) return; clearTimeout(timer);
+    if(d && d.country_code){ userCountry=d.country_code; setCountryDropdown(userCountry); document.getElementById('geoMsg').textContent='📍 Detected: You are in '+countryName(userCountry)+' - Showing '+countryName(userCountry)+' offers only. Change above if wrong.'; filterWorld(); return; }
     throw new Error('no ip');
-  }).catch(()=>{
+  }).catch(()=>{ if(!timedOut){ clearTimeout(timer); fallbackGeo(); } });
+  function fallbackGeo(){
     try{
       const lang=(navigator.language||'en-IN').toUpperCase();
       const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
@@ -1159,10 +1170,11 @@ function detectCountry(force){
       else if(tz.includes('Singapore')) guess='SG';
       else if(tz.includes('Sydney')) guess='AU';
       else if(tz.includes('Toronto')) guess='CA';
-      userCountry=guess; document.getElementById('countryFilter').value=guess; document.getElementById('geoMsg').textContent='📍 Detected (approx): '+countryName(guess)+' - Change country above if wrong.';
+      userCountry=guess; setCountryDropdown(guess);
+      const m=document.getElementById('geoMsg'); if(m) m.textContent='📍 Detected (approx): '+countryName(guess)+' - Change country above if wrong.';
     }catch(e){ userCountry='IN'; }
     filterWorld();
-  });
+  }
 }
 function renderWorldCats(){
   const cats=['all','recharge','electricity','gas','fuel','emi','broadband','dth','movies','sports','ott','pub','flights','bus','train','cabs','hotels','forex','rental','creditcard','bank','insurance','food','shopping','offline','men','women','kids','baby','pets','grocery','electronics','beauty','health','education','fitness','home','gifts','gaming','software','jobs','toll','oil'];
@@ -1177,18 +1189,26 @@ function filterWorld(){
   grid.innerHTML=list.map(c=>'<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;"><div style="display:flex;gap:10px;align-items:center;"><img src="'+c.img+'" style="width:48px;height:48px;border-radius:8px;object-fit:contain;"><div><b style="font-size:14px;">'+c.title+'</b><div style="font-size:12px;color:green;font-weight:bold;">'+c.off+' • '+countryName(c.country)+'</div></div></div><p style="font-size:13px;color:#555;margin:8px 0;">'+c.desc+'</p><p style="font-size:13px;">Code: <b>'+c.code+'</b></p><a href="'+c.link+'" target="_blank" rel="nofollow sponsored" style="display:block;text-align:center;background:#111;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:8px;">Activate Offer in '+countryName(c.country)+'</a></div>').join('')||'<p style="padding:20px;">No offers for '+countryName(userCountry)+' in this category yet. Try All categories.</p>';
 }
 // ===== FIX: Show coupons INSTANTLY, don't wait for IP detection =====
-try{ filterWorld(); }catch(e){}
-try{ detectCountry(false); }catch(e){ filterWorld(); }
-setTimeout(function(){
-  try{
-    var msg=document.getElementById('geoMsg');
-    var grid=document.getElementById('worldGrid');
-    if(msg && msg.textContent.indexOf('Detecting')!==-1){
-      msg.textContent='📍 Showing offers for: '+countryName(userCountry)+' - Change country above if wrong.';
-    }
-    if(grid && grid.innerHTML.trim()===''){ filterWorld(); }
-  }catch(e){}
-}, 2500);
+// ===== FIX: Worldwide MUST show instantly, even if ipapi fails =====
+function initWorldwide(){
+  try{ filterWorld(); }catch(e){}
+  try{ detectCountry(false); }catch(e){ filterWorld(); }
+  // Force-fix if still stuck after 2 seconds
+  setTimeout(function(){
+    try{
+      var msg=document.getElementById('geoMsg');
+      var grid=document.getElementById('worldGrid');
+      var filters=document.getElementById('worldFilters');
+      if(msg && msg.textContent.indexOf('Detecting')!==-1){
+        msg.textContent='📍 Showing offers for: '+countryName(userCountry)+' - Change country above if wrong.';
+      }
+      if(grid && grid.innerHTML.trim()===''){ filterWorld(); }
+      if(filters && filters.innerHTML.trim()===''){ renderWorldCats(); }
+    }catch(e){}
+  },2000);
+}
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',initWorldwide); }
+else{ initWorldwide(); }
 </script>
 </body>
 </html>
