@@ -112,7 +112,11 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
     font-size: 13px !important;
     padding: 8px 6px !important;
   }
-
+#usa-deals{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 15px}
+#usa-deals .deal-card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#usa-deals .deal-card h3{font-size:14px;margin:7px 0}
+#usa-deals .deal-card button{width:100%;padding:9px;border:none;border-radius:8px;background:#ffcc00;font-weight:900;margin-top:8px;cursor:pointer}
+#usa-deals .deal-card a{display:block;text-align:center;background:#111;color:#fff;padding:9px;border-radius:8px;text-decoration:none;margin-top:6px;font-size:13px}
 </style>
   <link rel="canonical" href="https://dealdhamaka-nine.vercel.app/">
 <script type="application/ld+json">
@@ -971,6 +975,11 @@ function filterCat(cat,btn){
   document.querySelectorAll('.filters button, nav button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   render();
+  var usaBox=document.getElementById('usa-deals');
+  if(usaBox){
+    if(cat==='usa' || cat==='all') usaBox.style.display='grid';
+    else usaBox.style.display='none';
+  }
   var gridEl=document.getElementById('grid');
   if(gridEl){ gridEl.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
