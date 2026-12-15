@@ -615,8 +615,8 @@ setInterval(()=>{
 <a href="/blog.html" style="background:#111;color:#fff;padding:10px 20px;border-radius:20px;font-weight:900;text-decoration:none;font-size:13px;">🛵 See All Offers In Blog →</a>
 </div>
 </section>
-<div id="usa-deals"></div>
 <div class="grid" id="grid"></div>
+  <div id="usa-deals"></div>
  <div id="adBox" style="margin:15px;text-align:center;min-height:0;">
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -977,7 +977,7 @@ function filterCat(cat,btn){
   render();
   var usaBox=document.getElementById('usa-deals');
   if(usaBox){
-    if(cat==='usa' || cat==='all') usaBox.style.display='grid';
+    if(cat==='usa') usaBox.style.display='grid';
     else usaBox.style.display='none';
   }
   var gridEl=document.getElementById('grid');
