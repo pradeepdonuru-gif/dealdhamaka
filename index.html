@@ -354,21 +354,22 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
   .ecom-actions { margin-top:auto; display:flex; gap:0.45rem; }
   .ecom-code { flex:1; border:1.5px dashed #9ca3af; background:#f9fafb; border-radius:6px; padding:0.45rem 0.6rem; font-family:monospace; font-weight:700; font-size:0.85rem; cursor:pointer; text-align:center; }
   .ecom-buy { background:#111827; color:#fff; text-decoration:none; padding:0.5rem 0.85rem; border-radius:6px; font-size:0.85rem; font-weight:700; white-space:nowrap; }
+  #compTable { font-size:0.95rem; }
   #compTable th, #compTable td { padding:0.75rem; border-bottom:1px solid #e5e7eb; }
-  #compTable th { background:#f9fafb; font-weight:700; color:#111827; }
+  #compTable th { background:#111827; color:#fff; font-weight:700; }
+  #compTable td { color:#1f2937; }
 </style>
 
 <script>
-  // Replace image URLs with your Amazon SiteStripe / Flipkart Affiliate product images
   const ecomCatalog = {
     electronics: {
       heading: "📊 Electronics & Mobiles Comparison (Smartphones, Laptops, TVs, Audio & Power)",
       items: [
-        { sub: "5G Smartphones (Samsung / Apple / OnePlus)", title: "Samsung Galaxy S24 / iPhone 15 / OnePlus 13R", specs: "AMOLED 120Hz Display • Flagship 5G Chipset • 50MP OIS Camera • Fast Charging", price: "₹39,999", mrp: "₹54,999", off: "27% OFF", code: "AMZ200", link: "https://amazon.in", img: "https://unsplash.com" },
-        { sub: "Laptops & Tablets", title: "HP Pavilion / Lenovo IdeaPad / iPad 10th Gen", specs: "Intel Core i5 / M-Series • 16GB RAM • 512GB NVMe SSD • Backlit Keyboard", price: "₹46,990", mrp: "₹65,000", off: "28% OFF", code: "LAPTOP2K", link: "https://amazon.in", img: "https://unsplash.com" },
-        { sub: "4K Smart TVs", title: "Sony Bravia / Samsung Crystal / Xiaomi 43\" 4K TV", specs: "4K Ultra HD HDR10+ • Dolby Audio 24W • Google TV / Tizen OS • 3 HDMI Ports", price: "₹24,999", mrp: "₹39,999", off: "38% OFF", code: "TVFEST10", link: "https://flipkart.com", img: "https://unsplash.com" },
-        { sub: "Smartwatches & TWS Earbuds", title: "boAt / Noise / OnePlus Buds & AMOLED Watch", specs: "1.96\" AMOLED BT Calling • 32dB ANC Earbuds • 40Hr Battery • IP68 Waterproof", price: "₹1,499", mrp: "₹4,999", off: "70% OFF", code: "AUDIO300", link: "https://amazon.in", img: "https://unsplash.com" },
-        { sub: "Powerbanks & GaN Chargers", title: "Anker / Mi 20,000mAh 33W Powerbank + 65W GaN", specs: "PD 3.0 Fast Charge • Dual Type-C Output • Laptop & Phone Compatible • BIS Certified", price: "₹1,799", mrp: "₹3,499", off: "49% OFF", code: "POWER15", link: "https://amazon.in", img: "https://unsplash.com" }
+        { sub: "5G Smartphones (Samsung / Apple / OnePlus)", title: "Samsung Galaxy S24 / iPhone 15 / OnePlus 13R", specs: "AMOLED 120Hz Display • Flagship 5G Chipset • 50MP OIS Camera • Fast Charging", price: "₹39,999", mrp: "₹54,999", off: "27% OFF", code: "AMZ200", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" },
+        { sub: "Laptops & Tablets", title: "HP Pavilion / Lenovo IdeaPad / iPad 10th Gen", specs: "Intel Core i5 / M-Series • 16GB RAM • 512GB NVMe SSD • Backlit Keyboard", price: "₹46,990", mrp: "₹65,000", off: "28% OFF", code: "LAPTOP2K", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600" },
+        { sub: "4K Smart TVs", title: "Sony Bravia / Samsung Crystal / Xiaomi 43-inch 4K TV", specs: "4K Ultra HD HDR10+ • Dolby Audio 24W • Google TV / Tizen OS • 3 HDMI Ports", price: "₹24,999", mrp: "₹39,999", off: "38% OFF", code: "TVFEST10", link: "https://www.flipkart.com", img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600" },
+        { sub: "Smartwatches & TWS Earbuds", title: "boAt / Noise / OnePlus Buds & AMOLED Watch", specs: "1.96-inch AMOLED BT Calling • 32dB ANC Earbuds • 40Hr Battery • IP68 Waterproof", price: "₹1,499", mrp: "₹4,999", off: "70% OFF", code: "AUDIO300", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600" },
+        { sub: "Powerbanks & GaN Chargers", title: "Anker / Mi 20,000mAh 33W Powerbank + 65W GaN", specs: "PD 3.0 Fast Charge • Dual Type-C Output • Laptop & Phone Compatible • BIS Certified", price: "₹1,799", mrp: "₹3,499", off: "49% OFF", code: "POWER15", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600" }
       ],
       tableHeaders: ["Category", "Top Brands Covered", "Key Highlight", "Best Deal Price", "Extra Bank / Coupon"],
       tableRows: [
@@ -382,10 +383,10 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
     fashion: {
       heading: "📊 Fashion Comparison (Men, Women, Boys & Girls Apparel)",
       items: [
-        { sub: "Men's Casual & Ethnic", title: "Allen Solly / Levi's / Manyavar Men's Collection", specs: "100% Breathable Cotton • Slim & Regular Fit • Formal Shirts, Jeans & Festive Kurtas", price: "₹799", mrp: "₹2,299", off: "65% OFF", code: "FLIP80", link: "https://flipkart.com", img: "https://unsplash.com" },
-        { sub: "Women's Western & Ethnic", title: "Biba / Aurelia / ZARA-Style Kurtas & Dresses", specs: "Rayon & Pure Cotton • Festive Anarkali Sets, Sarees & Casual Tops", price: "₹899", mrp: "₹2,999", off: "70% OFF", code: "STYLE20", link: "https://myntra.com", img: "https://unsplash.com" },
-        { sub: "Boys' Wear (2–14 Yrs)", title: "US Polo Kids / Hopscotch Boys' Co-ord & Denim Sets", specs: "Soft Bio-Washed Cotton • Graphic Tees, Joggers & Party Blazers", price: "₹549", mrp: "₹1,499", off: "63% OFF", code: "KIDS150", link: "https://amazon.in", img: "https://unsplash.com" },
-        { sub: "Girls' Wear (2–14 Yrs)", title: "Peppermint / Gini & Jony Girls' Frocks & Lehengas", specs: "Skin-Friendly Lining • Cotton Summer Dresses & Festive Ethnic Sets", price: "₹599", mrp: "₹1,799", off: "67% OFF", code: "KIDS150", link: "https://amazon.in", img: "https://unsplash.com" }
+        { sub: "Men's Casual & Ethnic", title: "Allen Solly / Levi's / Manyavar Men's Collection", specs: "100% Breathable Cotton • Slim & Regular Fit • Formal Shirts, Jeans & Festive Kurtas", price: "₹799", mrp: "₹2,299", off: "65% OFF", code: "FLIP80", link: "https://www.flipkart.com", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" },
+        { sub: "Women's Western & Ethnic", title: "Biba / Aurelia / ZARA-Style Kurtas & Dresses", specs: "Rayon & Pure Cotton • Festive Anarkali Sets, Sarees & Casual Tops", price: "₹899", mrp: "₹2,999", off: "70% OFF", code: "STYLE20", link: "https://www.myntra.com", img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" },
+        { sub: "Boys' Wear (2-14 Yrs)", title: "US Polo Kids / Hopscotch Boys' Co-ord & Denim Sets", specs: "Soft Bio-Washed Cotton • Graphic Tees, Joggers & Party Blazers", price: "₹549", mrp: "₹1,499", off: "63% OFF", code: "KIDS150", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600" },
+        { sub: "Girls' Wear (2-14 Yrs)", title: "Peppermint / Gini & Jony Girls' Frocks & Lehengas", specs: "Skin-Friendly Lining • Cotton Summer Dresses & Festive Ethnic Sets", price: "₹599", mrp: "₹1,799", off: "67% OFF", code: "KIDS150", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=600" }
       ],
       tableHeaders: ["Segment", "Popular Brands", "Fabric & Fit", "Starting Price", "Active Promo"],
       tableRows: [
@@ -398,33 +399,33 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
     beauty: {
       heading: "📊 Beauty, Skincare & Grooming Comparison",
       items: [
-        { sub: "Daily Skincare", title: "Minimalist / Cetaphil / Dot & Key Serum & Cleanser", specs: "10% Niacinamide / Vitamin C • Dermatologist Tested • Fragrance-Free", price: "₹449", mrp: "₹699", off: "36% OFF", code: "GLOW15", link: "https://amazon.in", img: "https://unsplash.com" },
-        { sub: "Makeup Essentials", title: "Maybelline / Lakmé / L'Oréal Matte Combo", specs: "Waterproof Mascara, Transfer-Proof Lipstick & SPF 50 Compact", price: "₹599", mrp: "₹1,150", off: "48% OFF", code: "BEAUTY20", link: "https://nykaa.com", img: "https://unsplash.com" },
-{ sub: "Haircare & Men's Grooming", title: "L'Oréal Professionnel / Philips Trimmer & Hair Serum", specs: "Argan Oil Repair Mask • Titanium Blade Trimmer with 90-Min Runtime", price: "₹899", mrp: "₹1,695", off: "47% OFF", code: "CARE100", link: "amazon.in", img: "unsplash.com" }
-],
-tableHeaders: ["Category", "Top Brands", "Key Ingredients / Features", "Deal Price", "Coupon / Offer"],
-tableRows: [
-["Skincare & Sunscreens", "Minimalist, Cetaphil, Neutrogena, Plum", "SPF 50 PA++++, Niacinamide, Hyaluronic", "From ₹299", "Code: GLOW15 + Free Mini Gift"],
-["Makeup & Cosmetics", "Lakmé, Maybelline, SUGAR, Swiss Beauty", "Smudge-Proof, Paraben-Free", "From ₹249", "Buy 2 Get 1 / Code: BEAUTY20"],
-["Haircare & Grooming", "L'Oréal, Mamaearth, Philips, Beardo", "Sulfate-Free & Cordless Trimmers", "From ₹399", "Code: CARE100 on ₹799+"]
-]
-},
-shoes: {
-heading: "📊 Branded & Budget Shoes Comparison (Nike, Adidas, Puma, Reebok & More)",
-items: [
-{ sub: "Nike & Adidas", title: "Nike Revolution 7 / Adidas Runfalcon Running Shoes", specs: "Lightweight Mesh Upper • Cushioned EVA Midsole • High-Traction Rubber Outsole", price: "₹2,499", mrp: "₹4,995", off: "50% OFF", code: "SHOE500", link: "amazon.in", img: "unsplash.com" },
-{ sub: "Puma & Reebok", title: "Puma Smashic / Reebok Energen Gym & Casual Sneakers", specs: "SoftFoam+ Comfort Sockliner • Breathable Synthetic & Mesh • All-Day Wear", price: "₹1,799", mrp: "₹4,499", off: "60% OFF", code: "SNEAKER20", link: "flipkart.com", img: "unsplash.com" },
-{ sub: "Skechers & ASICS", title: "Skechers Go Walk / ASICS Gel-Contend Walking Shoes", specs: "Air-Cooled Memory Foam • Rearfoot GEL Cushioning • Ideal for Long Walks", price: "₹2,799", mrp: "₹5,499", off: "49% OFF", code: "WALK400", link: "amazon.in", img: "unsplash.com" },
-{ sub: "Campus, Sparx & Bata (Daily Budget)", title: "Campus First / Sparx Mesh / Bata Formal Shoes", specs: "Value-for-Money Daily Running, School & Office Formal Footwear", price: "₹699", mrp: "₹1,499", off: "53% OFF", code: "DAILY100", link: "amazon.in", img: "unsplash.com" }
-],
-tableHeaders: ["Brand Tier", "Brands Included", "Best Use Case", "Deal Price Range", "Active Coupon"],
-tableRows: [
-["Global Sports", "Nike, Adidas, ASICS, New Balance", "Running, Gym & High-Impact Sports", "₹2,199 – ₹5,999", "Code: SHOE500 (Flat ₹500 Off)"],
-["Lifestyle & Street", "Puma, Reebok, Converse, Woodland", "Casual Sneakers, College & Outdoor", "₹1,599 – ₹3,999", "Code: SNEAKER20 (Extra 20% Off)"],
-["Comfort & Walking", "Skechers, Hush Puppies, Crocs", "All-Day Standing & Senior Comfort", "₹1,999 – ₹4,499", "Code: WALK400 + Bank Cashback"],
-["Everyday Budget", "Campus, Sparx, Red Tape, Bata, Liberty", "Daily Wear, School & Office Formals", "₹499 – ₹1,499", "Code: DAILY100 on ₹999+"]
-]
-}
+        { sub: "Daily Skincare", title: "Minimalist / Cetaphil / Dot & Key Serum & Cleanser", specs: "10% Niacinamide / Vitamin C • Dermatologist Tested • Fragrance-Free", price: "₹449", mrp: "₹699", off: "36% OFF", code: "GLOW15", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600" },
+        { sub: "Makeup Essentials", title: "Maybelline / Lakme / L'Oreal Matte Combo", specs: "Waterproof Mascara, Transfer-Proof Lipstick & SPF 50 Compact", price: "₹599", mrp: "₹1,150", off: "48% OFF", code: "BEAUTY20", link: "https://www.nykaa.com", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" },
+        { sub: "Haircare & Men's Grooming", title: "L'Oreal Professionnel / Philips Trimmer & Hair Serum", specs: "Argan Oil Repair Mask • Titanium Blade Trimmer with 90-Min Runtime", price: "₹899", mrp: "₹1,695", off: "47% OFF", code: "CARE100", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600" }
+      ],
+      tableHeaders: ["Category", "Top Brands", "Key Ingredients / Features", "Deal Price", "Coupon / Offer"],
+      tableRows: [
+        ["Skincare & Sunscreens", "Minimalist, Cetaphil, Neutrogena, Plum", "SPF 50 PA++++, Niacinamide, Hyaluronic", "From ₹299", "Code: GLOW15 + Free Mini Gift"],
+        ["Makeup & Cosmetics", "Lakme, Maybelline, SUGAR, Swiss Beauty", "Smudge-Proof, Paraben-Free", "From ₹249", "Buy 2 Get 1 / Code: BEAUTY20"],
+        ["Haircare & Grooming", "L'Oreal, Mamaearth, Philips, Beardo", "Sulfate-Free & Cordless Trimmers", "From ₹399", "Code: CARE100 on ₹799+"]
+      ]
+    },
+    shoes: {
+      heading: "📊 Branded & Budget Shoes Comparison (Nike, Adidas, Puma, Reebok & More)",
+      items: [
+        { sub: "Nike & Adidas", title: "Nike Revolution 7 / Adidas Runfalcon Running Shoes", specs: "Lightweight Mesh Upper • Cushioned EVA Midsole • High-Traction Rubber Outsole", price: "₹2,499", mrp: "₹4,995", off: "50% OFF", code: "SHOE500", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" },
+        { sub: "Puma & Reebok", title: "Puma Smashic / Reebok Energen Gym & Casual Sneakers", specs: "SoftFoam+ Comfort Sockliner • Breathable Synthetic & Mesh • All-Day Wear", price: "₹1,799", mrp: "₹4,499", off: "60% OFF", code: "SNEAKER20", link: "https://www.flipkart.com", img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600" },
+        { sub: "Skechers & ASICS", title: "Skechers Go Walk / ASICS Gel-Contend Walking Shoes", specs: "Air-Cooled Memory Foam • Rearfoot GEL Cushioning • Ideal for Long Walks", price: "₹2,799", mrp: "₹5,499", off: "49% OFF", code: "WALK400", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600" },
+        { sub: "Campus, Sparx & Bata (Daily Budget)", title: "Campus First / Sparx Mesh / Bata Formal Shoes", specs: "Value-for-Money Daily Running, School & Office Formal Footwear", price: "₹699", mrp: "₹1,499", off: "53% OFF", code: "DAILY100", link: "https://www.amazon.in", img: "https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=600" }
+      ],
+      tableHeaders: ["Brand Tier", "Brands Included", "Best Use Case", "Deal Price Range", "Active Coupon"],
+      tableRows: [
+        ["Global Sports", "Nike, Adidas, ASICS, New Balance", "Running, Gym & High-Impact Sports", "₹2,199 - ₹5,999", "Code: SHOE500 (Flat ₹500 Off)"],
+        ["Lifestyle & Street", "Puma, Reebok, Converse, Woodland", "Casual Sneakers, College & Outdoor", "₹1,599 - ₹3,999", "Code: SNEAKER20 (Extra 20% Off)"],
+        ["Comfort & Walking", "Skechers, Hush Puppies, Crocs", "All-Day Standing & Senior Comfort", "₹1,999 - ₹4,499", "Code: WALK400 + Bank Cashback"],
+        ["Everyday Budget", "Campus, Sparx, Red Tape, Bata, Liberty", "Daily Wear, School & Office Formals", "₹499 - ₹1,499", "Code: DAILY100 on ₹999+"]
+      ]
+    }
   };
 
   function copyDealCode(code) {
@@ -442,7 +443,7 @@ tableRows: [
       return '<div class="ecom-card">' +
         '<div class="ecom-img-wrap">' +
           '<span class="ecom-badge">' + item.off + '</span>' +
-          '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" />' +
+          '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" onerror="this.onerror=null;this.src=\'https://www.google.com/s2/favicons?domain=' + item.link.replace('https://','').split('/')[0] + '&sz=128\';this.style.objectFit=\'contain\';this.style.padding=\'20px\';" />' +
         '</div>' +
         '<div class="ecom-body">' +
           '<div class="ecom-sub">' + item.sub + '</div>' +
@@ -485,7 +486,6 @@ tableRows: [
 
   renderEcomSection("electronics");
 </script>
-
 <script>
 let curSlide=0;
 function showSlide(n){
