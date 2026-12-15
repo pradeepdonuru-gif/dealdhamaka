@@ -312,6 +312,145 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
     <span onclick="showSlide(3)"></span>
   </div>
 </div>
+  <section id="ecommerce-deals" style="max-width:1140px; margin:2rem auto; padding:0 1rem; font-family:system-ui,-apple-system,sans-serif;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+    <div>
+      <h2 style="font-size:1.5rem; font-weight:800; color:#111827; margin:0;">🛒 Top E-Commerce Deals & Product Comparisons</h2>
+      <p style="color:#6b7280; font-size:0.92rem; margin:0.25rem 0 0;">Compare specs, prices, and verified coupon codes before you buy.</p>
+    </div>
+    <div id="ecomTabs" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button class="ecom-tab active" data-group="electronics">📱 Electronics & Mobiles</button>
+      <button class="ecom-tab" data-group="fashion">👕 Fashion (Men/Women/Kids)</button>
+      <button class="ecom-tab" data-group="beauty">💄 Beauty & Skincare</button>
+      <button class="ecom-tab" data-group="shoes">👟 Branded & Daily Shoes</button>
+    </div>
+  </div>
+
+  <!-- Product Cards Grid -->
+  <div id="ecomGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:1.15rem;"></div>
+
+  <!-- Side-by-Side Comparison Table -->
+  <div style="margin-top:2rem; background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:1.25rem; overflow-x:auto;">
+    <h3 id="compHeading" style="font-size:1.15rem; font-weight:700; color:#111827; margin:0 0 0.85rem;">📊 Side-by-Side Specs & Deal Comparison</h3>
+    <table id="compTable" style="width:100%; border-collapse:collapse; font-size:0.9rem; text-align:left; min-width:650px;"></table>
+  </div>
+</section>
+
+<style>
+  .ecom-tab { border:1px solid #d1d5db; background:#fff; color:#1f2937; padding:0.5rem 0.9rem; border-radius:999px; font-weight:600; font-size:0.85rem; cursor:pointer; }
+  .ecom-tab.active { background:#ea580c; color:#fff; border-color:#ea580c; }
+  .ecom-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; transition:box-shadow 0.2s; }
+  .ecom-card:hover { box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+  .ecom-img-wrap { position:relative; height:190px; background:#f9fafb; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .ecom-img-wrap img { width:100%; height:100%; object-fit:cover; }
+  .ecom-badge { position:absolute; top:10px; left:10px; background:#16a34a; color:#fff; font-size:0.75rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:6px; }
+  .ecom-body { padding:1rem; display:flex; flex-direction:column; flex:1; }
+  .ecom-sub { font-size:0.75rem; font-weight:700; color:#ea580c; text-transform:uppercase; margin-bottom:0.25rem; }
+  .ecom-title { font-size:1rem; font-weight:700; color:#111827; margin-bottom:0.35rem; }
+  .ecom-specs { font-size:0.83rem; color:#4b5563; margin-bottom:0.75rem; line-height:1.45; }
+  .ecom-price-row { display:flex; align-items:baseline; gap:0.5rem; margin-bottom:0.75rem; }
+  .ecom-price { font-size:1.15rem; font-weight:800; color:#111827; }
+  .ecom-mrp { font-size:0.85rem; color:#9ca3af; text-decoration:line-through; }
+  .ecom-actions { margin-top:auto; display:flex; gap:0.45rem; }
+  .ecom-code { flex:1; border:1.5px dashed #9ca3af; background:#f9fafb; border-radius:6px; padding:0.45rem 0.6rem; font-family:monospace; font-weight:700; font-size:0.85rem; cursor:pointer; text-align:center; }
+  .ecom-buy { background:#111827; color:#fff; text-decoration:none; padding:0.5rem 0.85rem; border-radius:6px; font-size:0.85rem; font-weight:700; white-space:nowrap; }
+  #compTable th, #compTable td { padding:0.75rem; border-bottom:1px solid #e5e7eb; }
+  #compTable th { background:#f9fafb; font-weight:700; color:#111827; }
+</style>
+
+<script>
+  // Replace image URLs with your Amazon SiteStripe / Flipkart Affiliate product images
+  const ecomCatalog = {
+    electronics: {
+      heading: "📊 Electronics & Mobiles Comparison (Smartphones, Laptops, TVs, Audio & Power)",
+      items: [
+        { sub: "5G Smartphones (Samsung / Apple / OnePlus)", title: "Samsung Galaxy S24 / iPhone 15 / OnePlus 13R", specs: "AMOLED 120Hz Display • Flagship 5G Chipset • 50MP OIS Camera • Fast Charging", price: "₹39,999", mrp: "₹54,999", off: "27% OFF", code: "AMZ200", link: "https://amazon.in", img: "https://unsplash.com" },
+        { sub: "Laptops & Tablets", title: "HP Pavilion / Lenovo IdeaPad / iPad 10th Gen", specs: "Intel Core i5 / M-Series • 16GB RAM • 512GB NVMe SSD • Backlit Keyboard", price: "₹46,990", mrp: "₹65,000", off: "28% OFF", code: "LAPTOP2K", link: "https://amazon.in", img: "https://unsplash.com" },
+        { sub: "4K Smart TVs", title: "Sony Bravia / Samsung Crystal / Xiaomi 43\" 4K TV", specs: "4K Ultra HD HDR10+ • Dolby Audio 24W • Google TV / Tizen OS • 3 HDMI Ports", price: "₹24,999", mrp: "₹39,999", off: "38% OFF", code: "TVFEST10", link: "https://flipkart.com", img: "https://unsplash.com" },
+        { sub: "Smartwatches & TWS Earbuds", title: "boAt / Noise / OnePlus Buds & AMOLED Watch", specs: "1.96\" AMOLED BT Calling • 32dB ANC Earbuds • 40Hr Battery • IP68 Waterproof", price: "₹1,499", mrp: "₹4,999", off: "70% OFF", code: "AUDIO300", link: "https://amazon.in", img: "https://unsplash.com" },
+        { sub: "Powerbanks & GaN Chargers", title: "Anker / Mi 20,000mAh 33W Powerbank + 65W GaN", specs: "PD 3.0 Fast Charge • Dual Type-C Output • Laptop & Phone Compatible • BIS Certified", price: "₹1,799", mrp: "₹3,499", off: "49% OFF", code: "POWER15", link: "https://amazon.in", img: "https://unsplash.com" }
+      ],
+      tableHeaders: ["Category", "Top Brands Covered", "Key Highlight", "Best Deal Price", "Extra Bank / Coupon"],
+      tableRows: [
+        ["Smartphones", "Apple, Samsung, OnePlus, Realme, Redmi", "120Hz AMOLED + OIS Camera", "From ₹12,999", "Up to ₹4,000 HDFC/SBI Instant Off"],
+        ["Laptops & Tabs", "HP, Dell, Lenovo, ASUS, Apple iPad", "16GB RAM / 512GB SSD / Wi-Fi 6", "From ₹26,990", "Code: LAPTOP2K + No-Cost EMI"],
+        ["Smart TVs", "Sony, LG, Samsung, TCL, Xiaomi", "4K HDR10 + Dolby Atmos Sound", "From ₹14,499", "10% Bank Discount + Exchange"],
+        ["Audio & Watches", "boAt, Noise, JBL, OnePlus, Realme", "ANC Earbuds & AMOLED Calling Watch", "From ₹999", "Code: AUDIO300 on Select Combos"],
+        ["Chargers & Power", "Anker, Mi, Spigen, Portronics, Belkin", "20,000mAh PD + 65W GaN Fast Charger", "From ₹699", "Flat 15% Coupon on Product Page"]
+      ]
+    },
+    fashion: {
+      heading: "📊 Fashion Comparison (Men, Women, Boys & Girls Apparel)",
+      items: [
+        { sub: "Men's Casual & Ethnic", title: "Allen Solly / Levi's / Manyavar Men's Collection", specs: "100% Breathable Cotton • Slim & Regular Fit • Formal Shirts, Jeans & Festive Kurtas", price: "₹799", mrp: "₹2,299", off: "65% OFF", code: "FLIP80", link: "https://flipkart.com", img: "https://unsplash.com" },
+        { sub: "Women's Western & Ethnic", title: "Biba / Aurelia / ZARA-Style Kurtas & Dresses", specs: "Rayon & Pure Cotton • Festive Anarkali Sets, Sarees & Casual Tops", price: "₹899", mrp: "₹2,999", off: "70% OFF", code: "STYLE20", link: "https://myntra.com", img: "https://unsplash.com" },
+        { sub: "Boys' Wear (2–14 Yrs)", title: "US Polo Kids / Hopscotch Boys' Co-ord & Denim Sets", specs: "Soft Bio-Washed Cotton • Graphic Tees, Joggers & Party Blazers", price: "₹549", mrp: "₹1,499", off: "63% OFF", code: "KIDS150", link: "https://amazon.in", img: "https://unsplash.com" },
+        { sub: "Girls' Wear (2–14 Yrs)", title: "Peppermint / Gini & Jony Girls' Frocks & Lehengas", specs: "Skin-Friendly Lining • Cotton Summer Dresses & Festive Ethnic Sets", price: "₹599", mrp: "₹1,799", off: "67% OFF", code: "KIDS150", link: "https://amazon.in", img: "https://unsplash.com" }
+      ],
+      tableHeaders: ["Segment", "Popular Brands", "Fabric & Fit", "Starting Price", "Active Promo"],
+      tableRows: [
+        ["Men's Fashion", "Levi's, Allen Solly, Peter England, USPA", "Pure Cotton, Stretch Denim, Linen", "₹499", "FLIP80 (Up to 80% Off Fashion)"],
+        ["Women's Fashion", "Biba, W, Aurelia, Vero Moda, Lavie", "Cotton, Silk Blend, Georgette", "₹599", "Extra 20% Off on ₹1,999+"],
+        ["Boys' Clothing", "Max, Hopscotch, USPA Kids, Allen Solly Jr", "Bio-Washed Soft Cotton", "₹349", "Code: KIDS150 on 2+ Items"],
+        ["Girls' Clothing", "Peppermint, Gini & Jony, Pantaloons", "Breathable Cotton & Net Lining", "₹399", "Code: KIDS150 on 2+ Items"]
+      ]
+    },
+    beauty: {
+      heading: "📊 Beauty, Skincare & Grooming Comparison",
+      items: [
+        { sub: "Daily Skincare", title: "Minimalist / Cetaphil / Dot & Key Serum & Cleanser", specs: "10% Niacinamide / Vitamin C • Dermatologist Tested • Fragrance-Free", price: "₹449", mrp: "₹699", off: "36% OFF", code: "GLOW15", link: "https://amazon.in", img: "https://unsplash.com" },
+        { sub: "Makeup Essentials", title: "Maybelline / Lakmé / L'Oréal Matte Combo", specs: "Waterproof Mascara, Transfer-Proof Lipstick & SPF 50 Compact", price: "₹599", mrp: "₹1,150", off: "48% OFF", code: "BEAUTY20", link: "https://nykaa.com", img: "https://unsplash.com" },
+{ sub: "Haircare & Men's Grooming", title: "L'Oréal Professionnel / Philips Trimmer & Hair Serum", specs: "Argan Oil Repair Mask • Titanium Blade Trimmer with 90-Min Runtime", price: "₹899", mrp: "₹1,695", off: "47% OFF", code: "CARE100", link: "amazon.in", img: "unsplash.com" }
+],
+tableHeaders: ["Category", "Top Brands", "Key Ingredients / Features", "Deal Price", "Coupon / Offer"],
+tableRows: [
+["Skincare & Sunscreens", "Minimalist, Cetaphil, Neutrogena, Plum", "SPF 50 PA++++, Niacinamide, Hyaluronic", "From ₹299", "Code: GLOW15 + Free Mini Gift"],
+["Makeup & Cosmetics", "Lakmé, Maybelline, SUGAR, Swiss Beauty", "Smudge-Proof, Paraben-Free", "From ₹249", "Buy 2 Get 1 / Code: BEAUTY20"],
+["Haircare & Grooming", "L'Oréal, Mamaearth, Philips, Beardo", "Sulfate-Free & Cordless Trimmers", "From ₹399", "Code: CARE100 on ₹799+"]
+]
+},
+shoes: {
+heading: "📊 Branded & Budget Shoes Comparison (Nike, Adidas, Puma, Reebok & More)",
+items: [
+{ sub: "Nike & Adidas", title: "Nike Revolution 7 / Adidas Runfalcon Running Shoes", specs: "Lightweight Mesh Upper • Cushioned EVA Midsole • High-Traction Rubber Outsole", price: "₹2,499", mrp: "₹4,995", off: "50% OFF", code: "SHOE500", link: "amazon.in", img: "unsplash.com" },
+{ sub: "Puma & Reebok", title: "Puma Smashic / Reebok Energen Gym & Casual Sneakers", specs: "SoftFoam+ Comfort Sockliner • Breathable Synthetic & Mesh • All-Day Wear", price: "₹1,799", mrp: "₹4,499", off: "60% OFF", code: "SNEAKER20", link: "flipkart.com", img: "unsplash.com" },
+{ sub: "Skechers & ASICS", title: "Skechers Go Walk / ASICS Gel-Contend Walking Shoes", specs: "Air-Cooled Memory Foam • Rearfoot GEL Cushioning • Ideal for Long Walks", price: "₹2,799", mrp: "₹5,499", off: "49% OFF", code: "WALK400", link: "amazon.in", img: "unsplash.com" },
+{ sub: "Campus, Sparx & Bata (Daily Budget)", title: "Campus First / Sparx Mesh / Bata Formal Shoes", specs: "Value-for-Money Daily Running, School & Office Formal Footwear", price: "₹699", mrp: "₹1,499", off: "53% OFF", code: "DAILY100", link: "amazon.in", img: "unsplash.com" }
+],
+tableHeaders: ["Brand Tier", "Brands Included", "Best Use Case", "Deal Price Range", "Active Coupon"],
+tableRows: [
+["Global Sports", "Nike, Adidas, ASICS, New Balance", "Running, Gym & High-Impact Sports", "₹2,199 – ₹5,999", "Code: SHOE500 (Flat ₹500 Off)"],
+["Lifestyle & Street", "Puma, Reebok, Converse, Woodland", "Casual Sneakers, College & Outdoor", "₹1,599 – ₹3,999", "Code: SNEAKER20 (Extra 20% Off)"],
+["Comfort & Walking", "Skechers, Hush Puppies, Crocs", "All-Day Standing & Senior Comfort", "₹1,999 – ₹4,499", "Code: WALK400 + Bank Cashback"],
+["Everyday Budget", "Campus, Sparx, Red Tape, Bata, Liberty", "Daily Wear, School & Office Formals", "₹499 – ₹1,499", "Code: DAILY100 on ₹999+"]
+]
+}
+};
+function renderEcomSection(groupKey) {
+const data = ecomCatalog[groupKey];
+const grid = document.getElementById("ecomGrid");
+const table = document.getElementById("compTable");
+document.getElementById("compHeading").textContent = data.heading;
+grid.innerHTML = data.items.map(item => <div class="ecom-card"> <div class="ecom-img-wrap"> <span class="ecom-badge">${item.off}</span> <img src="${item.img}" alt="${item.title}" loading="lazy" /> </div> <div class="ecom-body"> <div class="ecom-sub">${item.sub}</div> <div class="ecom-title">${item.title}</div> <div class="ecom-specs">${item.specs}</div> <div class="ecom-price-row"> <span class="ecom-price">${item.price}</span> <span class="ecom-mrp">${item.mrp}</span> </div> <div class="ecom-actions"> <div class="ecom-code" onclick="navigator.clipboard.writeText('${item.code}'); alert('Copied coupon: ${item.code}');" title="Click to copy">📋 ${item.code}</div> <a href="${item.link}" target="_blank" rel="nofollow noopener" class="ecom-buy">Buy Now →</a> </div> </div> </div>).join("");
+    table.innerHTML = `
+      <thead>
+        <tr>${data.tableHeaders.map(h => `<th>${h}</th>`).join("")}</tr>
+      </thead>
+      <tbody>
+        ${data.tableRows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+      </tbody>
+    `;
+  }
+
+document.querySelectorAll(".ecom-tab").forEach(btn => {
+btn.addEventListener("click", () => {
+document.querySelectorAll(".ecom-tab").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+renderEcomSection(btn.dataset.group);
+});
+});
+renderEcomSection("electronics");
+</script>
 
 <script>
 let curSlide=0;
