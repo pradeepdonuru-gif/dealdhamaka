@@ -94,6 +94,25 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
   border-radius: 12px !important;
   font-weight: 700 !important;
 }
+    /* Equal height cards with bottom-aligned buttons */
+  .deal-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Stack Copy Code & Grab Deal buttons cleanly on mobile */
+  .deal-card button,
+  .grab-btn {
+    width: 100% !important;
+    margin-top: 6px !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+    padding: 8px 6px !important;
+  }
+
 </style>
   <link rel="canonical" href="https://dealdhamaka-nine.vercel.app/">
 <script type="application/ld+json">
