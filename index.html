@@ -1405,7 +1405,11 @@ function renderUSA(){
   const box = document.getElementById('usa-deals');
   if(!box) return;
   box.innerHTML = USA_DEALS.map((d,i)=>{
+    let domain = "walmart.com";
+    try { domain = new URL(d[3]).hostname.replace("www.",""); } catch(e) {}
+    let logo = "https://www.google.com/s2/favicons?domain=" + domain + "&sz=128";
     return `<div class="deal-card" data-category="usa">
+      <img src="${logo}" loading="lazy" style="width:50px;height:50px;object-fit:contain;display:block;margin:0 auto 8px;background:#fff;padding:5px;border-radius:8px;">
       <span class="badge">✅ VERIFIED • ${d[2]} • USA</span>
       <h3>${d[0]} US - ${d[1]}</h3>
       <p>${d[2]} • Official Deals Page</p>
