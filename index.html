@@ -425,31 +425,65 @@ tableRows: [
 ["Everyday Budget", "Campus, Sparx, Red Tape, Bata, Liberty", "Daily Wear, School & Office Formals", "₹499 – ₹1,499", "Code: DAILY100 on ₹999+"]
 ]
 }
-};
-function renderEcomSection(groupKey) {
-const data = ecomCatalog[groupKey];
-const grid = document.getElementById("ecomGrid");
-const table = document.getElementById("compTable");
-document.getElementById("compHeading").textContent = data.heading;
-grid.innerHTML = data.items.map(item => <div class="ecom-card"> <div class="ecom-img-wrap"> <span class="ecom-badge">${item.off}</span> <img src="${item.img}" alt="${item.title}" loading="lazy" /> </div> <div class="ecom-body"> <div class="ecom-sub">${item.sub}</div> <div class="ecom-title">${item.title}</div> <div class="ecom-specs">${item.specs}</div> <div class="ecom-price-row"> <span class="ecom-price">${item.price}</span> <span class="ecom-mrp">${item.mrp}</span> </div> <div class="ecom-actions"> <div class="ecom-code" onclick="navigator.clipboard.writeText('${item.code}'); alert('Copied coupon: ${item.code}');" title="Click to copy">📋 ${item.code}</div> <a href="${item.link}" target="_blank" rel="nofollow noopener" class="ecom-buy">Buy Now →</a> </div> </div> </div>).join("");
-    table.innerHTML = `
-      <thead>
-        <tr>${data.tableHeaders.map(h => `<th>${h}</th>`).join("")}</tr>
-      </thead>
-      <tbody>
-        ${data.tableRows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}
-      </tbody>
-    `;
+  };
+
+  function copyDealCode(code) {
+    navigator.clipboard.writeText(code);
+    alert("Copied coupon: " + code);
   }
 
-document.querySelectorAll(".ecom-tab").forEach(btn => {
-btn.addEventListener("click", () => {
-document.querySelectorAll(".ecom-tab").forEach(b => b.classList.remove("active"));
-btn.classList.add("active");
-renderEcomSection(btn.dataset.group);
-});
-});
-renderEcomSection("electronics");
+  function renderEcomSection(groupKey) {
+    var data = ecomCatalog[groupKey];
+    var grid = document.getElementById("ecomGrid");
+    var table = document.getElementById("compTable");
+    document.getElementById("compHeading").textContent = data.heading;
+
+    grid.innerHTML = data.items.map(function(item) {
+      return '<div class="ecom-card">' +
+        '<div class="ecom-img-wrap">' +
+          '<span class="ecom-badge">' + item.off + '</span>' +
+          '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" />' +
+        '</div>' +
+        '<div class="ecom-body">' +
+          '<div class="ecom-sub">' + item.sub + '</div>' +
+          '<div class="ecom-title">' + item.title + '</div>' +
+          '<div class="ecom-specs">' + item.specs + '</div>' +
+          '<div class="ecom-price-row">' +
+            '<span class="ecom-price">' + item.price + '</span>' +
+            '<span class="ecom-mrp">' + item.mrp + '</span>' +
+          '</div>' +
+          '<div class="ecom-actions">' +
+            '<div class="ecom-code" data-code="' + item.code + '" onclick="copyDealCode(this.dataset.code)" title="Click to copy">📋 ' + item.code + '</div>' +
+            '<a href="' + item.link + '" target="_blank" rel="nofollow noopener" class="ecom-buy">Buy Now →</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    var thead = '<thead><tr>' + data.tableHeaders.map(function(h) {
+      return '<th>' + h + '</th>';
+    }).join("") + '</tr></thead>';
+
+    var tbody = '<tbody>' + data.tableRows.map(function(row) {
+      return '<tr>' + row.map(function(cell) {
+        return '<td>' + cell + '</td>';
+      }).join("") + '</tr>';
+    }).join("") + '</tbody>';
+
+    table.innerHTML = thead + tbody;
+  }
+
+  document.querySelectorAll(".ecom-tab").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".ecom-tab").forEach(function(b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      renderEcomSection(btn.dataset.group);
+    });
+  });
+
+  renderEcomSection("electronics");
 </script>
 
 <script>
