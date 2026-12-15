@@ -1004,33 +1004,40 @@ function render(){
     return `<div class="card"><img src="${logo}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${d[2]} • ${country}</span><h3>${d[0]} ${country} - ${d[1]}</h3><div><span class="price">${d[1]}</span></div><p>${d[2]} • Official Deals Page • Code: <b>NO CODE NEEDED</b></p><div class="btns"><button class="copy" onclick="copyCode('NO CODE NEEDED')">Copy Code</button><a class="grab" href="${d[3]}" target="_blank" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;
   }
   if(q){
-    // Search chestunnappudu - 3 countries lo filter chesi chupinchu
-    if(typeof USA_DEALS!=='undefined'){
-      let box=document.getElementById('usa-deals');
-      if(box){ box.innerHTML=USA_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)).map(d=>countryCard(d,'USA')).join(''); box.style.display='grid'; }
+  let foundAny = false;
+  // USA
+  if(typeof USA_DEALS!=='undefined'){
+    let box=document.getElementById('usa-deals');
+    if(box){
+      let f=USA_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q));
+      if(f.length>0) foundAny=true;
+      box.innerHTML=f.map(d=>countryCard(d,'USA')).join('')||'<p style="padding:20px">No USA deals for "'+q+'"</p>';
+      box.style.display='grid';
     }
-    if(typeof UK_DEALS!=='undefined'){
-      let box=document.getElementById('uk-deals');
-      if(box){ box.innerHTML=UK_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)).map(d=>countryCard(d,'UK')).join(''); box.style.display='grid'; }
+  }
+  if(typeof UK_DEALS!=='undefined'){
+    let box=document.getElementById('uk-deals');
+    if(box){
+      let f=UK_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q));
+      if(f.length>0) foundAny=true;
+      box.innerHTML=f.map(d=>countryCard(d,'UK')).join('')||'<p style="padding:20px">No UK deals for "'+q+'"</p>';
+      box.style.display='grid';
     }
-    if(typeof CA_DEALS!=='undefined'){
-      let box=document.getElementById('ca-deals');
-      if(box){ box.innerHTML=CA_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)).map(d=>countryCard(d,'CANADA')).join(''); box.style.display='grid'; }
+  }
+  if(typeof CA_DEALS!=='undefined'){
+    let box=document.getElementById('ca-deals');
+    if(box){
+      let f=CA_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q));
+      if(f.length>0) foundAny=true;
+      box.innerHTML=f.map(d=>countryCard(d,'CANADA')).join('')||'<p style="padding:20px">No Canada deals for "'+q+'"</p>';
+      box.style.display='grid';
     }
-  } else {
-    // Search clear chesthe - full lists restore chey
-    if(typeof renderUSA==='function') renderUSA();
-    if(typeof renderUK==='function') renderUK();
-    if(typeof renderCA==='function') renderCA();
-    // filterCat prakaram malli hide/show chey
-    if(typeof filterCat!=='undefined' && currentCat!=='all'){
-      // filterCat ni malli call cheyakunda, manam direct ga hide chestam
-      ['usa-deals','uk-deals','ca-deals'].forEach(id=>{
-        var b=document.getElementById(id);
-        if(b) b.style.display='none';
-      });
-      var showId = currentCat==='usa' ? 'usa-deals' : currentCat==='uk' ? 'uk-deals' : currentCat==='ca' ? 'ca-deals' : null;
-      if(showId){ var sb=document.getElementById(showId); if(sb) sb.style.display='grid'; }
+  }
+  // India lo lekapoina, vere country lo unte "No deals" chupinchaku
+  if(foundAny){
+    let g=document.getElementById('grid');
+    if(g && g.innerHTML.includes('No deals found')){
+      g.innerHTML='<p style="padding:20px">No India deals for "'+q+'" — See USA / UK / Canada below 👇</p>';
     }
   }
 }
