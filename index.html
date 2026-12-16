@@ -112,11 +112,12 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
     font-size: 13px !important;
     padding: 8px 6px !important;
   }
-#usa-deals{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 15px}
-#usa-deals .deal-card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-#usa-deals .deal-card h3{font-size:14px;margin:7px 0}
-#usa-deals .deal-card button{width:100%;padding:9px;border:none;border-radius:8px;background:#ffcc00;font-weight:900;margin-top:8px;cursor:pointer}
-#usa-deals .deal-card a{display:block;text-align:center;background:#111;color:#fff;padding:9px;border-radius:8px;text-decoration:none;margin-top:6px;font-size:13px}
+#usa-deals, #uk-deals, #ca-deals { display:none; grid-template-columns:1fr 1fr; gap:12px; padding:0 15px 15px; }
+@media(min-width:700px) { #usa-deals, #uk-deals, #ca-deals { grid-template-columns:1fr 1fr 1fr 1fr; } }
+#usa-deals .card, #uk-deals .card, #ca-deals .card { background:#fff; border-radius:12px; padding:12px; box-shadow:0 2px 8px rgba(0,0,0,.08); display:flex; flex-direction:column; justify-content:space-between; }
+#usa-deals .card h3, #uk-deals .card h3, #ca-deals .card h3 { font-size:14px; margin:7px 0; }
+#usa-deals .card button, #uk-deals .card button, #ca-deals .card button { width:100%; padding:9px; border:none; border-radius:8px; background:#ffcc00; font-weight:900; margin-top:8px; cursor:pointer; }
+#usa-deals .card a, #uk-deals .card a, #ca-deals .card a { display:block; text-align:center; background:#111; color:#fff; padding:9px; border-radius:8px; text-decoration:none; margin-top:6px; font-size:13px; }
 </style>
   <link rel="canonical" href="https://dealdhamaka-nine.vercel.app/">
 <script type="application/ld+json">
