@@ -952,20 +952,19 @@ function cleanStoreName(name) {
 }
 
 function buildCountryCard(d, countryCode, badgeCountry, defaultDomain) {
-  let domain = defaultDomain;
-  try { domain = new URL(d[3]).hostname.replace("www.", ""); } catch (e) {}
-
-  let logo = "https://duckduckgo.com" + domain + ".ico";
   let storeName = cleanStoreName(d[0]);
+  let firstLetter = (storeName.charAt(0) || 'D').toUpperCase();
+  // Store peru batti color - Walmart blue, Target red laaga anipistundi
+  let colors = ['#2563eb','#dc2626','#059669','#d97706','#7c3aed','#db2777'];
+  let bg = colors[storeName.length % colors.length];
 
   return `
     <div class="card">
-      <img src="${logo}" alt="${storeName}" loading="lazy" style="object-fit:contain; padding:24px; background:#f8fafc;">
+      <div style="height:90px;display:flex;align-items:center;justify-content:center;background:${bg};color:#fff;font-size:42px;font-weight:900;border-radius:12px 12px 0 0;">${firstLetter}</div>
       <div class="card-body">
-        <span class="badge">✅ VERIFIED • ${d[2]} • ${badgeCountry}</span>
-        <h3>${storeName} ${countryCode} - ${d[1]}</h3>
-        <div><span class="price">${d[1]}</span></div>
-        <p>${d[2]} • Official Deals Page • Code: <b>NO CODE NEEDED</b></p>
+        <span class="badge">✅ VERIFIED • ${badgeCountry}</span>
+        <h3>${storeName} - ${d[1]}</h3>
+        <p>${d[2]} • Official Deals Page</p>
         <div class="btns">
           <button class="copy" onclick="copyCode('NO CODE NEEDED')">Copy Code</button>
           <a class="grab" href="${d[3]}" target="_blank" rel="nofollow sponsored">Grab Deal →</a>
