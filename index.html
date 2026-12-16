@@ -618,9 +618,9 @@ setInterval(()=>{
 </div>
 </section>
 <div class="grid" id="grid"></div>
-<div class="grid" id="usa-deals"></div>
-<div class="grid" id="uk-deals"></div>
-<div class="grid" id="ca-deals"></div>
+<div class="grid" id="usa-deals" style="display:none"></div>
+<div class="grid" id="uk-deals" style="display:none"></div>
+<div class="grid" id="ca-deals" style="display:none"></div>
  <div id="adBox" style="margin:15px;text-align:center;min-height:0;">
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -1018,21 +1018,18 @@ function render(){
       if(box){ box.innerHTML=CA_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)).map(d=>countryCard(d,'CANADA')).join(''); box.style.display='grid'; }
     }
   } else {
-    // Search clear chesthe - full lists restore chey
-    if(typeof renderUSA==='function') renderUSA();
-    if(typeof renderUK==='function') renderUK();
-    if(typeof renderCA==='function') renderCA();
-    // filterCat prakaram malli hide/show chey
-    if(typeof filterCat!=='undefined' && currentCat!=='all'){
-      // filterCat ni malli call cheyakunda, manam direct ga hide chestam
-      ['usa-deals','uk-deals','ca-deals'].forEach(id=>{
-        var b=document.getElementById(id);
-        if(b) b.style.display='none';
-      });
-      var showId = currentCat==='usa' ? 'usa-deals' : currentCat==='uk' ? 'uk-deals' : currentCat==='ca' ? 'ca-deals' : null;
-      if(showId){ var sb=document.getElementById(showId); if(sb) sb.style.display='grid'; }
-    }
-  }
+  if(typeof renderUSA==='function') renderUSA();
+  if(typeof renderUK==='function') renderUK();
+  if(typeof renderCA==='function') renderCA();
+  // Search lekapothe - current filter prakaram matrame chupinchu
+  ['usa-deals','uk-deals','ca-deals'].forEach(id=>{
+    var b=document.getElementById(id);
+    if(b) b.style.display='none';
+  });
+  if(currentCat==='usa') document.getElementById('usa-deals').style.display='grid';
+  if(currentCat==='uk') document.getElementById('uk-deals').style.display='grid';
+  if(currentCat==='ca') document.getElementById('ca-deals').style.display='grid';
+}
 }
 function copyCode(code){
   if(code==="NO CODE NEEDED"){
@@ -1894,6 +1891,11 @@ renderUK();
   }).join('');
 }
 renderCA();
+    // HOME PAGE LO ONLY INDIA - USA/UK/CANADA HIDE
+['usa-deals','uk-deals','ca-deals'].forEach(id=>{
+  var b=document.getElementById(id);
+  if(b) b.style.display='none';
+});
 </script>
 </body>
 </html>
