@@ -952,15 +952,22 @@ function cleanStoreName(name) {
 }
 
 function buildCountryCard(d, countryCode, badgeCountry, defaultDomain) {
+  let domain = defaultDomain;
+  try { domain = new URL(d[3]).hostname.replace("www.", ""); } catch (e) {}
   let storeName = cleanStoreName(d[0]);
   let firstLetter = (storeName.charAt(0) || 'D').toUpperCase();
-  // Store peru batti color - Walmart blue, Target red laaga anipistundi
   let colors = ['#2563eb','#dc2626','#059669','#d97706','#7c3aed','#db2777'];
   let bg = colors[storeName.length % colors.length];
+  // Real logo - Clearbit nundi
+  let logo = "https://logo.clearbit.com/" + domain;
 
   return `
     <div class="card">
-      <div style="height:90px;display:flex;align-items:center;justify-content:center;background:${bg};color:#fff;font-size:42px;font-weight:900;border-radius:12px 12px 0 0;">${firstLetter}</div>
+      <div style="height:90px;background:#fff;display:flex;align-items:center;justify-content:center;border-radius:12px 12px 0 0;overflow:hidden;position:relative;">
+        <img src="${logo}" loading="lazy" style="max-width:80%;max-height:70px;object-fit:contain;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:${bg};color:#fff;font-size:42px;font-weight:900;">${firstLetter}</div>
+      </div>
       <div class="card-body">
         <span class="badge">✅ VERIFIED • ${badgeCountry}</span>
         <h3>${storeName} - ${d[1]}</h3>
