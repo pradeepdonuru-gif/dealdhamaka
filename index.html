@@ -975,6 +975,7 @@ try {
 } catch(e) { console.log("Saved coupons load failed", e); }
 let currentCat='all';
 function filterCat(cat,btn){
+  localStorage.setItem('userCountry', cat);
   currentCat=cat;
   document.querySelectorAll('.filters button, nav button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
@@ -1891,11 +1892,39 @@ renderUK();
   }).join('');
 }
 renderCA();
-    // HOME PAGE LO ONLY INDIA - USA/UK/CANADA HIDE
+// HOME PAGE LO ONLY INDIA - USA/UK/CANADA HIDE
 ['usa-deals','uk-deals','ca-deals'].forEach(id=>{
   var b=document.getElementById(id);
   if(b) b.style.display='none';
 });
+
+// ===== AUTO-DETECT USER COUNTRY =====
+(function(){
+  // User mundhu manual ga country select chesi unte - danine vadali, auto marchakudadu
+  if(localStorage.getItem('userCountry')) return;
+
+  fetch('https://ipapi.co/json/')
+    .then(r=>r.json())
+    .then(d=>{
+      var code = (d.country_code || '').toUpperCase();
+      var map = { 'US':'usa', 'GB':'uk', 'UK':'uk', 'CA':'ca', 'IN':'all' };
+      var cat = map[code];
+      if(!cat) return; // vere country ayite - India ne chupinchu
+      if(cat==='all') return; // India ayite - emi cheyaku, Home ne India
+
+      localStorage.setItem('userCountry', cat);
+      // Auto ga aa country filter ki vellu
+      var btn = document.querySelector('button[onclick*="'+cat+'"]');
+      filterCat(cat, btn);
+
+      // Painaa chinna banner chupinchu
+      var bar = document.createElement('div');
+      bar.innerHTML = '🌍 Detected you are in ' + (d.country_name||code) + ' — Showing ' + cat.toUpperCase() + ' Deals. <button onclick="filterCat(\'all\');localStorage.removeItem(\'userCountry\');this.parentElement.remove();" style="background:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:bold;">Show India Deals</button>';
+      bar.style.cssText = 'background:#2563eb;color:#fff;text-align:center;padding:10px;font-size:14px;position:sticky;top:0;z-index:999;';
+      document.body.prepend(bar);
+    })
+    .catch(e=>{ /* Net lekapothe - India ne chupinchu */ });
+})();
 </script>
 </body>
 </html>
