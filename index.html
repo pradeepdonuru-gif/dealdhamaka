@@ -12,9 +12,9 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#ffcc00">
 <link rel="apple-touch-icon" href="/icon.jpg">
-<title>Coupons Today - DealDhamaka by Ajay | Best Coupons, Offers & Deals in Hyderabad</title>
-<meta name="description" content="DealDhamaka by Ajay - Best Bank, Food, Shopping Offers, Coupons & Deals in Hyderabad. Daily New Verified Coupons. Kotak, HDFC, Zomato, Swiggy, Flipkart, Amazon Deals.">
-<meta name="keywords" content="coupons, coupons today, best coupons, hyderabad coupons, flipkart coupons, zomato coupons, swiggy coupons, amazon coupons, dealdhamaka coupons, ajay coupons">
+<title>Coupons Today - DealDhamaka by Ajay | Best Coupons, Offers & Deals in India</title>
+<meta name="description" content="DealDhamaka by Ajay - Best Bank, Food, Shopping Offers, Coupons & Deals in India. Daily New Verified Coupons. Kotak, HDFC, Zomato, Swiggy, Flipkart, Amazon Deals.">
+<meta name="keywords" content="coupons, coupons today, best coupons, india coupons, usa coupons, uk coupons, canada coupons, hyderabad coupons, flipkart coupons, zomato coupons, swiggy coupons, amazon coupons, dealdhamaka coupons, ajay coupons">
 <meta name="author" content="Ajay Kumar">
 <meta property="og:title" content="DealDhamaka by Ajay - All Offers in One Place">
 <meta property="og:description" content="Daily New Verified Coupons - Bank, Food, Shopping - 100% Genuine">
@@ -129,7 +129,7 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
       "url": "https://dealdhamaka-nine.vercel.app/",
       "name": "DealDhamaka",
       "alternateName": ["Deal Dhamaka", "DealDhamaka by Ajay"],
-      "description": "Best verified coupons, bank offers, food deals, shopping discounts, and promo codes in Hyderabad and India.",
+      "description": "Best verified coupons, bank offers, food deals, shopping discounts, and promo codes in India and India.",
       "inLanguage": "en-IN",
       "publisher": {
         "@id": "https://dealdhamaka-nine.vercel.app/#organization"
@@ -325,10 +325,10 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
       <p style="color:#6b7280; font-size:0.92rem; margin:0.25rem 0 0;">Compare specs, prices, and verified coupon codes before you buy.</p>
     </div>
     <div id="ecomTabs" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-      <button class="ecom-tab active" data-group="electronics">📱 Electronics & Mobiles</button>
-      <button class="ecom-tab" data-group="fashion">👕 Fashion (Men/Women/Kids)</button>
-      <button class="ecom-tab" data-group="beauty">💄 Beauty & Skincare</button>
-      <button class="ecom-tab" data-group="shoes">👟 Branded & Daily Shoes</button>
+      <button class="ecom-tab active" onclick="renderEcomSection('electronics', this)">📱 Electronics & Mobiles</button>
+      <button class="ecom-tab" onclick="renderEcomSection('fashion', this)">👕 Fashion (Men/Women/Kids)</button>
+      <button class="ecom-tab" onclick="renderEcomSection('beauty', this)">💄 Beauty & Skincare</button>
+      <button class="ecom-tab" onclick="renderEcomSection('shoes', this)">👟 Branded & Daily Shoes</button>
     </div>
   </div>
 
@@ -434,64 +434,77 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
     }
   };
 
-  function copyDealCode(code) {
-    navigator.clipboard.writeText(code);
-    alert("Copied coupon: " + code);
+   // Renders BOTH the product cards and the comparison table for the chosen category
+  function renderEcomSection(categoryKey = 'electronics', btnEl = null) {
+    const data = ecomCatalog[categoryKey];
+    if (!data) return;
+
+    // 1. Update active tab styling
+    if (btnEl) {
+      document.querySelectorAll('.ecom-tab').forEach(tab => tab.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+
+    // 2. Render Product Cards (if you have a card container like #ecomGrid or #ecomCards)
+    const cardsContainer = document.getElementById('ecomGrid') || document.getElementById('ecomCards');
+    if (cardsContainer && data.items) {
+      cardsContainer.innerHTML = data.items.map(item => `
+        <div class="ecom-card">
+          <div class="ecom-img-wrap">
+            <span class="ecom-badge">${item.off}</span>
+            <img src="${item.img}" alt="${item.title}" loading="lazy">
+          </div>
+          <div class="ecom-body">
+            <div class="ecom-sub">${item.sub}</div>
+            <div class="ecom-title">${item.title}</div>
+            <div class="ecom-specs">${item.specs}</div>
+            <div class="ecom-price-row">
+              <span class="ecom-price">${item.price}</span>
+              <span class="ecom-mrp">${item.mrp}</span>
+            </div>
+            <div class="ecom-actions">
+              <button class="ecom-code" onclick="navigator.clipboard.writeText('${item.code}'); this.textContent='Copied ✅'; setTimeout(()=>this.textContent='${item.code} 📋', 1500)">${item.code} 📋</button>
+              <a href="${item.link}" target="_blank" rel="nofollow sponsored" class="ecom-buy">Buy Now →</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 3. Update Comparison Heading
+    const headingEl = document.getElementById('compHeading');
+    if (headingEl && data.heading) {
+      headingEl.textContent = data.heading;
+    }
+
+    // 4. Render Comparison Table
+    const tableEl = document.getElementById('compTable');
+    if (tableEl && data.tableHeaders && data.tableRows) {
+      tableEl.innerHTML = `
+        <thead>
+          <tr>
+            ${data.tableHeaders.map(h => `<th>${h}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${data.tableRows.map(row => `
+            <tr>
+              ${row.map((cell, i) => i === 0 ? `<td><strong>${cell}</strong></td>` : `<td>${cell}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
   }
 
-  function renderEcomSection(groupKey) {
-    var data = ecomCatalog[groupKey];
-    var grid = document.getElementById("ecomGrid");
-    var table = document.getElementById("compTable");
-    document.getElementById("compHeading").textContent = data.heading;
-
-    grid.innerHTML = data.items.map(function(item) {
-      return '<div class="ecom-card">' +
-        '<div class="ecom-img-wrap">' +
-          '<span class="ecom-badge">' + item.off + '</span>' +
-          '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" onerror="this.onerror=null;this.src=\'https://www.google.com/s2/favicons?domain=' + item.link.replace('https://','').split('/')[0] + '&sz=128\';this.style.objectFit=\'contain\';this.style.padding=\'20px\';" />' +
-        '</div>' +
-        '<div class="ecom-body">' +
-          '<div class="ecom-sub">' + item.sub + '</div>' +
-          '<div class="ecom-title">' + item.title + '</div>' +
-          '<div class="ecom-specs">' + item.specs + '</div>' +
-          '<div class="ecom-price-row">' +
-            '<span class="ecom-price">' + item.price + '</span>' +
-            '<span class="ecom-mrp">' + item.mrp + '</span>' +
-          '</div>' +
-          '<div class="ecom-actions">' +
-            '<div class="ecom-code" data-code="' + item.code + '" onclick="copyDealCode(this.dataset.code)" title="Click to copy">📋 ' + item.code + '</div>' +
-            '<a href="' + item.link + '" target="_blank" rel="nofollow noopener" class="ecom-buy">Buy Now →</a>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-
-    var thead = '<thead><tr>' + data.tableHeaders.map(function(h) {
-      return '<th>' + h + '</th>';
-    }).join("") + '</tr></thead>';
-
-    var tbody = '<tbody>' + data.tableRows.map(function(row) {
-      return '<tr>' + row.map(function(cell) {
-        return '<td>' + cell + '</td>';
-      }).join("") + '</tr>';
-    }).join("") + '</tbody>';
-
-    table.innerHTML = thead + tbody;
+  // Runs immediately if DOM is already loaded, or waits if script is in <head>
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => renderEcomSection('electronics'));
+  } else {
+    renderEcomSection('electronics');
   }
-
-  document.querySelectorAll(".ecom-tab").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      document.querySelectorAll(".ecom-tab").forEach(function(b) {
-        b.classList.remove("active");
-      });
-      btn.classList.add("active");
-      renderEcomSection(btn.dataset.group);
-    });
-  });
-
-  renderEcomSection("electronics");
 </script>
+
 <script>
 let curSlide=0;
 function showSlide(n){
@@ -505,7 +518,7 @@ setInterval(()=>{
 },3000);
 </script>
      <h2 style="text-align:center; padding:10px; font-size:18px;">🔥 Best Coupons Today - Flipkart, Amazon, Zomato, Swiggy Coupons</h2>
-<p style="text-align:center; font-size:13px; color:#555; padding:0 15px;">Daily New Verified Coupons in Hyderabad - Bank Coupons, Food Coupons, Shopping Coupons, Hotel Coupons & Recharge Coupons. All Coupons 100% Working.</p>
+<p style="text-align:center; font-size:13px; color:#555; padding:0 15px;">Daily New Verified Coupons in India - Bank Coupons, Food Coupons, Shopping Coupons, Hotel Coupons & Recharge Coupons. All Coupons 100% Working.</p>
 
 <div class="search">
 <input id="searchInput" oninput="render()" placeholder="Search... Kotak, Zomato, Flipkart, Amazon...">
@@ -631,48 +644,6 @@ setTimeout(()=>{
   if(ad && ad.innerHTML.trim()===''){ document.getElementById('adBox').style.display='none'; }
 },3000);
 </script>
-  <!-- DISTRICT - WEEKEND OF THE YEAR DEAL - START -->
-
-<div class="coupon-card" style="border: 2px solid #FFD700; background: linear-gradient(135deg, #1a1a1a, #2d2d00); border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; overflow: hidden;">
-
-  <span style="background: #FF0000; color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; position: absolute; top: 15px; right: 15px;">🔥 LOOT DEAL</span>
-
-  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-    <div style="width: 55px; height: 55px; background: #000; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px;">🎬</div>
-    <div>
-      <h3 style="margin: 0; color: #FFD700; font-size: 19px;">District - Weekend of the Year</h3>
-      <p style="margin: 2px 0 0 0; color: #aaa; font-size: 13px;">By Zomato • Verified ✅</p>
-    </div>
-  </div>
-
-  <p style="color: #fff; font-size: 16px; font-weight: bold; margin: 10px 0;">
-    ₹200 Movie Voucher - Just ₹9! Save ₹191!
-  </p>
-
-  <ul style="color: #ddd; font-size: 14px; line-height: 1.8; margin: 10px 0; padding-left: 18px;">
-    <li>🎬 Movies - ₹200 OFF - Voucher @ ₹9 Only</li>
-    <li>🍽️ Dining - Up to ₹2,000 OFF - Voucher @ ₹9</li>
-    <li>🎾 Play - Up to ₹300 OFF - Voucher @ ₹9</li>
-    <li>🎵 Events / Stores / Salons - Up to 50% OFF</li>
-    <li>💰 Extra 10% Cashback as DineCoins</li>
-  </ul>
-
-  <div style="background: #000; border: 1px dashed #FFD700; border-radius: 10px; padding: 10px; text-align: center; margin: 12px 0;">
-    <span style="color: #FFD700; font-size: 13px;">⏰ FRI - SUN | 3 PM - 6 PM ONLY</span><br>
-    <span style="color: #ff6b6b; font-size: 13px; font-weight: bold;">⚠️ Limited Stock • 1 Voucher Per Account • Valid 7 Days</span>
-  </div>
-
-  <a href="https://link.district.in/DSTRKT/hjnsy2a3" target="_blank" style="display: block; background: #FFD700; color: #000; text-align: center; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 16px; text-decoration: none;">
-    👉 Grab Deal Now - ₹9 Only
-  </a>
-
-  <p style="text-align: center; color: #888; font-size: 12px; margin: 8px 0 0 0;">
-    First Come - First Serve • Hurry!
-  </p>
-
-</div>
-
-<!-- DISTRICT - WEEKEND OF THE YEAR DEAL - END -->
   <!-- ===== AMAZON PET FOOD - STARTING Rs.99 ===== -->
 <section style="max-width:1600px;margin:auto;padding:10px 15px;">
 <div style="background:#fff;border-radius:12px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.08);">
