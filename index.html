@@ -954,13 +954,13 @@ function cleanStoreName(name) {
 function buildCountryCard(d, countryCode, badgeCountry, defaultDomain) {
   let domain = defaultDomain;
   try { domain = new URL(d[3]).hostname.replace("www.", ""); } catch (e) {}
-  
-    let logo = "https://google.com" + "?domain=" + domain + "&sz=128";
+
+  let logo = "https://duckduckgo.com" + domain + ".ico";
   let storeName = cleanStoreName(d[0]);
 
   return `
     <div class="card">
-      <img src="${logo}" alt="${storeName}" loading="lazy" style="object-fit:contain; padding:18px; background:#f8fafc;">
+      <img src="${logo}" alt="${storeName}" loading="lazy" style="object-fit:contain; padding:24px; background:#f8fafc;">
       <div class="card-body">
         <span class="badge">✅ VERIFIED • ${d[2]} • ${badgeCountry}</span>
         <h3>${storeName} ${countryCode} - ${d[1]}</h3>
@@ -974,7 +974,6 @@ function buildCountryCard(d, countryCode, badgeCountry, defaultDomain) {
     </div>
   `;
 }
-
 
 function filterCat(cat, btn) {
   localStorage.setItem('userCountry', cat);
@@ -1090,7 +1089,6 @@ function addCoupon() {
 
   var domain = "flipkart.com";
   try { domain = new URL(link).hostname.replace("www.", ""); } catch (e) {}
-var googleIconBase = "https://google.com" + "?domain=";
   var newCoupon = {
     id: 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
     isCustom: true,
@@ -1100,7 +1098,7 @@ var googleIconBase = "https://google.com" + "?domain=";
     off: off,
     old: "₹999",
     price: "Best Price",
-    img: "https://google.com" + domain + "&sz=128",
+    img: "https://duckduckgo.com" + domain + ".ico",
     desc: "Added by Ajay • Just Now • Verify in App",
     link: link
   };
