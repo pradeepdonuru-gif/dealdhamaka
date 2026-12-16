@@ -954,27 +954,17 @@ function cleanStoreName(name) {
 function buildCountryCard(d, countryCode, badgeCountry, defaultDomain) {
   let domain = defaultDomain;
   try { domain = new URL(d[3]).hostname.replace("www.", ""); } catch (e) {}
+  let logo = "https://google.com" + domain + "&sz=128";
   let storeName = cleanStoreName(d[0]);
-  let firstLetter = (storeName.charAt(0) || 'D').toUpperCase();
-  let colors = ['#2563eb','#dc2626','#059669','#d97706','#7c3aed','#db2777'];
-  let bg = colors[storeName.length % colors.length];
-  let logo = "https://icons.duckduckgo.com/ip3/" + domain + ".ico";
-let logo2 = "https://www.google.com/s2/favicons?domain=" + domain + "&sz=128";
 
   return `
     <div class="card">
-      <div style="display:flex;align-items:center;gap:12px;padding:14px 14px 0 14px;background:#fff;">
-  <div style="width:48px;height:48px;flex-shrink:0;background:#fff;border:1px solid #eee;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
-    <img src="${logo}" loading="lazy" style="width:32px;height:32px;object-fit:contain;"
-      onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${logo2}';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">
-    <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:${bg};color:#fff;font-size:22px;font-weight:900;">${firstLetter}</div>
-  </div>
-  <div style="font-weight:800;font-size:16px;line-height:1.2;">${storeName}</div>
-</div>
-<div class="card-body">
-        <span class="badge">✅ VERIFIED • ${badgeCountry}</span>
-        <h3>${storeName} - ${d[1]}</h3>
-        <p>${d[2]} • Official Deals Page</p>
+      <img src="${logo}" loading="lazy">
+      <div class="card-body">
+        <span class="badge">✅ VERIFIED • ${d[2]} • ${badgeCountry}</span>
+        <h3>${storeName} ${countryCode} - ${d[1]}</h3>
+        <div><span class="price">${d[1]}</span></div>
+        <p>${d[2]} • Official Deals Page • Code: <b>NO CODE NEEDED</b></p>
         <div class="btns">
           <button class="copy" onclick="copyCode('NO CODE NEEDED')">Copy Code</button>
           <a class="grab" href="${d[3]}" target="_blank" rel="nofollow sponsored">Grab Deal →</a>
@@ -1098,6 +1088,7 @@ function addCoupon() {
 
   var domain = "flipkart.com";
   try { domain = new URL(link).hostname.replace("www.", ""); } catch (e) {}
+
   var newCoupon = {
     id: 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
     isCustom: true,
@@ -1107,7 +1098,7 @@ function addCoupon() {
     off: off,
     old: "₹999",
     price: "Best Price",
-    img: "https://duckduckgo.com" + domain + ".ico",
+    img: "https://google.com" + domain + "&sz=128",
     desc: "Added by Ajay • Just Now • Verify in App",
     link: link
   };
