@@ -945,132 +945,128 @@ try {
     }
   }
 } catch(e) { console.log("Saved coupons load failed", e); }
-let currentCat = 'all';
-
-function cleanStoreName(name) {
-  return (name || '').replace(/\s+(US|USA|UK|CA|Canada)$/i, '').trim();
-}
-
-function buildCountryCard(d, countryCode, badgeCountry, defaultDomain) {
-  let domain = defaultDomain;
-  try { domain = new URL(d[3]).hostname.replace("www.", ""); } catch (e) {}
-  let logo = "https://google.com" + domain + "&sz=128";
-  let storeName = cleanStoreName(d[0]);
-
-  return `
-    <div class="card">
-      <img src="${logo}" loading="lazy">
-      <div class="card-body">
-        <span class="badge">✅ VERIFIED • ${d[2]} • ${badgeCountry}</span>
-        <h3>${storeName} ${countryCode} - ${d[1]}</h3>
-        <div><span class="price">${d[1]}</span></div>
-        <p>${d[2]} • Official Deals Page • Code: <b>NO CODE NEEDED</b></p>
-        <div class="btns">
-          <button class="copy" onclick="copyCode('NO CODE NEEDED')">Copy Code</button>
-          <a class="grab" href="${d[3]}" target="_blank" rel="nofollow sponsored">Grab Deal →</a>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function filterCat(cat, btn) {
+let currentCat='all';
+function filterCat(cat,btn){
   localStorage.setItem('userCountry', cat);
-  currentCat = cat;
-  document.querySelectorAll('.filters button, nav button').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  currentCat=cat;
+  document.querySelectorAll('.filters button, nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
   render();
-
-  const gridEl = document.getElementById('grid');
-  if (gridEl) { gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+['usa-deals','uk-deals','ca-deals'].forEach(id=>{
+  var b=document.getElementById(id);
+  if(!b) return;
+  if((id==='usa-deals'&&cat==='usa')||(id==='uk-deals'&&cat==='uk')||(id==='ca-deals'&&cat==='ca')) b.style.display='grid';
+  else b.style.display='none';
+});
+  var gridEl=document.getElementById('grid');
+  if(gridEl){ gridEl.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
-
-function render() {
-  let q = (document.getElementById('searchInput')?.value || '').toLowerCase();
-  let html = '';
-
-  coupons
-    .filter(c => (currentCat === 'all' || c.cat === currentCat) && c.title.toLowerCase().includes(q))
-    .forEach(c => {
-      let delBtn = c.isCustom
-        ? `<button onclick="deleteCoupon('${c.id}')" style="background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;cursor:pointer;float:right;">🗑️ Delete</button>`
-        : '';
-      html += `
-        <div class="card">
-          <img src="${c.img}" loading="lazy">
-          <div class="card-body">
-            ${delBtn}
-            <span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span>
-            <h3>${c.title}</h3>
-            <div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div>
-            <p>${c.desc} • Code: <b>${c.code}</b></p>
-            <div class="btns">
-              <button class="copy" onclick="copyCode('${c.code}')">Copy Code</button>
-              <a class="grab" href="${c.link || 'https://amazon.in'}" target="_blank" rel="nofollow sponsored" onclick="copyCode('${c.code}')" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a>
-            </div>
-          </div>
-        </div>
-      `;
-    });
-
-  const gridEl = document.getElementById('grid');
-  if (gridEl) {
-    gridEl.innerHTML = html || '<p style="padding:20px">No deals found. Add a new coupon!</p>';
-  }
-
-  // Handle USA, UK, and Canada deals (Search + Tab Filtering)
-  const regions = [
-    { id: 'usa-deals', cat: 'usa', data: typeof USA_DEALS !== 'undefined' ? USA_DEALS : [], code: 'US', badge: 'USA', domain: 'walmart.com' },
-    { id: 'uk-deals', cat: 'uk', data: typeof UK_DEALS !== 'undefined' ? UK_DEALS : [], code: 'UK', badge: 'UK', domain: 'tesco.com' },
-    { id: 'ca-deals', cat: 'ca', data: typeof CA_DEALS !== 'undefined' ? CA_DEALS : [], code: 'CA', badge: 'CANADA', domain: 'walmart.ca' }
-  ];
-
-  regions.forEach(reg => {
-    const box = document.getElementById(reg.id);
-    if (!box) return;
-
-    if (q) {
-      const matches = reg.data.filter(d =>
-        d[0].toLowerCase().includes(q) ||
-        d[1].toLowerCase().includes(q) ||
-        d[2].toLowerCase().includes(q)
-      );
-      box.innerHTML = matches.map(d => buildCountryCard(d, reg.code, reg.badge, reg.domain)).join('');
-      box.style.display = matches.length > 0 ? 'grid' : 'none';
-    } else {
-      box.innerHTML = reg.data.map(d => buildCountryCard(d, reg.code, reg.badge, reg.domain)).join('');
-      box.style.display = currentCat === reg.cat ? 'grid' : 'none';
-    }
+function render(){
+  let q=document.getElementById('searchInput').value.toLowerCase();
+  let html='';
+  coupons.filter(c=>(currentCat=='all'||c.cat==currentCat) && c.title.toLowerCase().includes(q)).forEach(c=>{
+    html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><a class="grab" href="${c.link||'https://www.amazon.in'}" target="_blank" rel="nofollow sponsored" onclick="copyCode('${c.code}')" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;
   });
-}
+  document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
 
-function copyCode(code) {
-  let t = document.getElementById('toast');
-  if (!t) {
-    t = document.createElement('div');
-    t.id = 'toast';
-    t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:20px;z-index:999;font-size:14px;';
-    document.body.appendChild(t);
+  // ===== SEARCH ALSO IN USA / UK / CANADA =====
+  function countryCard(d, country){
+    let domain = "walmart.com";
+    try { domain = new URL(d[3]).hostname.replace("www.",""); } catch(e) {}
+    let logo = "https://www.google.com/s2/favicons?domain=" + domain + "&sz=128";
+    return `<div class="card"><img src="${logo}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${d[2]} • ${country}</span><h3>${d[0]} ${country} - ${d[1]}</h3><div><span class="price">${d[1]}</span></div><p>${d[2]} • Official Deals Page • Code: <b>NO CODE NEEDED</b></p><div class="btns"><button class="copy" onclick="copyCode('NO CODE NEEDED')">Copy Code</button><a class="grab" href="${d[3]}" target="_blank" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;
   }
-  if (code === "NO CODE NEEDED") {
-    t.textContent = '✅ No code needed - Activate on official app!';
-    t.style.display = 'block';
-    setTimeout(() => t.style.display = 'none', 2200);
+  if(q){
+    // Search chestunnappudu - 3 countries lo filter chesi chupinchu
+    if(typeof USA_DEALS!=='undefined'){
+      let box=document.getElementById('usa-deals');
+      if(box){ box.innerHTML=USA_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)).map(d=>countryCard(d,'USA')).join(''); box.style.display='grid'; }
+    }
+    if(typeof UK_DEALS!=='undefined'){
+      let box=document.getElementById('uk-deals');
+      if(box){ box.innerHTML=UK_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)).map(d=>countryCard(d,'UK')).join(''); box.style.display='grid'; }
+    }
+    if(typeof CA_DEALS!=='undefined'){
+      let box=document.getElementById('ca-deals');
+      if(box){ box.innerHTML=CA_DEALS.filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)).map(d=>countryCard(d,'CANADA')).join(''); box.style.display='grid'; }
+    }
+  } else {
+  if(typeof renderUSA==='function') renderUSA();
+  if(typeof renderUK==='function') renderUK();
+  if(typeof renderCA==='function') renderCA();
+  // Search lekapothe - current filter prakaram matrame chupinchu
+  ['usa-deals','uk-deals','ca-deals'].forEach(id=>{
+    var b=document.getElementById(id);
+    if(b) b.style.display='none';
+  });
+  if(currentCat==='usa') document.getElementById('usa-deals').style.display='grid';
+  if(currentCat==='uk') document.getElementById('uk-deals').style.display='grid';
+  if(currentCat==='ca') document.getElementById('ca-deals').style.display='grid';
+}
+}
+function copyCode(code){
+  if(code==="NO CODE NEEDED"){
+    let t=document.getElementById('toast');
+    if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:20px;z-index:999;font-size:14px;'; document.body.appendChild(t); }
+    t.textContent='✅ No code needed - Activate on official app!';
+    t.style.display='block';
+    setTimeout(()=>t.style.display='none',2200);
     return;
   }
   navigator.clipboard.writeText(code);
-  t.textContent = '✅ Code ' + code + ' Copied!';
-  t.style.display = 'block';
-  setTimeout(() => t.style.display = 'none', 2000);
+  let t=document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:20px;z-index:999;font-size:14px;'; document.body.appendChild(t); }
+  t.textContent='✅ Code '+code+' Copied!';
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',2000);
+}
+  function render(){
+  let q=document.getElementById('searchInput').value.toLowerCase();
+  let html='';
+  coupons.filter(c=>(currentCat=='all'||c.cat==currentCat) && c.title.toLowerCase().includes(q)).forEach(c=>{
+    let delBtn = c.isCustom 
+      ? `<button onclick="deleteCoupon('${c.id}')" style="background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;cursor:pointer;float:right;">🗑️ Delete</button>` 
+      : '';
+    html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body">${delBtn}<span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><a class="grab" href="${c.link||'https://amazon.in'}" target="_blank" rel="nofollow sponsored" onclick="copyCode('${c.code}')" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;
+  });
+  document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
 }
 
+function grabDeal(code,link){
+  if(code!=="NO CODE NEEDED"){ navigator.clipboard.writeText(code); }
+
+  // Correct Site Map - No more Flipkart for all!
+  let site = 'https://www.flipkart.com';
+  if(code.includes('KOTAK')) site='https://www.kotak.com';
+  else if(code.includes('HDFC')) site='https://www.hdfcbank.com';
+  else if(code.includes('SBI')) site='https://www.sbi.co.in';
+  else if(code.includes('ICICI')) site='https://www.icicibank.com';
+  else if(code.includes('ZOMATO')) site='https://www.zomato.com';
+  else if(code.includes('SWIGGY')) site='https://www.swiggy.com';
+  else if(code.includes('DOM')) site='https://www.dominos.co.in';
+  else if(code.includes('KFC')) site='https://online.kfc.co.in';
+  else if(code.includes('RECHARGE')) site='https://www.phonepe.com';
+  else if(code.includes('PAYTM')) site='https://www.paytm.com';
+  else if(code.includes('JIO')) site='https://www.jio.com';
+  else if(code.includes('FLIP')) site='https://www.flipkart.com';
+  else if(code.includes('AMZ')) site='https://www.amazon.in';
+  else if(code.includes('MEESHO')) site='https://www.meesho.com';
+  else if(code.includes('MYNTRA')) site='https://www.myntra.com';
+  else if(code.includes('AJIO')) site='https://www.ajio.com';
+  else if(code.includes('NYKAA')) site='https://www.nykaa.com';
+  else if(code.includes('BB150')) site='https://www.bigbasket.com';
+  else if(code.includes('BLINK')) site='https://www.blinkit.com';
+  else if(code.includes('ZEPTO')) site='https://www.zepto.com';
+
+  window.open(site,'_blank');
+  alert('Coupon Copied! ✅ '+code+' - Site Opening');
+}
 function addCoupon() {
   var tEl = document.getElementById('cTitle');
   var codeEl = document.getElementById('cCode');
   var offEl = document.getElementById('cOff');
   var catEl = document.getElementById('cCat');
   var linkEl = document.getElementById('cLink');
-
   var t = tEl ? tEl.value.trim() : "";
   var code = codeEl ? codeEl.value.trim().toUpperCase() : "";
   var off = offEl ? offEl.value.trim() : "";
@@ -1081,15 +1077,17 @@ function addCoupon() {
   if (!code) { code = "NO CODE NEEDED"; }
   if (!off) { off = "Special Deal"; }
   if (!link) {
-    link = "https://flipkart.com";
+    link = "https://www.flipkart.com";
   } else if (link.indexOf("http://") !== 0 && link.indexOf("https://") !== 0) {
     link = "https://" + link;
   }
 
   var domain = "flipkart.com";
-  try { domain = new URL(link).hostname.replace("www.", ""); } catch (e) {}
+  try {
+    domain = new URL(link).hostname.replace("www.", "");
+  } catch (e) {}
 
-  var newCoupon = {
+    var newCoupon = {
     id: 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
     isCustom: true,
     title: t,
@@ -1103,45 +1101,49 @@ function addCoupon() {
     link: link
   };
 
+
   coupons.unshift(newCoupon);
 
+  // Save safely - will NOT crash if localStorage fails
   try {
-    var saved = JSON.parse(localStorage.getItem('dealdhamaka_custom') || "[]");
-    if (!Array.isArray(saved)) saved = [];
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem('dealdhamaka_custom') || "[]"); } catch(e) { saved = []; }
     saved.unshift(newCoupon);
     localStorage.setItem('dealdhamaka_custom', JSON.stringify(saved));
-  } catch (e) { console.log("Save failed, but coupon still live", e); }
+  } catch(e) { console.log("Save failed, but coupon still live", e); }
 
+  // Clear form
   if (tEl) tEl.value = '';
   if (codeEl) codeEl.value = '';
   if (offEl) offEl.value = '';
   if (linkEl) linkEl.value = '';
 
+  // Reset filter to All + clear search so new coupon is visible on top
   currentCat = 'all';
   var searchEl = document.getElementById('searchInput');
   if (searchEl) searchEl.value = "";
-  document.querySelectorAll('.filters button, nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.filters button, nav button').forEach(function(b){ b.classList.remove('active'); });
   var allBtn = document.querySelector('.filters button');
   if (allBtn) allBtn.classList.add('active');
 
   render();
   var gridEl = document.getElementById('grid');
-  if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth' });
+  if (gridEl) gridEl.scrollIntoView({behavior:'smooth'});
   alert('Great Ajay! Your Coupon is Saved & Live Now 🔥');
 }
-
 function deleteCoupon(id) {
   if (!id) return;
-  coupons = coupons.filter(c => c.id !== id);
+  coupons = coupons.filter(function(c) { return c.id !== id; });
   try {
     var saved = JSON.parse(localStorage.getItem('dealdhamaka_custom') || "[]");
     if (Array.isArray(saved)) {
-      saved = saved.filter(c => c && c.id !== id);
+      saved = saved.filter(function(c) { return c && c.id !== id; });
       localStorage.setItem('dealdhamaka_custom', JSON.stringify(saved));
     }
   } catch (e) { console.log("Delete save failed", e); }
   render();
 }
+
 </script>
 <script type="text/javascript">
     var cId = "341609";
