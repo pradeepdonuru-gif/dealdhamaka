@@ -1998,5 +1998,25 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 </script>
+  <!-- ✅ DOOMSDAY SPECIAL - Dec 17 Release -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var hero = document.querySelector('.hero, header, main');
+  if(!hero) return;
+  var banner = document.createElement('div');
+  banner.innerHTML = `
+  <div style="background:linear-gradient(90deg,#0f0f0f,#7a0000,#0f0f0f);color:#fff;padding:18px;border-radius:14px;margin:16px 10px;text-align:center;border:2px solid #ffcc00">
+    <div style="font-size:22px;font-weight:900">🔥 AVENGERS: DOOMSDAY - IN CINEMAS NOW! 🔥</div>
+    <div style="font-size:14px;margin:6px 0">India: Dec 17 | USA: Dec 18 | UK: Dec 16 - Book Early, Shows Filling Fast!</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+      <a href="https://in.bookmyshow.com/movies/avengers-doomsday/ET00460174" target="_blank" style="background:#ffcc00;color:#000;padding:10px 18px;border-radius:20px;font-weight:900;text-decoration:none">🇮🇳 BookMyShow - B1G1 FREE</a>
+      <a href="https://www.fandango.com/avengers-doomsday-2026-2026-12-18/movie-overview" target="_blank" style="background:#fff;color:#000;padding:10px 18px;border-radius:20px;font-weight:900;text-decoration:none">🇺🇸 Fandango - Book Tickets</a>
+      <a href="https://www.odeon.co.uk/films/avengers-doomsday/18452/" target="_blank" style="background:#fff;color:#000;padding:10px 18px;border-radius:20px;font-weight:900;text-decoration:none">🇬🇧 ODEON - 2 for £10</a>
+    </div>
+    <div style="font-size:12px;margin-top:8px;opacity:0.8">Top Offers: YES Bank B1G1 • Bandhan Bank B1G1 • HDFC 25% Off • Uber Teen 2 Free Tickets</div>
+  </div>`;
+  hero.prepend(banner);
+});
+</script>
 </body>
 </html>
