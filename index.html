@@ -2012,184 +2012,111 @@ document.addEventListener('DOMContentLoaded', function() {
     var el = document.getElementById(id);
     if (el && !document.getElementById('cur-' + id)) {
       var label = document.createElement('div');
-      label.id<div id="doom-slash-overlay">
-  <svg class="doom-svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+      label.id = 'cur-' + id;
+      label.style.cssText = 'grid-column:1/-1;background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;font-weight:800;text-align:center;font-size:13px;margin-bottom:8px;';
+      label.textContent = currencyMap[id];
+      el.prepend(label);
+    }
+  });
+});
+</script>
+  <div id="slash-intro-overlay">
+  <!-- Background visual (Replace URL with your own promo banner/character image) -->
+  <div class="slash-reveal-bg"></div>
+
+  <!-- Glowing SVG Slash Line -->
+  <svg class="slash-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
     <defs>
-      <!-- Intense Neon Green Glow -->
-      <filter id="neon-aura" x="-40%" y="-40%" width="180%" height="180%">
-        <feGaussianBlur stdDeviation="6" result="blur1" />
-        <feGaussianBlur stdDeviation="2" result="blur2" />
+      <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.5" result="blur" />
         <feMerge>
-          <feMergeNode in="blur1" />
-          <feMergeNode in="blur2" />
+          <feMergeNode in="blur" />
           <feMergeNode in="SourceGraphic" />
         </feMerge>
       </filter>
-
-      <!-- Subtle Dark Vignette Gradient for Character -->
-      <radialGradient id="hood-shade" cx="65%" cy="40%" r="60%">
-        <stop offset="0%" stop-color="#173822" stop-opacity="0.95" />
-        <stop offset="65%" stop-color="#0a1c10" stop-opacity="0.96" />
-        <stop offset="100%" stop-color="#030a05" stop-opacity="0.98" />
-      </radialGradient>
-
-      <linearGradient id="metal-mask" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#3d4f43" />
-        <stop offset="50%" stop-color="#1e2922" />
-        <stop offset="100%" stop-color="#0e1410" />
-      </linearGradient>
-
-      <!-- Clip Path: Reveals the RIGHT side of the jagged diagonal tear (matching 0:02 in your video) -->
-      <clipPath id="right-tear-mask">
-        <polygon points="225,0 390,0 390,844 55,844 95,730 140,635 122,580 185,435 162,360 198,215 178,125" />
-      </clipPath>
     </defs>
-
-    <!-- 1. RIGHT-SIDE CHARACTER REVEAL LAYER -->
-    <g clip-path="url(#right-tear-mask)" class="doom-character-layer">
-      <!-- Dark Emerald Atmospheric Background -->
-      <rect width="390" height="844" fill="url(#hood-shade)" />
-
-      <!-- Built-in Detailed Hooded & Masked Character (Positioned on the right like the video) -->
-      <g transform="translate(85, 65) scale(1.05)">
-        <!-- Outer Dark Green Cloak & Hood -->
-        <path d="M 165 -20 C 65 10, 15 160, 5 520 L 310 520 C 315 180, 275 10, 165 -20 Z" fill="#0d2917" stroke="#22c55e" stroke-width="1.5" stroke-opacity="0.4" />
-        <!-- Hood Fold Shadows -->
-        <path d="M 165 -5 C 95 25, 65 165, 68 410 L 265 410 C 268 165, 235 25, 165 -5 Z" fill="#051209" />
-        <path d="M 68 180 Q 110 260 85 410" stroke="#164226" stroke-width="6" fill="none" />
-        <path d="M 262 180 Q 220 260 245 410" stroke="#164226" stroke-width="6" fill="none" />
-
-        <!-- Sculpted Metallic Faceplate -->
-        <path d="M 110 135 L 220 135 L 232 255 L 205 335 L 165 365 L 125 335 L 98 255 Z" fill="url(#metal-mask)" stroke="#4ade80" stroke-width="1" stroke-opacity="0.35" />
-        <!-- Brow Ridge & Nose Guard -->
-        <path d="M 105 175 L 165 192 L 225 175 L 218 195 L 165 208 L 112 195 Z" fill="#121a15" />
-        <path d="M 157 195 L 173 195 L 177 272 L 165 282 L 153 272 Z" fill="#2c3b32" />
-        <!-- Glowing Green Eyes -->
-        <polygon points="118,196 150,204 124,210" fill="#4ade80" filter="url(#neon-aura)" />
-        <polygon points="212,196 180,204 206,210" fill="#4ade80" filter="url(#neon-aura)" />
-        <!-- Cheekbone & Jaw Contours -->
-        <path d="M 104 245 L 145 268 L 135 322" stroke="#0a0f0c" stroke-width="4" fill="none" />
-        <path d="M 226 245 L 185 268 L 195 322" stroke="#0a0f0c" stroke-width="4" fill="none" />
-        <!-- Mouth Grill Slits -->
-        <line x1="142" y1="302" x2="188" y2="302" stroke="#080d0a" stroke-width="3.5" />
-        <line x1="146" y1="315" x2="184" y2="315" stroke="#080d0a" stroke-width="3.5" />
-        <line x1="152" y1="328" x2="178" y2="328" stroke="#080d0a" stroke-width="3.5" />
-      </g>
-
-      <!-- OPTIONAL: To use your own transparent PNG character image instead of the SVG art above,
-           delete the <g transform="translate(85, 65)..."> block and uncomment the line below: -->
-      <!-- <image href="YOUR_CHARACTER_TRANSPARENT.png" x="60" y="40" width="330" height="760" preserveAspectRatio="xMidYMid slice" /> -->
-    </g>
-
-    <!-- 2. JAGGED GLOWING GREEN ENERGY SLASH (Tears from Top-Right to Bottom-Left) -->
-    <polyline
-      class="doom-slash-bolt"
-      points="225,0 178,125 198,215 162,360 185,435 122,580 140,635 95,730 55,844"
-      fill="none"
+    <!-- Diagonal slash path -->
+    <path
+      class="slash-path"
+      d="M 65 -5 L 35 105"
       stroke="#22ff55"
-      stroke-width="6"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      filter="url(#neon-aura)"
-    />
-    <!-- Bright White-Green Inner Core of the Slash -->
-    <polyline
-      class="doom-slash-bolt"
-      points="225,0 178,125 198,215 162,360 185,435 122,580 140,635 95,730 55,844"
-      fill="none"
-      stroke="#d9ffe2"
       stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      fill="none"
+      filter="url(#neon-glow)"
     />
-
-    <!-- 3. FLOATING ENERGY SPARKS & SLASH STREAKS (Left & Right Sides) -->
-    <g class="doom-sparks" fill="#22ff55" filter="url(#neon-aura)">
-      <path d="M 30 330 Q 52 342 75 335 Q 52 350 30 330 Z" />
-      <path d="M 310 510 Q 338 492 365 512 Q 335 504 310 510 Z" />
-      <path d="M 295 210 Q 315 195 332 212 Q 312 206 295 210 Z" />
-      <circle cx="85" cy="490" r="3" />
-      <circle cx="265" cy="640" r="3.5" />
-    </g>
   </svg>
 </div>
 
 <style>
-  #doom-slash-overlay {
+  #slash-intro-overlay {
     position: fixed;
     inset: 0;
-    z-index: 99999;
+    z-index: 9999;
     pointer-events: none;
     overflow: hidden;
-    animation: doomFadeOut 0.65s ease-out 2.1s forwards;
+    animation: fadeOutOverlay 0.6s ease-out 1.4s forwards;
   }
 
-  .doom-svg {
+  /* 1. The split-reveal image layer */
+  .slash-reveal-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(16, 185, 129, 0.35), rgba(0, 0, 0, 0.85)),
+                url('https://unsplash.com') center/cover no-repeat;
+    opacity: 0;
+    /* Clips the image along the diagonal slash */
+    clip-path: polygon(65% 0%, 100% 0%, 100% 100%, 35% 100%);
+    animation: revealFlash 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  }
+
+  /* 2. The animated SVG slash */
+  .slash-svg {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    display: block;
   }
 
-  /* 1. Slash strikes downward from top-right to bottom-left */
-  .doom-slash-bolt {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    animation: doomSlashStrike 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  .slash-path {
+    stroke-dasharray: 130;
+    stroke-dashoffset: 130;
+    animation: drawSlash 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  /* 2. Character emerges smoothly on the right side right as the slash opens */
-  .doom-character-layer {
-    opacity: 0;
-    transform-origin: 70% 45%;
-    animation: doomCharacterReveal 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-  }
-
-  /* 3. Ambient green sparks pulse */
-  .doom-sparks {
-    opacity: 0;
-    animation: doomSparksPulse 1.6s ease-out 0.35s forwards;
-  }
-
-  @keyframes doomSlashStrike {
+  /* Keyframes */
+  @keyframes drawSlash {
     0% {
-      stroke-dashoffset: 1000;
-      opacity: 0.4;
+      stroke-dashoffset: 130;
+      stroke-width: 1;
     }
     70% {
       stroke-dashoffset: 0;
-      opacity: 1;
+      stroke-width: 3.5;
     }
     100% {
       stroke-dashoffset: 0;
-      opacity: 0.95;
+      stroke-width: 1.5;
     }
   }
 
-  @keyframes doomCharacterReveal {
+  @keyframes revealFlash {
     0% {
       opacity: 0;
-      transform: scale(1.06) translateX(18px);
+      transform: scale(1.08);
     }
-    25% {
-      opacity: 0.94;
-      transform: scale(1) translateX(0);
+    30% {
+      opacity: 0.9;
+      transform: scale(1);
     }
     80% {
-      opacity: 0.9;
-      transform: scale(1) translateX(0);
+      opacity: 0.85;
     }
     100% {
       opacity: 0;
-      transform: scale(1.02);
     }
   }
 
-  @keyframes doomSparksPulse {
-    0%, 100% { opacity: 0; }
-    30%, 75% { opacity: 0.95; }
-  }
-
-  @keyframes doomFadeOut {
+  @keyframes fadeOutOverlay {
     to {
       opacity: 0;
       visibility: hidden;
@@ -2198,19 +2125,11 @@ document.addEventListener('DOMContentLoaded', function() {
 </style>
 
 <script>
+  // Remove element from DOM after animation finishes to keep the page lightweight
   setTimeout(() => {
-    const overlay = document.getElementById('doom-slash-overlay');
+    const overlay = document.getElementById('slash-intro-overlay');
     if (overlay) overlay.remove();
-  }, 2800);
+  }, 2100);
 </script>
- = 'cur-' + id;
-      label.style.cssText = 'grid-column:1/-1;background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;font-weight:800;text-align:center;font-size:13px;margin-bottom:8px;';
-      label.textContent = currencyMap[id];
-      el.prepend(label);
-    }
-  });
-});
-</script>
-  
 </body>
 </html>
