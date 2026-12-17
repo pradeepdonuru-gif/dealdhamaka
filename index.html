@@ -1947,5 +1947,56 @@ renderCA();
     .catch(e=>{ /* Net lekapothe - India ne chupinchu */ });
 })();
 </script>
+  <!-- ✅ 3 FIXES - DealDhamaka -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // FIX 1: Comparison Table - Load Electronics immediately
+  var t = document.getElementById('compTable');
+  var h = document.getElementById('compHeading');
+  if (t && t.innerHTML.trim() === '') {
+    if (typeof renderEcomSection === 'function') {
+      try { renderEcomSection('electronics'); } catch (e) { console.error('CompTable error:', e); }
+    }
+    // Fallback if renderEcomSection failed or doesn't exist
+    if (t.innerHTML.trim() === '') {
+      if (h) h.textContent = '📊 Side-by-Side Specs & Deal Comparison - Electronics & Mobiles';
+      t.innerHTML = '<thead><tr><th>Feature</th><th>Amazon Prime Deal</th><th>Flipkart Big Saving</th></tr></thead>' +
+                    '<tbody><tr><td><strong>Extra Discount</strong></td><td>Use code <b>AMZ200</b> (₹200 OFF)</td><td>Use code <b>FLIP80</b> (Up to 80% OFF)</td></tr></tbody>';
+    }
+  }
+
+  // FIX 2: 70+ Coupon Grid - Force render and log exact error if broken
+  var g = document.getElementById('grid');
+  if (g && g.innerHTML.trim() === '') {
+    if (typeof render === 'function') {
+      try {
+        render();
+      } catch (e) {
+        console.error('Grid render error:', e);
+        g.innerHTML = '<p style="padding:20px;text-align:center;color:#b91c1c;">Could not load deals (' + e.message + '). Please check console.</p>';
+      }
+    } else {
+      console.warn('render() function not found — check for syntax errors in main script.');
+    }
+  }
+
+  // FIX 3: Country Currency Banners
+  var currencyMap = {
+    'usa-deals': '🇺🇸 USA Deals - Prices in $ (USD)',
+    'uk-deals': '🇬🇧 UK Deals - Prices in £ (GBP)',
+    'ca-deals': '🇨🇦 Canada Deals - Prices in CA$ (CAD)'
+  };
+  Object.keys(currencyMap).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && !document.getElementById('cur-' + id)) {
+      var label = document.createElement('div');
+      label.id = 'cur-' + id;
+      label.style.cssText = 'grid-column:1/-1;background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;font-weight:800;text-align:center;font-size:13px;margin-bottom:8px;';
+      label.textContent = currencyMap[id];
+      el.prepend(label);
+    }
+  });
+});
+</script>
 </body>
 </html>
