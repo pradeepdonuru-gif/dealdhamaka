@@ -648,6 +648,14 @@ setInterval(()=>{
 <div class="grid" id="usa-deals" style="display:none"></div>
 <div class="grid" id="uk-deals" style="display:none"></div>
 <div class="grid" id="ca-deals" style="display:none"></div>
+  <form onsubmit="submitCouponForm(event)" style="background:#fff;padding:18px;border-radius:12px;margin:15px 0">
+  <h3>Submit a Coupon</h3>
+  <input id="subTitle" required placeholder="Deal Title - Ex: Zomato 50% OFF" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <input id="subCode" placeholder="Coupon Code (if any)" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <input id="subLink" required placeholder="Deal Link - https://..." style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <button style="width:100%;padding:12px;background:#0a7a2e;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer">Submit For Review →</button>
+  <p style="font-size:12px;color:#666;margin-top:8px">We manually verify every coupon before publishing. Fake coupons will be rejected.</p>
+</form>
  <div id="adBox" style="margin:15px;text-align:center;min-height:0;">
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
