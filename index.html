@@ -1092,15 +1092,53 @@ function copyCode(code){
   setTimeout(()=>t.style.display='none',2000);
 }
   function render(){
-  let q=document.getElementById('searchInput').value.toLowerCase();
+  let q=document.getElementById('searchInput').value.toLowerCase().trim();
   let html='';
-  coupons.filter(c=>(currentCat=='all'||c.cat==currentCat) && c.title.toLowerCase().includes(q)).forEach(c=>{
+  coupons.filter(c=>{
+    let text = (c.title+' '+c.desc+' '+c.code+' '+c.cat).toLowerCase();
+    // Search chestunnappudu - anni categories chupinchu
+    if(q) return text.includes(q);
+    return (currentCat=='all'||c.cat==currentCat);
+  }).forEach(c=>{
     let delBtn = c.isCustom 
       ? `<button onclick="deleteCoupon('${c.id}')" style="background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;cursor:pointer;float:right;">🗑️ Delete</button>` 
       : '';
     html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body">${delBtn}<span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><a class="grab" href="${c.link||'https://amazon.in'}" target="_blank" rel="nofollow sponsored" onclick="copyCode('${c.code}')" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;
   });
   document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
+
+  // ===== USA / UK / CANADA kuda search lo chupinchu =====
+  function countryCard(d, country){
+    let domain = "walmart.com";
+    try { domain = new URL(d[3]).hostname.replace("www.",""); } catch(e) {}
+    let logo = "https://www.google.com/s2/favicons?domain=" + domain + "&sz=128";
+    return `<div class="card"><img src="${logo}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${d[2]} • ${country}</span><h3>${d[0]} ${country} - ${d[1]}</h3><div><span class="price">${d[1]}</span></div><p>${d[2]} • Official Deals Page • Code: <b>NO CODE NEEDED</b></p><div class="btns"><a class="grab" href="${d[3]}" target="_blank" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;
+  }
+  if(q){
+    if(typeof USA_DEALS!=='undefined'){
+      let box=document.getElementById('usa-deals');
+      if(box){ box.innerHTML=USA_DEALS.filter(d=>(d[0]+' '+d[1]+' '+d[2]).toLowerCase().includes(q)).map(d=>countryCard(d,'USA')).join(''); box.style.display='grid'; }
+    }
+    if(typeof UK_DEALS!=='undefined'){
+      let box=document.getElementById('uk-deals');
+      if(box){ box.innerHTML=UK_DEALS.filter(d=>(d[0]+' '+d[1]+' '+d[2]).toLowerCase().includes(q)).map(d=>countryCard(d,'UK')).join(''); box.style.display='grid'; }
+    }
+    if(typeof CA_DEALS!=='undefined'){
+      let box=document.getElementById('ca-deals');
+      if(box){ box.innerHTML=CA_DEALS.filter(d=>(d[0]+' '+d[1]+' '+d[2]).toLowerCase().includes(q)).map(d=>countryCard(d,'CANADA')).join(''); box.style.display='grid'; }
+    }
+  } else {
+    if(typeof renderUSA==='function') renderUSA();
+    if(typeof renderUK==='function') renderUK();
+    if(typeof renderCA==='function') renderCA();
+    ['usa-deals','uk-deals','ca-deals'].forEach(id=>{
+      var b=document.getElementById(id);
+      if(b) b.style.display='none';
+    });
+    if(currentCat==='usa') document.getElementById('usa-deals').style.display='grid';
+    if(currentCat==='uk') document.getElementById('uk-deals').style.display='grid';
+    if(currentCat==='ca') document.getElementById('ca-deals').style.display='grid';
+  }
 }
 
 function grabDeal(code,link){
