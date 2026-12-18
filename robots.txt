@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://dealdhamaka-nine.vercel.app/sitemap.xml
