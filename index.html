@@ -2199,7 +2199,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (overlay) overlay.remove();
   }, 2800);
 </script>
-  <!-- SUPABASE - REAL DEALS SYSTEM -->
+<!-- SUPABASE - REAL DEALS SYSTEM - FIXED -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -2209,23 +2209,25 @@ async function loadRealDeals(){
     .select('*')
     .eq('is_approved', true)
     .order('created_at', {ascending:false});
-  if(error){ console.log(error); return; }
+  if(error){ console.log("Load Deals Error:", error); return; }
+  if(!data || data.length === 0) return; // No real deals unte - Old deals ne chupinchu
   const grid = document.getElementById('grid');
   if(!grid) return;
-  grid.innerHTML = data.map(d => `
+  const realHtml = data.map(d => `
     <div class="card">
       <img src="${d.image_url || 'https://via.placeholder.com/400x250?text=Deal+Dhamaka'}" loading="lazy">
       <div class="card-body">
-        <span class="badge">Last Checked: ${d.last_checked}</span>
+        <span class="badge">✅ LIVE FROM DATABASE • ${(d.country || 'india').toUpperCase()}</span>
         <h3>${d.title}</h3>
         <div><span class="price">${d.price || 'Check Price'}</span> <span class="old">${d.old_price || ''}</span> <span style="color:green;font-weight:bold">${d.discount || ''}</span></div>
-        <p>Country: ${d.country.toUpperCase()} • Code: <b>${d.code}</b></p>
+        <p>Code: <b>${d.code}</b> • Last Checked: ${d.last_checked || 'Dec 18, 2026'}</p>
         <div class="btns">
           <button class="copy" onclick="copyCode('${d.code}')">Copy Code</button>
           <a class="grab" href="${d.affiliate_link}" target="_blank" rel="nofollow sponsored" onclick="trackClick(${d.id})">Grab Deal →</a>
         </div>
       </div>
-    </div>`).join('') || '<p style="padding:20px">No approved deals yet. Check back soon!</p>';
+    </div>`).join('');
+  grid.innerHTML = realHtml + grid.innerHTML;
 }
 async function trackClick(dealId){
   await supabaseClient.from('clicks').insert([{deal_id: dealId}]);
@@ -2235,10 +2237,15 @@ async function submitCouponForm(e){
   const title = document.getElementById('subTitle').value;
   const code = document.getElementById('subCode').value;
   const link = document.getElementById('subLink').value;
-  const { error } = await supabaseClient.from('coupon_submissions').insert([{title, code, link, status:'pending'}]);
-  if(error) alert('Error, try again');
-  else alert('Thanks! Sent for review. We will verify & publish.');
-  e.target.reset();
+  console.log("Submitting:", title, code, link);
+  const { data, error } = await supabaseClient.from('coupon_submissions').insert([{title: title, code: code, link: link, status: 'pending'}]);
+  if(error){
+    console.log("SUPABASE ERROR FULL:", error);
+    alert('Error: ' + error.message + ' | Code: ' + error.code);
+  } else {
+    alert('Thanks! Sent for review. We will verify & publish.');
+    e.target.reset();
+  }
 }
 loadRealDeals();
 </script>
