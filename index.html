@@ -539,17 +539,6 @@ setInterval(()=>{
 <input id="searchInput" oninput="render()" placeholder="Search... Kotak, Zomato, Flipkart, Amazon...">
 <button onclick="render()">Search</button>
 </div>
-  <div style="margin:15px;text-align:center;">
-  <ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-5158397728573262"
-     data-ad-slot="1908874114"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-</div>
 <div class="filters">
 <button class="active" onclick="filterCat('all',this)">All Deals (70+)</button>
 <button onclick="filterCat('bank',this)">Bank</button>
@@ -990,6 +979,17 @@ function render(){
     html+=`<div class="card"><img src="${c.img}" loading="lazy"><div class="card-body"><span class="badge">✅ VERIFIED • ${c.cat.toUpperCase()}</span><h3>${c.title}</h3><div><span class="price">${c.price}</span> <span class="old">${c.old}</span> <span style="color:green;font-weight:bold">${c.off}</span></div><p>${c.desc} • Code: <b>${c.code}</b></p><div class="btns"><button class="copy" onclick="copyCode('${c.code}')">Copy Code</button><a class="grab" href="${c.link||'https://www.amazon.in'}" target="_blank" rel="nofollow sponsored" onclick="copyCode('${c.code}')" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:8px;">Grab Deal →</a></div></div></div>`;
   });
   document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No deals found. Add a new coupon!</p>';
+   <div style="margin:15px;text-align:center;">
+  <ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-5158397728573262"
+     data-ad-slot="1908874114"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
 
   // ===== SEARCH ALSO IN USA / UK / CANADA =====
   function countryCard(d, country){
