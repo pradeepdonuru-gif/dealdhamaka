@@ -576,6 +576,28 @@ setInterval(()=>{
 <button onclick="filterCat('insurance',this)">Insurance</button>
 <button onclick="filterCat('education',this)">Education</button>
 </div>
+<div class="grid" id="grid"></div>
+<div class="grid" id="usa-deals" style="display:none"></div>
+<div class="grid" id="uk-deals" style="display:none"></div>
+<div class="grid" id="ca-deals" style="display:none"></div>
+  <form onsubmit="submitCouponForm(event)" style="background:#fff;padding:18px;border-radius:12px;margin:15px 0">
+  <h3>Submit a Coupon</h3>
+  <input id="subTitle" required placeholder="Deal Title - Ex: Zomato 50% OFF" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <input id="subCode" placeholder="Coupon Code (if any)" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <input id="subLink" required placeholder="Deal Link - https://..." style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <button style="width:100%;padding:12px;background:#0a7a2e;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer">Submit For Review →</button>
+  <p style="font-size:12px;color:#666;margin-top:8px">We manually verify every coupon before publishing. Fake coupons will be rejected.</p>
+</form>
+ <div id="adBox" style="margin:15px;text-align:center;min-height:0;">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<script>
+setTimeout(()=>{ 
+  let ad = document.querySelector('#adBox ins');
+  if(ad && ad.innerHTML.trim()===''){ document.getElementById('adBox').style.display='none'; }
+},3000);
+</script>
   <!-- ===== AMAZON ELECTRIC VEHICLES - GREEN SUNNY & TOP BRANDS ===== -->
 <section style="max-width:1600px;margin:auto;padding:10px 15px;">
 <div style="background:linear-gradient(90deg,#0f2027,#2c5364);color:#fff;padding:20px;border-radius:12px;display:flex;gap:15px;align-items:center;flex-wrap:wrap;">
@@ -645,28 +667,6 @@ setInterval(()=>{
 <a href="/blog.html" style="background:#111;color:#fff;padding:10px 20px;border-radius:20px;font-weight:900;text-decoration:none;font-size:13px;">🛵 See All Offers In Blog →</a>
 </div>
 </section>
-<div class="grid" id="grid"></div>
-<div class="grid" id="usa-deals" style="display:none"></div>
-<div class="grid" id="uk-deals" style="display:none"></div>
-<div class="grid" id="ca-deals" style="display:none"></div>
-  <form onsubmit="submitCouponForm(event)" style="background:#fff;padding:18px;border-radius:12px;margin:15px 0">
-  <h3>Submit a Coupon</h3>
-  <input id="subTitle" required placeholder="Deal Title - Ex: Zomato 50% OFF" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
-  <input id="subCode" placeholder="Coupon Code (if any)" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
-  <input id="subLink" required placeholder="Deal Link - https://..." style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
-  <button style="width:100%;padding:12px;background:#0a7a2e;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer">Submit For Review →</button>
-  <p style="font-size:12px;color:#666;margin-top:8px">We manually verify every coupon before publishing. Fake coupons will be rejected.</p>
-</form>
- <div id="adBox" style="margin:15px;text-align:center;min-height:0;">
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-<script>
-setTimeout(()=>{ 
-  let ad = document.querySelector('#adBox ins');
-  if(ad && ad.innerHTML.trim()===''){ document.getElementById('adBox').style.display='none'; }
-},3000);
-</script>
   <!-- ===== AMAZON PET FOOD - STARTING Rs.99 ===== -->
 <section style="max-width:1600px;margin:auto;padding:10px 15px;">
 <div style="background:#fff;border-radius:12px;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.08);">
