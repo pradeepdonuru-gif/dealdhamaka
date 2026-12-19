@@ -223,7 +223,117 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
 .banner-dots span{display:inline-block;width:8px;height:8px;background:rgba(255,255,255,.5);border-radius:50%;margin:0 3px;cursor:pointer}
 .banner-dots span.active{background:#fff;width:22px;border-radius:10px}
 </style>
-<!-- ===== AMAZON FASHION - 40-70% OFF - HANDBAGS ===== -->
+
+<div class="new-banner">
+  <!-- Slide 1 - Kotak -->
+  <div class="banner-slide active">
+    <img src="https://www.google.com/s2/favicons?domain=kotak.com&sz=128">
+    <h2>🔥 Kotak 6K Cashback!</h2>
+    <p>Zero Joining Fees • Limited Time • Verified Today</p>
+    <div class="banner-code">KOTAK6K</div><br>
+    <button class="banner-btn" onclick="copyCode('KOTAK6K')">📋 Copy Code</button>
+  </div>
+  <!-- Slide 2 - Zomato -->
+  <div class="banner-slide">
+    <img src="https://www.google.com/s2/favicons?domain=zomato.com&sz=128">
+    <h2>🍕 Zomato 50% OFF!</h2>
+    <p>Upto ₹150 OFF • First 3 Orders</p>
+    <div class="banner-code">ZOMATO50</div><br>
+    <button class="banner-btn" onclick="copyCode('ZOMATO50')">📋 Copy Code</button>
+  </div>
+  <!-- Slide 3 - Flipkart -->
+  <div class="banner-slide">
+    <img src="https://www.google.com/s2/favicons?domain=flipkart.com&sz=128">
+    <h2>🛍️ Flipkart 80% OFF!</h2>
+    <p>Fashion Deals • Best Price Today</p>
+    <div class="banner-code">FLIP80</div><br>
+    <button class="banner-btn" onclick="copyCode('FLIP80')">📋 Copy Code</button>
+  </div>
+  <!-- Slide 4 - Amazon -->
+  <div class="banner-slide">
+    <img src="https://www.google.com/s2/favicons?domain=amazon.in&sz=128">
+    <h2>📦 Amazon ₹200 OFF!</h2>
+    <p>Electronics • Prime Extra</p>
+    <div class="banner-code">AMZ200</div><br>
+    <button class="banner-btn" onclick="copyCode('AMZ200')">📋 Copy Code</button>
+  </div>
+
+  <div class="banner-dots">
+    <span class="active" onclick="showSlide(0)"></span>
+    <span onclick="showSlide(1)"></span>
+    <span onclick="showSlide(2)"></span>
+    <span onclick="showSlide(3)"></span>
+  </div>
+</div>
+  
+<script>
+let curSlide=0;
+function showSlide(n){
+  curSlide=n;
+  document.querySelectorAll('.banner-slide').forEach((s,i)=>s.classList.toggle('active',i===n));
+  document.querySelectorAll('.banner-dots span').forEach((d,i)=>d.classList.toggle('active',i===n));
+}
+setInterval(()=>{
+  curSlide=(curSlide+1)%4;
+  showSlide(curSlide);
+},3000);
+</script>
+     <h2 style="text-align:center; padding:10px; font-size:18px;">🔥 Best Coupons Today - Flipkart, Amazon, Zomato, Swiggy Coupons</h2>
+<p style="text-align:center; font-size:13px; color:#555; padding:0 15px;">Daily New Verified Coupons in India - Bank Coupons, Food Coupons, Shopping Coupons, Hotel Coupons & Recharge Coupons. All Coupons 100% Working.</p>
+
+<div class="search">
+<input id="searchInput" oninput="render()" placeholder="Search... Kotak, Zomato, Flipkart, Amazon...">
+<button onclick="render()">Search</button>
+</div>
+<div class="filters">
+<button class="active" onclick="filterCat('all',this)">All Deals (70+)</button>
+<button onclick="filterCat('bank',this)">Bank</button>
+<button onclick="filterCat('food',this)">Food</button>
+<button onclick="filterCat('shopping',this)">Shopping</button>
+<button onclick="filterCat('recharge',this)">Recharge</button>
+<button onclick="filterCat('electricity',this)">Electricity Bill</button>
+<button onclick="filterCat('gas',this)">Gas / LPG</button>
+<button onclick="filterCat('water',this)">Water Bill</button>
+<button onclick="filterCat('emi',this)">EMI / Loan</button>
+<button onclick="filterCat('broadband',this)">Broadband</button>
+<button onclick="filterCat('ott',this)">OTT</button>
+<button onclick="filterCat('sim',this)">SIM / Port</button>
+<button onclick="filterCat('dth',this)">DTH / Cable</button>
+<button onclick="filterCat('grocery',this)">Grocery / Daily</button>
+<button onclick="filterCat('gold',this)">Gold</button>
+<button onclick="filterCat('silver',this)">Silver</button>
+<button onclick="filterCat('fuel',this)">Fuel / Petrol</button>
+<button onclick="filterCat('oil',this)">Oil / Gas</button>
+<button onclick="filterCat('upi',this)">UPI Offers</button>
+<button onclick="filterCat('pharmacy',this)">Pharmacy / Hospital</button>
+<button onclick="filterCat('travel',this)">Travel</button>
+<button onclick="filterCat('fastag',this)">FASTag / Toll</button>
+<button onclick="filterCat('insurance',this)">Insurance</button>
+<button onclick="filterCat('education',this)">Education</button>
+</div>
+<div class="grid" id="grid"></div>
+<div class="grid" id="usa-deals" style="display:none"></div>
+<div class="grid" id="uk-deals" style="display:none"></div>
+<div class="grid" id="ca-deals" style="display:none"></div>
+  <form onsubmit="submitCouponForm(event)" style="background:#fff;padding:18px;border-radius:12px;margin:15px 0">
+  <h3>Submit a Coupon</h3>
+  <input id="subTitle" required placeholder="Deal Title - Ex: Zomato 50% OFF" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <input id="subCode" placeholder="Coupon Code (if any)" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <input id="subLink" required placeholder="Deal Link - https://..." style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
+  <button style="width:100%;padding:12px;background:#0a7a2e;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer">Submit For Review →</button>
+  <p style="font-size:12px;color:#666;margin-top:8px">We manually verify every coupon before publishing. Fake coupons will be rejected.</p>
+</form>
+ <div id="adBox" style="margin:15px;text-align:center;min-height:0;">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<script>
+setTimeout(()=>{ 
+  let ad = document.querySelector('#adBox ins');
+  if(ad && ad.innerHTML.trim()===''){ document.getElementById('adBox').style.display='none'; }
+},3000);
+</script>
+  <!-- ===== AMAZON FASHION - 40-70% OFF - HANDBAGS ===== -->
 <section style="max-width:1600px;margin:auto;padding:10px 15px;">
 <div style="background:linear-gradient(90deg,#8b0000,#d32f2f);color:#fff;padding:20px;border-radius:12px;text-align:center;">
 <p style="font-size:12px;letter-spacing:1px;">AMAZON FASHION - ULTIMATE BRAND SALE - LIMITED TIME OFFER</p>
@@ -291,48 +401,6 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
 <a href="/blog.html" style="background:#111;color:#fff;padding:10px 20px;border-radius:20px;font-weight:900;text-decoration:none;font-size:13px;">🛵 See All Offers In Blog →</a>
 </div>
 </section>
-
-<div class="new-banner">
-  <!-- Slide 1 - Kotak -->
-  <div class="banner-slide active">
-    <img src="https://www.google.com/s2/favicons?domain=kotak.com&sz=128">
-    <h2>🔥 Kotak 6K Cashback!</h2>
-    <p>Zero Joining Fees • Limited Time • Verified Today</p>
-    <div class="banner-code">KOTAK6K</div><br>
-    <button class="banner-btn" onclick="copyCode('KOTAK6K')">📋 Copy Code</button>
-  </div>
-  <!-- Slide 2 - Zomato -->
-  <div class="banner-slide">
-    <img src="https://www.google.com/s2/favicons?domain=zomato.com&sz=128">
-    <h2>🍕 Zomato 50% OFF!</h2>
-    <p>Upto ₹150 OFF • First 3 Orders</p>
-    <div class="banner-code">ZOMATO50</div><br>
-    <button class="banner-btn" onclick="copyCode('ZOMATO50')">📋 Copy Code</button>
-  </div>
-  <!-- Slide 3 - Flipkart -->
-  <div class="banner-slide">
-    <img src="https://www.google.com/s2/favicons?domain=flipkart.com&sz=128">
-    <h2>🛍️ Flipkart 80% OFF!</h2>
-    <p>Fashion Deals • Best Price Today</p>
-    <div class="banner-code">FLIP80</div><br>
-    <button class="banner-btn" onclick="copyCode('FLIP80')">📋 Copy Code</button>
-  </div>
-  <!-- Slide 4 - Amazon -->
-  <div class="banner-slide">
-    <img src="https://www.google.com/s2/favicons?domain=amazon.in&sz=128">
-    <h2>📦 Amazon ₹200 OFF!</h2>
-    <p>Electronics • Prime Extra</p>
-    <div class="banner-code">AMZ200</div><br>
-    <button class="banner-btn" onclick="copyCode('AMZ200')">📋 Copy Code</button>
-  </div>
-
-  <div class="banner-dots">
-    <span class="active" onclick="showSlide(0)"></span>
-    <span onclick="showSlide(1)"></span>
-    <span onclick="showSlide(2)"></span>
-    <span onclick="showSlide(3)"></span>
-  </div>
-</div>
   <section id="ecommerce-deals" style="max-width:1600px; margin:2rem auto; padding:0 1rem; font-family:system-ui,-apple-system,sans-serif;">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
     <div>
@@ -520,73 +588,7 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
   }
 </script>
 
-<script>
-let curSlide=0;
-function showSlide(n){
-  curSlide=n;
-  document.querySelectorAll('.banner-slide').forEach((s,i)=>s.classList.toggle('active',i===n));
-  document.querySelectorAll('.banner-dots span').forEach((d,i)=>d.classList.toggle('active',i===n));
-}
-setInterval(()=>{
-  curSlide=(curSlide+1)%4;
-  showSlide(curSlide);
-},3000);
-</script>
-     <h2 style="text-align:center; padding:10px; font-size:18px;">🔥 Best Coupons Today - Flipkart, Amazon, Zomato, Swiggy Coupons</h2>
-<p style="text-align:center; font-size:13px; color:#555; padding:0 15px;">Daily New Verified Coupons in India - Bank Coupons, Food Coupons, Shopping Coupons, Hotel Coupons & Recharge Coupons. All Coupons 100% Working.</p>
 
-<div class="search">
-<input id="searchInput" oninput="render()" placeholder="Search... Kotak, Zomato, Flipkart, Amazon...">
-<button onclick="render()">Search</button>
-</div>
-<div class="filters">
-<button class="active" onclick="filterCat('all',this)">All Deals (70+)</button>
-<button onclick="filterCat('bank',this)">Bank</button>
-<button onclick="filterCat('food',this)">Food</button>
-<button onclick="filterCat('shopping',this)">Shopping</button>
-<button onclick="filterCat('recharge',this)">Recharge</button>
-<button onclick="filterCat('electricity',this)">Electricity Bill</button>
-<button onclick="filterCat('gas',this)">Gas / LPG</button>
-<button onclick="filterCat('water',this)">Water Bill</button>
-<button onclick="filterCat('emi',this)">EMI / Loan</button>
-<button onclick="filterCat('broadband',this)">Broadband</button>
-<button onclick="filterCat('ott',this)">OTT</button>
-<button onclick="filterCat('sim',this)">SIM / Port</button>
-<button onclick="filterCat('dth',this)">DTH / Cable</button>
-<button onclick="filterCat('grocery',this)">Grocery / Daily</button>
-<button onclick="filterCat('gold',this)">Gold</button>
-<button onclick="filterCat('silver',this)">Silver</button>
-<button onclick="filterCat('fuel',this)">Fuel / Petrol</button>
-<button onclick="filterCat('oil',this)">Oil / Gas</button>
-<button onclick="filterCat('upi',this)">UPI Offers</button>
-<button onclick="filterCat('pharmacy',this)">Pharmacy / Hospital</button>
-<button onclick="filterCat('travel',this)">Travel</button>
-<button onclick="filterCat('fastag',this)">FASTag / Toll</button>
-<button onclick="filterCat('insurance',this)">Insurance</button>
-<button onclick="filterCat('education',this)">Education</button>
-</div>
-<div class="grid" id="grid"></div>
-<div class="grid" id="usa-deals" style="display:none"></div>
-<div class="grid" id="uk-deals" style="display:none"></div>
-<div class="grid" id="ca-deals" style="display:none"></div>
-  <form onsubmit="submitCouponForm(event)" style="background:#fff;padding:18px;border-radius:12px;margin:15px 0">
-  <h3>Submit a Coupon</h3>
-  <input id="subTitle" required placeholder="Deal Title - Ex: Zomato 50% OFF" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
-  <input id="subCode" placeholder="Coupon Code (if any)" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
-  <input id="subLink" required placeholder="Deal Link - https://..." style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px">
-  <button style="width:100%;padding:12px;background:#0a7a2e;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer">Submit For Review →</button>
-  <p style="font-size:12px;color:#666;margin-top:8px">We manually verify every coupon before publishing. Fake coupons will be rejected.</p>
-</form>
- <div id="adBox" style="margin:15px;text-align:center;min-height:0;">
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5158397728573262" data-ad-slot="1908874114" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-<script>
-setTimeout(()=>{ 
-  let ad = document.querySelector('#adBox ins');
-  if(ad && ad.innerHTML.trim()===''){ document.getElementById('adBox').style.display='none'; }
-},3000);
-</script>
   <!-- ===== AMAZON ELECTRIC VEHICLES - GREEN SUNNY & TOP BRANDS ===== -->
 <section style="max-width:1600px;margin:auto;padding:10px 15px;">
 <div style="background:linear-gradient(90deg,#0f2027,#2c5364);color:#fff;padding:20px;border-radius:12px;display:flex;gap:15px;align-items:center;flex-wrap:wrap;">
@@ -801,7 +803,17 @@ setTimeout(()=>{
 Location: Mallapur, Hyderabad, Telangana<br>
 Owner: Ajay Kumar - DealDhamaka</p>
 </div> 
-
+<div style="margin:15px;text-align:center;">
+  <ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-5158397728573262"
+     data-ad-slot="1908874114"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
 <footer>©️ 2026 DealDhamaka • Made by Ajay • Mallapur, Hyderabad<br>
 <a href="/about.html">About Us</a> | <a href="/privacy-policy.html">Privacy Policy</a> | <a href="/terms.html">Terms</a> | <a href="/contact.html">Contact Us</a>
 All Coupons Verified Daily • Email: ajaykumarbaddu@gmail.com</footer>
@@ -2298,17 +2310,6 @@ loadRealDeals();
   <!-- AFFILIATE DISCLOSURE - FOOTER -->
 <div style="max-width:900px;margin:30px auto 10px;padding:15px;text-align:center;font-size:12px;color:#888;line-height:1.6;border-top:1px solid #333;">
   <b style="color:#aaa;">Affiliate Disclosure:</b> As an Amazon Associate, we earn from qualifying purchases. Some links on this site may earn us a commission at no extra cost to you. Prices and offers are checked manually and may change on the merchant website.
-</div>
-  <div style="margin:15px;text-align:center;">
-  <ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-5158397728573262"
-     data-ad-slot="1908874114"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
 </div>
 </body>
 </html>
