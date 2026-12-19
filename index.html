@@ -208,61 +208,84 @@ footer a{color:#ffcc00;text-decoration:none;margin:0 6px}
 <a class="wa-btn" href="https://whatsapp.com/channel/0029Vb9QJQUKwqSJHAPpTy2P" target="_blank">
   <img src="https://www.google.com/s2/favicons?domain=whatsapp.com&sz=128" style="width:24px;height:24px;background:#fff;border-radius:50%;padding:2px;"> Join WhatsApp Channel - Daily Loot Deals 🔥
 </a>
-<!-- NEW ATTRACTIVE BANNER - With Logos + Sliding -->
+<!-- NEW ATTRACTIVE BANNER - With Logos + Sliding + MOVIE SPECIALS -->
 <style>
 .new-banner{margin:15px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#111,#FF3D00,#FF9100);color:#fff;position:relative}
-.banner-slide{display:none;padding:20px;text-align:center;animation:fade .5s}
+.banner-slide{display:none;padding:20px;text-align:center;animation:fade .5s;background-size:cover;background-position:center;position:relative}
 .banner-slide.active{display:block}
+.banner-slide::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.45);z-index:0}
+.banner-slide > *{position:relative;z-index:1}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .banner-slide img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:15px;padding:8px}
 .banner-slide h2{font-size:22px;margin:10px 0 5px}
 .banner-slide p{font-size:13px;opacity:.9}
 .banner-code{background:#fff;color:#000;display:inline-block;padding:8px 16px;border-radius:20px;font-weight:900;margin:10px 0;letter-spacing:1px}
 .banner-btn{background:#FFD700;border:none;padding:11px 22px;border-radius:20px;font-weight:900;cursor:pointer;font-size:14px}
-.banner-dots{text-align:center;padding-bottom:12px}
+.banner-btn-movie{background:#fff;color:#000;border:none;padding:11px 22px;border-radius:20px;font-weight:900;cursor:pointer;font-size:14px;display:inline-block;text-decoration:none}
+.banner-dots{text-align:center;padding-bottom:12px;position:relative;z-index:2}
 .banner-dots span{display:inline-block;width:8px;height:8px;background:rgba(255,255,255,.5);border-radius:50%;margin:0 3px;cursor:pointer}
 .banner-dots span.active{background:#fff;width:22px;border-radius:10px}
+.movie-tag{background:#FFD700;color:#000;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900}
+.movie-tag-red{background:#FF004C;color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900}
 </style>
 
 <div class="new-banner">
-  <!-- Slide 1 - Kotak -->
-  <div class="banner-slide active">
-    <img src="https://www.google.com/s2/favicons?domain=kotak.com&sz=128">
-    <h2>🔥 Kotak 6K Cashback!</h2>
-    <p>Zero Joining Fees • Limited Time • Verified Today</p>
-    <div class="banner-code">KOTAK6K</div><br>
-    <button class="banner-btn" onclick="copyCode('KOTAK6K')">📋 Copy Code</button>
+    <!-- Slide 1 - DUNE : PART THREE -->
+  <div class="banner-slide" style="background-image:linear-gradient(90deg, rgba(26,13,0,0.92) 0%, rgba(138,74,0,0.75) 50%, rgba(255,140,0,0.65) 100%), url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200&q=80');">
+    <span class="movie-tag">🎬 DUNE: PART THREE • IN THEATRES NOW</span>
+    <h2>🏜️ Dune Movie Ticket Offers!</h2>
+    <p>BookMyShow • PVR • INOX - Up to ₹150 OFF + B1G1</p>
+    <div class="banner-code">DUNE150</div><br>
+    <a class="banner-btn-movie" href="https://in.bookmyshow.com/movies/dune-part-three" target="_blank">🎟️ Book Tickets →</a>
   </div>
-  <!-- Slide 2 - Zomato -->
-  <div class="banner-slide">
-    <img src="https://www.google.com/s2/favicons?domain=zomato.com&sz=128">
-    <h2>🍕 Zomato 50% OFF!</h2>
-    <p>Upto ₹150 OFF • First 3 Orders</p>
-    <div class="banner-code">ZOMATO50</div><br>
-    <button class="banner-btn" onclick="copyCode('ZOMATO50')">📋 Copy Code</button>
+
+  <!-- Slide 2 - AVENGERS : DOOMSDAY -->
+  <div class="banner-slide" style="background-image:linear-gradient(90deg, rgba(10,10,46,0.92) 0%, rgba(75,0,130,0.75) 50%, rgba(255,0,76,0.65) 100%), url('https://images.unsplash.com/photo-1534447677768-be436bb09401?w=1200&q=80');">
+    <span class="movie-tag-red">🎬 AVENGERS: DOOMSDAY • IN THEATRES NOW</span>
+    <h2>🦸‍♂️ Doomsday Movie Ticket Offers!</h2>
+    <p>BookMyShow • PVR • INOX - Up to ₹200 OFF + Early Shows</p>
+    <div class="banner-code">DOOM200</div><br>
+    <a class="banner-btn-movie" href="https://in.bookmyshow.com/movies/avengers-doomsday" target="_blank">🎟️ Book Tickets →</a>
   </div>
-  <!-- Slide 3 - Flipkart -->
-  <div class="banner-slide">
-    <img src="https://www.google.com/s2/favicons?domain=flipkart.com&sz=128">
-    <h2>🛍️ Flipkart 80% OFF!</h2>
-    <p>Fashion Deals • Best Price Today</p>
-    <div class="banner-code">FLIP80</div><br>
-    <button class="banner-btn" onclick="copyCode('FLIP80')">📋 Copy Code</button>
-  </div>
-  <!-- Slide 4 - Amazon -->
-  <div class="banner-slide">
+    <!-- Slide 3 - Amazon -->
+  <div class="banner-slide" style="background:linear-gradient(135deg,#111,#FF3D00,#FF9100);">
     <img src="https://www.google.com/s2/favicons?domain=amazon.in&sz=128">
     <h2>📦 Amazon ₹200 OFF!</h2>
     <p>Electronics • Prime Extra</p>
     <div class="banner-code">AMZ200</div><br>
     <button class="banner-btn" onclick="copyCode('AMZ200')">📋 Copy Code</button>
   </div>
-
+  <!-- Slide 4 - Kotak -->
+  <div class="banner-slide active" style="background:linear-gradient(135deg,#111,#FF3D00,#FF9100);">
+    <img src="https://www.google.com/s2/favicons?domain=kotak.com&sz=128">
+    <h2>🔥 Kotak 6K Cashback!</h2>
+    <p>Zero Joining Fees • Limited Time • Verified Today</p>
+    <div class="banner-code">KOTAK6K</div><br>
+    <button class="banner-btn" onclick="copyCode('KOTAK6K')">📋 Copy Code</button>
+  </div>
+  <!-- Slide 5 - Zomato -->
+  <div class="banner-slide" style="background:linear-gradient(135deg,#111,#FF3D00,#FF9100);">
+    <img src="https://www.google.com/s2/favicons?domain=zomato.com&sz=128">
+    <h2>🍕 Zomato 50% OFF!</h2>
+    <p>Upto ₹150 OFF • First 3 Orders</p>
+    <div class="banner-code">ZOMATO50</div><br>
+    <button class="banner-btn" onclick="copyCode('ZOMATO50')">📋 Copy Code</button>
+  </div>
+  <!-- Slide 6 - Flipkart -->
+  <div class="banner-slide" style="background:linear-gradient(135deg,#111,#FF3D00,#FF9100);">
+    <img src="https://www.google.com/s2/favicons?domain=flipkart.com&sz=128">
+    <h2>🛍️ Flipkart 80% OFF!</h2>
+    <p>Fashion Deals • Best Price Today</p>
+    <div class="banner-code">FLIP80</div><br>
+    <button class="banner-btn" onclick="copyCode('FLIP80')">📋 Copy Code</button>
+  </div>
   <div class="banner-dots">
     <span class="active" onclick="showSlide(0)"></span>
     <span onclick="showSlide(1)"></span>
     <span onclick="showSlide(2)"></span>
     <span onclick="showSlide(3)"></span>
+    <span onclick="showSlide(4)"></span>
+    <span onclick="showSlide(5)"></span>
   </div>
 </div>
   
@@ -274,7 +297,7 @@ function showSlide(n){
   document.querySelectorAll('.banner-dots span').forEach((d,i)=>d.classList.toggle('active',i===n));
 }
 setInterval(()=>{
-  curSlide=(curSlide+1)%4;
+  curSlide=(curSlide+1)%6;
   showSlide(curSlide);
 },3000);
 </script>
