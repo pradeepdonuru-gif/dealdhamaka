@@ -1,32 +1,66 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>Admin - Deal Dhamaka</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-  </head>
+<head>
+  <title>Admin - Deal Dhamaka</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+</head>
 <body style="font-family:Arial;padding:20px;max-width:800px;margin:auto">
-<h2>Deal Dhamaka - Admin - Pending Coupons</h2>
-<p style="color:red">⚠️ Keep this URL private. Do NOT share. Add password later.</p>
-<div id="list">Loading...</div>
+<h2>Deal Dhamaka - Admin</h2>
+
+<!-- PASSWORD GATE -->
+<div id="login">
+  <p>Enter Admin Password:</p>
+  <input type="password" id="pass" placeholder="Password" style="padding:10px;width:200px">
+  <button onclick="checkPass()" style="padding:10px 16px;background:#000;color:#fff;border:none;border-radius:6px">Login</button>
+  <p id="err" style="color:red"></p>
+</div>
+
+<div id="main" style="display:none">
+  <p style="color:green">✅ Logged in</p>
+  <div id="list">Loading...</div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
+// CHANGE THIS PASSWORD - Strong ga pettu
+const ADMIN_PASS = "Dhamaka@210856";
+
+function checkPass(){
+  if(document.getElementById('pass').value === ADMIN_PASS){
+    document.getElementById('login').style.display='none';
+    document.getElementById('main').style.display='block';
+    load();
+  } else {
+    document.getElementById('err').innerText = "Wrong password!";
+  }
+}
+
+// XSS nundi save avdaniki - escape function
+function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
 async function load(){
-  const {data} = await supabaseClient.from('coupon_submissions').select('*').eq('status','pending').order('created_at',{ascending:false});
+  const {data, error} = await supabaseClient.from('coupon_submissions').select('*').eq('status','pending').order('created_at',{ascending:false});
+  if(error){ document.getElementById('list').innerHTML = 'Error: '+esc(error.message); return; }
   document.getElementById('list').innerHTML = data.map(d=>`
   <div style="border:1px solid #ddd;padding:15px;border-radius:10px;margin:10px 0">
-  <b>${d.title}</b><br>Code: ${d.code}<br>Link: <a href="${d.link}" target="_blank">${d.link}</a><br>
-  <button onclick="approve(${d.id},'${d.title}','${d.code}','${d.link}')" style="background:green;color:#fff;padding:8px 14px;border:none;border-radius:6px;margin-top:8px">Approve → Add to Deals</button>
+  <b>${esc(d.title)}</b><br>Code: ${esc(d.code)}<br>Link: <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.link)}</a><br>
+  <button onclick="approve(${d.id})" style="background:green;color:#fff;padding:8px 14px;border:none;border-radius:6px;margin-top:8px">Approve → Add to Deals</button>
   <button onclick="reject(${d.id})" style="background:red;color:#fff;padding:8px 14px;border:none;border-radius:6px">Reject</button>
   </div>`).join('') || 'No pending coupons';
+  // Store data safely for approve
+  window._pending = {}; data.forEach(d=> window._pending[d.id]=d);
 }
-async function approve(id,title,code,link){
-  await supabaseClient.from('deals').insert([{title,code,affiliate_link:link,category:'food',is_approved:true}]);
+async function approve(id){
+  const d = window._pending[id];
+  await supabaseClient.from('deals').insert([{title:d.title, code:d.code, affiliate_link:d.link, category:'food', is_approved:true}]);
   await supabaseClient.from('coupon_submissions').update({status:'approved'}).eq('id',id);
   alert('Approved!'); load();
 }
-async function reject(id){ await supabaseClient.from('coupon_submissions').update({status:'rejected'}).eq('id',id); load(); }
-load();
+async function reject(id){ 
+  await supabaseClient.from('coupon_submissions').update({status:'rejected'}).eq('id',id); load(); 
+}
 </script>
 </body>
 </html>
